@@ -55,7 +55,12 @@ const person = {
 <title>{pageTitle}</title>
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical.href} />
-{noindex && <meta name="robots" content="noindex, nofollow" />}
+{(noindex || site.preview) && (
+  <meta
+    name="robots"
+    content="noindex, nofollow, noarchive, nosnippet, noimageindex"
+  />
+)}
 
 <meta property="og:type" content={type} />
 <meta property="og:site_name" content={site.name} />

@@ -84,6 +84,27 @@ The LiDAR navigation video is self-hosted at `public/videos/lidar-navigation.mp4
 ffmpeg -i input.mp4 -c:v libx264 -preset medium -crf 22 -an -movflags +faststart public/videos/lidar-navigation.mp4
 ```
 
+## Preview mode (hide from search)
+
+`src/data/site.ts` currently has `preview: true`. In this mode:
+
+- Every page includes `noindex, nofollow, noarchive, nosnippet, noimageindex`.
+- `public/robots.txt` disallows all crawlers.
+
+This hides the site from search engines, but **it is not private**: anyone with the URL can still access it, and the source repo is public. For true access control, use a host with authentication (for example Cloudflare Pages + Cloudflare Access) or take the site offline.
+
+To make the site public later:
+
+1. Set `preview: false` in `src/data/site.ts`.
+2. Replace `public/robots.txt` with:
+   ```txt
+   User-agent: *
+   Allow: /
+
+   Sitemap: https://shubhamsk1999.github.io/sitemap-index.xml
+   ```
+3. Commit and push to `main`.
+
 ## Deployment
 
 The site is configured for `shubhamsk1999.github.io`, a GitHub Pages **user site**.

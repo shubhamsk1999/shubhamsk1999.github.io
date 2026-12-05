@@ -12,6 +12,9 @@ export const site = {
   description:
     'Shubham S. Kumbhar is a robotics Ph.D. candidate at the University of Delaware working on physical human–humanoid collaboration, legged locomotion, model predictive control, and learning-based control.',
   url: 'https://shubhamsk1999.github.io',
+  // Preview mode adds noindex/nofollow to every page and disallows crawling.
+  // Set to false and update public/robots.txt when the site is ready to be public.
+  preview: true,
   resume: '/resume/Shubham_Kumbhar_Resume.pdf',
   horcYoutube: 'https://www.youtube.com/@horcasu4198',
   socials: [
