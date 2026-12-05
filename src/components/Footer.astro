@@ -1,0 +1,84 @@
+---
+import { ArrowUpRight, Mail } from '@lucide/astro';
+import SocialLinks from './SocialLinks.astro';
+import { site } from '../data/site';
+import { url } from '../lib/url';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="relative mt-10 border-t border-white/10 bg-ink-950/60">
+  <div class="container-page py-16 sm:py-20">
+    <div class="grid gap-12 lg:grid-cols-[1.2fr_0.8fr]">
+      <div>
+        <p class="eyebrow">Get in touch</p>
+        <h2 class="mt-4 max-w-2xl text-3xl font-semibold tracking-tight sm:text-5xl">
+          Let&rsquo;s build robots that&nbsp;<span class="text-gradient">work with people.</span>
+        </h2>
+        <p class="mt-5 max-w-xl text-sm leading-relaxed text-slate-400">
+          I&rsquo;m always happy to talk about humanoids, physical human&ndash;robot interaction,
+          model predictive control, reinforcement learning, and the messy path from simulation to
+          the real world.
+        </p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <a href={`mailto:${site.email}`} class="btn btn-primary">
+            <Mail class="h-4 w-4" />
+            {site.email}
+          </a>
+          <a href={url('/contact/')} class="btn btn-secondary">
+            Contact details
+            <ArrowUpRight class="h-4 w-4" />
+          </a>
+        </div>
+      </div>
+
+      <div class="grid gap-10 sm:grid-cols-2">
+        <div>
+          <h3 class="font-mono text-[11px] uppercase tracking-[0.24em] text-slate-500">
+            Navigate
+          </h3>
+          <ul class="mt-4 space-y-2.5">
+            {
+              site.nav.map((item) => (
+                <li>
+                  <a
+                    href={url(item.href)}
+                    class="text-sm text-slate-400 transition hover:text-accent-300"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-mono text-[11px] uppercase tracking-[0.24em] text-slate-500">
+            Elsewhere
+          </h3>
+          <SocialLinks class="mt-4" />
+          <p class="mt-6 text-xs leading-relaxed text-slate-500">
+            Research videos are on the
+            <a
+              href={site.horcYoutube}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-slate-400 underline decoration-white/20 underline-offset-4 transition hover:text-accent-300"
+            >
+              HORC Lab YouTube channel
+            </a>.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="mt-14 flex flex-col gap-4 border-t border-white/10 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between"
+    >
+      <p>&copy; {year} {site.name}. All rights reserved.</p>
+      <p class="font-mono text-[10px] uppercase tracking-[0.18em]">
+        Built with Astro &middot; Hosted on GitHub Pages
+      </p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,162 @@
+---
+import { ArrowUpRight, Copy, Download, Mail, MapPin, Play } from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BrandIcon from '../components/BrandIcon.astro';
+import { site } from '../data/site';
+import { url } from '../lib/url';
+---
+
+<BaseLayout
+  title="Contact"
+  description="Contact Shubham S. Kumbhar — robotics Ph.D. candidate at the University of Delaware."
+>
+  <section class="section pt-16 sm:pt-24">
+    <div class="container-page">
+      <div class="max-w-3xl" data-reveal>
+        <p class="eyebrow">Contact</p>
+        <h1 class="mt-5 text-4xl font-semibold tracking-[-0.03em] sm:text-6xl">
+          Let&rsquo;s connect.
+        </h1>
+        <p class="mt-6 text-base leading-relaxed text-slate-400 sm:text-lg">
+          I&rsquo;m happy to hear about robotics R&amp;D roles, research collaborations, and
+          interesting problems at the intersection of control, learning, and real hardware.
+        </p>
+      </div>
+
+      <div class="mt-12 grid gap-4 lg:grid-cols-[1.15fr_0.85fr]">
+        <div class="card p-6 sm:p-8" data-reveal>
+          <div class="flex items-center gap-3">
+            <div class="grid h-11 w-11 place-items-center rounded-xl border border-accent-400/20 bg-accent-400/10 text-accent-300">
+              <Mail class="h-5 w-5" />
+            </div>
+            <div>
+              <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-slate-500">
+                Email
+              </p>
+              <a
+                href={`mailto:${site.email}`}
+                class="mt-1 block text-lg font-semibold text-slate-100 transition hover:text-accent-300 sm:text-xl"
+              >
+                {site.email}
+              </a>
+            </div>
+          </div>
+          <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+            <a href={`mailto:${site.email}`} class="btn btn-primary">
+              Send an email
+              <ArrowUpRight class="h-4 w-4" />
+            </a>
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-copy={site.email}
+              aria-label="Copy email address"
+            >
+              <Copy class="h-4 w-4" />
+              <span data-copy-label aria-live="polite">Copy address</span>
+            </button>
+          </div>
+          <p class="mt-5 text-xs leading-relaxed text-slate-500">
+            The best way to reach me is email. I usually respond within a few days.
+          </p>
+        </div>
+
+        <div class="card p-6 sm:p-8" data-reveal>
+          <div class="flex items-center gap-3">
+            <div class="grid h-11 w-11 place-items-center rounded-xl border border-white/10 bg-white/[0.04] text-accent-300">
+              <MapPin class="h-5 w-5" />
+            </div>
+            <div>
+              <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-slate-500">
+                Based in
+              </p>
+              <p class="mt-1 text-lg font-semibold text-slate-100">{site.location}</p>
+            </div>
+          </div>
+          <p class="mt-5 text-sm leading-relaxed text-slate-400">
+            Ph.D. candidate in Mechanical Engineering at the University of Delaware, working in the
+            Human-Oriented Robotics and Control (HORC) Lab.
+          </p>
+          <a
+            href={url('/about/')}
+            class="mt-5 inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-slate-400 transition hover:text-accent-300"
+          >
+            More about me
+            <ArrowUpRight class="h-3.5 w-3.5" />
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          site.socials.map((social) => (
+            <a
+              href={social.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="card group flex items-start justify-between gap-4 p-6 transition hover:-translate-y-1 hover:border-accent-400/30"
+              data-reveal
+            >
+              <div>
+                <BrandIcon name={social.icon} class="h-5 w-5 text-accent-300" />
+                <h2 class="mt-4 text-sm font-semibold text-slate-100">{social.label}</h2>
+                <p class="mt-1 font-mono text-[10px] tracking-wide text-slate-500">
+                  {social.handle}
+                </p>
+              </div>
+              <ArrowUpRight class="h-4 w-4 text-slate-500 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent-300" />
+            </a>
+          ))
+        }
+      </div>
+
+      <div class="mt-4 grid gap-4 lg:grid-cols-2">
+        <div class="card p-6 sm:p-8" data-reveal>
+          <h2 class="text-lg font-semibold text-slate-100">For recruiters</h2>
+          <p class="mt-2 text-sm leading-relaxed text-slate-400">
+            The fastest overview is the resume. For publications, the publications page is kept
+            more up to date than the PDF.
+          </p>
+          <div class="mt-5 flex flex-col gap-3 sm:flex-row">
+            <a href={url(site.resume)} class="btn btn-secondary text-xs" download>
+              <Download class="h-4 w-4" />
+              Download CV
+            </a>
+            <a href={url('/publications/')} class="btn btn-secondary text-xs">
+              Publications
+              <ArrowUpRight class="h-4 w-4" />
+            </a>
+          </div>
+        </div>
+
+        <div class="card p-6 sm:p-8" data-reveal>
+          <h2 class="text-lg font-semibold text-slate-100">Research videos</h2>
+          <p class="mt-2 text-sm leading-relaxed text-slate-400">
+            Experimental demos and project videos are available on the HORC Lab channel and my
+            personal channel.
+          </p>
+          <div class="mt-5 flex flex-col gap-3 sm:flex-row">
+            <a
+              href={site.horcYoutube}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-secondary text-xs"
+            >
+              <Play class="h-4 w-4" />
+              HORC Lab YouTube
+            </a>
+            <a
+              href="https://www.youtube.com/@shubhamkumbhar3307"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-secondary text-xs"
+            >
+              <Play class="h-4 w-4" />
+              Personal YouTube
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

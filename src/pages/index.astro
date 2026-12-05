@@ -1,0 +1,278 @@
+---
+import {
+  ArrowUpRight,
+  BrainCircuit,
+  Download,
+  Footprints,
+  Handshake,
+  Mail,
+  MapPin,
+  Radar,
+} from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import PublicationItem from '../components/PublicationItem.astro';
+import { featuredProjects } from '../data/projects';
+import { publications, sortPublications } from '../data/publications';
+import { site } from '../data/site';
+import { url } from '../lib/url';
+
+const selectedPublications = sortPublications(publications)
+  .filter((publication) =>
+    ['Published', 'Accepted', 'Preprint'].includes(publication.status)
+  )
+  .slice(0, 4);
+
+const stats = [
+  { value: '2', label: 'ICRA 2025 papers' },
+  { value: '2', label: 'Journal articles' },
+  { value: '16 kg', label: 'Co-transport payload' },
+  { value: '96%', label: 'Navigation success' },
+];
+
+const focus = [
+  {
+    icon: Handshake,
+    title: 'Physical Human–Humanoid Interaction',
+    description:
+      'Compliant control, intent estimation, and shared autonomy for robots that physically collaborate with people.',
+  },
+  {
+    icon: Footprints,
+    title: 'Legged Locomotion & Whole-Body Control',
+    description:
+      'Capture-aware planning, MPC, and QP control for dynamic bipedal walking in constrained spaces.',
+  },
+  {
+    icon: BrainCircuit,
+    title: 'Learning for Loco-Manipulation',
+    description:
+      'Reinforcement learning and sim-to-real pipelines for humanoid standing, walking, and object interaction.',
+  },
+  {
+    icon: Radar,
+    title: 'Perception & Shared Autonomy',
+    description:
+      'LiDAR, vision-language models, and safe-corridor planning for navigation in cluttered, dynamic environments.',
+  },
+];
+---
+
+<BaseLayout>
+  <section class="relative overflow-hidden">
+    <div
+      class="container-page grid items-center gap-12 pb-16 pt-14 sm:pt-20 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16 lg:pb-24"
+    >
+      <div data-reveal>
+        <div
+          class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-slate-400"
+        >
+          <span class="relative flex h-2 w-2">
+            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-400 opacity-60"></span>
+            <span class="relative inline-flex h-2 w-2 rounded-full bg-accent-400"></span>
+          </span>
+          Ph.D. Candidate · University of Delaware
+        </div>
+
+        <h1
+          class="mt-6 text-4xl font-semibold leading-[1.05] tracking-[-0.035em] sm:text-6xl lg:text-[4.15rem]"
+        >
+          Building humanoids that
+          <span class="text-gradient"> work with people.</span>
+        </h1>
+
+        <p class="mt-6 max-w-xl text-base leading-relaxed text-slate-400 sm:text-lg">
+          I develop MPC, optimization, and learning-based control frameworks for physical
+          human–humanoid collaboration, legged locomotion, and autonomous navigation—taking robots
+          from simulation to real-world deployment.
+        </p>
+
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <a href={url('/projects/')} class="btn btn-primary">
+            Explore projects
+            <ArrowUpRight class="h-4 w-4" />
+          </a>
+          <a href={url(site.resume)} class="btn btn-secondary" download>
+            <Download class="h-4 w-4" />
+            Download CV
+          </a>
+        </div>
+
+        <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-500">
+          <span class="inline-flex items-center gap-2">
+            <MapPin class="h-3.5 w-3.5 text-accent-400/80" />
+            Newark, Delaware
+          </span>
+          <a
+            href={url('/contact/')}
+            class="inline-flex items-center gap-1.5 text-slate-400 transition hover:text-accent-300"
+          >
+            Get in touch
+            <ArrowUpRight class="h-3.5 w-3.5" />
+          </a>
+        </div>
+      </div>
+
+      <div class="relative mx-auto w-full max-w-md" data-reveal>
+        <div class="absolute -inset-6 rounded-[2.5rem] bg-accent-400/10 blur-3xl"></div>
+        <div
+          class="relative overflow-hidden rounded-[2rem] border border-white/10 bg-ink-800 shadow-2xl shadow-ink-950/60"
+        >
+          <img
+            src={url('/images/people/portrait.webp')}
+            srcset={`${url('/images/people/portrait.webp')} 640w, ${url('/images/people/portrait-960.webp')} 960w`}
+            sizes="(min-width: 1024px) 420px, 85vw"
+            width="640"
+            height="800"
+            alt="Shubham Kumbhar standing in front of a waterfall."
+            class="aspect-[4/5] w-full object-cover"
+            fetchpriority="high"
+          />
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/10 to-transparent"
+          >
+          </div>
+
+          <div
+            class="absolute right-4 top-4 rounded-full border border-white/10 bg-ink-950/70 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.15em] text-accent-300 backdrop-blur"
+          >
+            MPC + QP
+          </div>
+          <div
+            class="absolute left-4 top-4 rounded-full border border-white/10 bg-ink-950/70 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.15em] text-slate-300 backdrop-blur"
+          >
+            Digit
+          </div>
+
+          <div class="absolute inset-x-0 bottom-0 p-6">
+            <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-accent-300">
+              Robotics & Control
+            </p>
+            <p class="mt-2 text-sm leading-relaxed text-slate-200">
+              Human–humanoid interaction · Legged locomotion · Sim-to-real
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-y border-white/10 bg-white/[0.015]">
+    <div class="container-page grid grid-cols-2 divide-x divide-white/10 py-8 sm:grid-cols-4">
+      {
+        stats.map((stat) => (
+          <div class="px-4 py-3 text-center first:pl-0 last:pr-0" data-reveal>
+            <div class="font-display text-2xl font-semibold tracking-tight text-slate-100 sm:text-3xl">
+              {stat.value}
+            </div>
+            <div class="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-slate-500">
+              {stat.label}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-page">
+      <SectionHeading
+        eyebrow="Research focus"
+        title="Control, learning, and perception for robots that share our world."
+        description="My work sits at the intersection of model-based control, learning, and real hardware. The goal is simple: make robots reliable enough to work alongside people, not just in demos."
+      />
+
+      <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          focus.map((item) => {
+            const Icon = item.icon;
+            return (
+              <article
+                class="group rounded-2xl border border-white/10 bg-white/[0.025] p-6 transition duration-300 hover:-translate-y-1 hover:border-accent-400/30 hover:bg-white/[0.04]"
+                data-reveal
+              >
+                <div class="grid h-11 w-11 place-items-center rounded-xl border border-accent-400/20 bg-accent-400/10 text-accent-300">
+                  <Icon class="h-5 w-5" />
+                </div>
+                <h3 class="mt-5 text-base font-semibold leading-snug text-slate-100">
+                  {item.title}
+                </h3>
+                <p class="mt-3 text-sm leading-relaxed text-slate-400">{item.description}</p>
+              </article>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section border-t border-white/10">
+    <div class="container-page">
+      <SectionHeading
+        eyebrow="Selected work"
+        title="Featured projects"
+        description="From compliant co-transportation with a human to LiDAR-based navigation through moving obstacles—built, simulated, and deployed on the Digit humanoid."
+        link="/projects/"
+        linkLabel="All projects"
+      />
+
+      <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {featuredProjects.map((project) => <ProjectCard project={project} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section border-t border-white/10">
+    <div class="container-page">
+      <SectionHeading
+        eyebrow="Publications"
+        title="Selected publications"
+        description="Peer-reviewed work in human–humanoid interaction, legged locomotion, and control."
+        link="/publications/"
+        linkLabel="All publications"
+      />
+
+      <div class="mt-8">
+        {selectedPublications.map((publication) => (
+          <PublicationItem publication={publication} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section border-t border-white/10">
+    <div class="container-page">
+      <div
+        class="relative overflow-hidden rounded-[2rem] border border-accent-400/20 bg-gradient-to-br from-accent-400/10 via-white/[0.02] to-transparent p-8 sm:p-12"
+        data-reveal
+      >
+        <div
+          class="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-accent-400/15 blur-3xl"
+        >
+        </div>
+        <div class="relative max-w-2xl">
+          <p class="eyebrow">Open to conversations</p>
+          <h2 class="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
+            Have a hard robotics problem?
+          </h2>
+          <p class="mt-4 text-sm leading-relaxed text-slate-400 sm:text-base">
+            I&rsquo;m interested in roles where model-based control, learning, and real hardware
+            meet—especially humanoids, physical interaction, and legged autonomy. If that sounds
+            like your team, I&rsquo;d love to talk.
+          </p>
+          <div class="mt-7 flex flex-col gap-3 sm:flex-row">
+            <a href={`mailto:${site.email}`} class="btn btn-primary">
+              <Mail class="h-4 w-4" />
+              {site.email}
+            </a>
+            <a href={url('/contact/')} class="btn btn-secondary">
+              More ways to connect
+              <ArrowUpRight class="h-4 w-4" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

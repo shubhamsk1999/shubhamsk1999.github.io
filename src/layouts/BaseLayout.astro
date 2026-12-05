@@ -1,0 +1,105 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/space-grotesk';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import SEO from '../components/SEO.astro';
+import { url } from '../lib/url';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  type?: string;
+  noindex?: boolean;
+}
+
+const { title, description, image, type, noindex } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#05070c" />
+    <SEO title={title} description={description} image={image} type={type} noindex={noindex} />
+    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+    <link rel="icon" href={url('/favicon.ico')} sizes="32x32" />
+    <link rel="apple-touch-icon" href={url('/apple-touch-icon.png')} />
+    <link rel="manifest" href={url('/site.webmanifest')} />
+  </head>
+  <body class="min-h-screen bg-ink-950 font-sans text-slate-300 antialiased">
+    <a href="#main" class="skip-link">Skip to content</a>
+    <div class="site-bg" aria-hidden="true"></div>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+
+    <script>
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const revealItems = document.querySelectorAll<HTMLElement>('[data-reveal]');
+
+      if (!reduceMotion && 'IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+        );
+        revealItems.forEach((item) => {
+          item.classList.add('reveal');
+          observer.observe(item);
+        });
+      } else {
+        revealItems.forEach((item) => item.classList.add('is-visible'));
+      }
+
+      window.setTimeout(() => {
+        revealItems.forEach((item) => item.classList.add('is-visible'));
+      }, 900);
+
+      function fallbackCopy(value: string) {
+        const textarea = document.createElement('textarea');
+        textarea.value = value;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        (document as any).execCommand('copy');
+        textarea.remove();
+      }
+
+      document.addEventListener('click', async (event) => {
+        const target = event.target instanceof Element ? event.target.closest<HTMLElement>('[data-copy]') : null;
+        if (!target) return;
+
+        const value = target.getAttribute('data-copy') ?? '';
+        try {
+          await navigator.clipboard.writeText(value);
+        } catch {
+          fallbackCopy(value);
+        }
+
+        const label = target.querySelector<HTMLElement>('[data-copy-label]');
+        if (label) {
+          const previous = label.textContent;
+          label.textContent = 'Copied';
+          window.setTimeout(() => {
+            label.textContent = previous;
+          }, 1600);
+        }
+      });
+    </script>
+  </body>
+</html>

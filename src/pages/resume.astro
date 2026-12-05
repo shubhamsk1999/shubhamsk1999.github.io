@@ -1,0 +1,177 @@
+---
+import {
+  ArrowUpRight,
+  Download,
+  ExternalLink,
+  FileText,
+  GraduationCap,
+  Mail,
+  MapPin,
+} from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Tag from '../components/Tag.astro';
+import { site } from '../data/site';
+import { url } from '../lib/url';
+
+const highlights = [
+  'Ph.D. candidate in Mechanical Engineering at the University of Delaware, expected Aug 2027.',
+  'Research on MPC-QP control for physical human–humanoid collaboration, legged locomotion, and shared autonomy.',
+  'Real-world deployment experience on the Agility Robotics Digit humanoid.',
+  'Two ICRA 2025 papers, two journal articles, and a Humanoids 2026 paper.',
+];
+---
+
+<BaseLayout
+  title="Resume"
+  description="Download the resume of Shubham S. Kumbhar, a robotics Ph.D. candidate at the University of Delaware."
+>
+  <section class="section pt-16 sm:pt-24">
+    <div class="container-page">
+      <div class="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+        <div data-reveal>
+          <p class="eyebrow">Resume</p>
+          <h1 class="mt-5 text-4xl font-semibold tracking-[-0.03em] sm:text-6xl">
+            The two-page version.
+          </h1>
+          <p class="mt-6 max-w-2xl text-base leading-relaxed text-slate-400 sm:text-lg">
+            A concise summary of my education, research experience, publications, and technical
+            skills. For the most recent publication list, see the publications page.
+          </p>
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a href={url(site.resume)} class="btn btn-primary" download>
+              <Download class="h-4 w-4" />
+              Download PDF
+            </a>
+            <a
+              href={url(site.resume)}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-secondary"
+            >
+              <ExternalLink class="h-4 w-4" />
+              Open in new tab
+            </a>
+          </div>
+        </div>
+
+        <aside class="card h-fit p-6 sm:p-7" data-reveal>
+          <div class="flex items-center gap-3">
+            <div class="grid h-11 w-11 place-items-center rounded-xl border border-accent-400/20 bg-accent-400/10 text-accent-300">
+              <FileText class="h-5 w-5" />
+            </div>
+            <div>
+              <h2 class="text-sm font-semibold text-slate-100">Shubham_Kumbhar_Resume.pdf</h2>
+              <p class="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-slate-500">
+                2 pages · PDF
+              </p>
+            </div>
+          </div>
+          <ul class="mt-6 space-y-3 border-t border-white/10 pt-5">
+            {
+              highlights.map((highlight) => (
+                <li class="flex gap-3 text-sm leading-relaxed text-slate-400">
+                  <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-400" />
+                  <span>{highlight}</span>
+                </li>
+              ))
+            }
+          </ul>
+          <div class="mt-6 border-t border-white/10 pt-5">
+            <h3 class="font-mono text-[10px] uppercase tracking-[0.16em] text-slate-500">
+              Core toolkit
+            </h3>
+            <div class="mt-3 flex flex-wrap gap-1.5">
+              {['Python', 'C++', 'ROS 2', 'MuJoCo', 'PyTorch', 'MATLAB', 'CasADi', 'qpOASES'].map(
+                (item) => <Tag label={item} />
+              )}
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="mt-12 overflow-hidden rounded-2xl border border-white/10 bg-ink-900" data-reveal>
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-5 py-3">
+          <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-slate-500">
+            PDF preview
+          </p>
+          <a
+            href={url(site.resume)}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-slate-400 transition hover:text-accent-300"
+          >
+            Open full screen
+            <ArrowUpRight class="h-3.5 w-3.5" />
+          </a>
+        </div>
+        <div class="grid gap-4 p-4 sm:grid-cols-2 sm:p-6">
+          {
+            [1, 2].map((page) => (
+              <a
+                href={url(site.resume)}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group relative overflow-hidden rounded-xl border border-white/10 bg-ink-950"
+                aria-label={`Open resume PDF, page ${page}`}
+              >
+                <img
+                  src={url(`/images/people/resume-page-${page}.webp`)}
+                  alt={`Preview of resume page ${page}`}
+                  width="900"
+                  height="1200"
+                  loading="lazy"
+                  class="w-full transition duration-500 group-hover:scale-[1.01]"
+                />
+                <span
+                  class="absolute right-3 top-3 rounded-full border border-white/10 bg-ink-950/80 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-slate-300 backdrop-blur"
+                >
+                  Page {page}
+                </span>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+      <p class="mt-3 text-xs text-slate-500">
+        Click a page to open the full PDF in a new tab.
+      </p>
+
+      <div class="mt-8 grid gap-4 sm:grid-cols-3" data-reveal>
+        <a href={url('/about/')} class="card group p-5 transition hover:border-accent-400/30">
+          <GraduationCap class="h-5 w-5 text-accent-400" />
+          <h2 class="mt-3 text-sm font-semibold text-slate-100">Full background</h2>
+          <p class="mt-1 text-xs leading-relaxed text-slate-500">
+            Education, research experience, leadership, and awards.
+          </p>
+        </a>
+        <a href={url('/publications/')} class="card group p-5 transition hover:border-accent-400/30">
+          <FileText class="h-5 w-5 text-accent-400" />
+          <h2 class="mt-3 text-sm font-semibold text-slate-100">Publications</h2>
+          <p class="mt-1 text-xs leading-relaxed text-slate-500">
+            The most up-to-date list of papers and preprints.
+          </p>
+        </a>
+        <a href={url('/contact/')} class="card group p-5 transition hover:border-accent-400/30">
+          <Mail class="h-5 w-5 text-accent-400" />
+          <h2 class="mt-3 text-sm font-semibold text-slate-100">Get in touch</h2>
+          <p class="mt-1 text-xs leading-relaxed text-slate-500">
+            Email, LinkedIn, Google Scholar, and GitHub.
+          </p>
+        </a>
+      </div>
+
+      <div class="mt-8 flex flex-col gap-2 rounded-2xl border border-white/10 bg-white/[0.025] p-5 text-xs leading-relaxed text-slate-500 sm:flex-row sm:items-center sm:justify-between" data-reveal>
+        <span class="inline-flex items-center gap-2">
+          <MapPin class="h-3.5 w-3.5 text-accent-400/80" />
+          {site.location}
+        </span>
+        <span>
+          For the latest updates, see
+          <a href={url('/publications/')} class="text-slate-400 underline decoration-white/20 underline-offset-4 transition hover:text-accent-300">
+            Publications
+          </a>.
+        </span>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,357 @@
+---
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  Calendar,
+  Cpu,
+  ExternalLink,
+  FileText,
+  Play,
+} from '@lucide/astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StatusBadge from '../../components/StatusBadge.astro';
+import Tag from '../../components/Tag.astro';
+import VideoEmbed from '../../components/VideoEmbed.astro';
+import LocalVideo from '../../components/LocalVideo.astro';
+import { projects } from '../../data/projects';
+import type { Project, ProjectLink } from '../../data/projects';
+import { site } from '../../data/site';
+import { url } from '../../lib/url';
+
+export function getStaticPaths() {
+  return projects.map((project, index) => ({
+    params: { slug: project.slug },
+    props: {
+      project,
+      prev: projects[(index - 1 + projects.length) % projects.length],
+      next: projects[(index + 1) % projects.length],
+    },
+  }));
+}
+
+interface Props {
+  project: Project;
+  prev: Project;
+  next: Project;
+}
+
+const { project, prev, next } = Astro.props;
+
+const linkIcon = (icon?: ProjectLink['icon']) => {
+  if (icon === 'video') return Play;
+  if (icon === 'paper') return FileText;
+  if (icon === 'code') return ExternalLink;
+  return ArrowUpRight;
+};
+---
+
+<BaseLayout title={project.shortTitle} description={project.summary} type="article">
+  <section class="pb-16 pt-12 sm:pb-20 sm:pt-16">
+    <div class="container-page">
+      <a
+        href={url('/projects/')}
+        class="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-slate-500 transition hover:text-accent-300"
+      >
+        <ArrowLeft class="h-3.5 w-3.5" />
+        All projects
+      </a>
+
+      <div class="mt-8 grid gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
+        <div data-reveal>
+          <div class="flex flex-wrap items-center gap-2">
+            <StatusBadge status={project.status} />
+            <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-slate-500">
+              {project.year}
+            </span>
+            {project.statusNote && (
+              <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-slate-500">
+                · {project.statusNote}
+              </span>
+            )}
+          </div>
+
+          <h1 class="mt-5 text-3xl font-semibold tracking-[-0.03em] sm:text-5xl">
+            {project.title}
+          </h1>
+          <p class="mt-5 max-w-2xl text-base leading-relaxed text-slate-400 sm:text-lg">
+            {project.tagline}
+          </p>
+          <div class="mt-6 flex flex-wrap gap-2">
+            {project.tags.map((tag) => <Tag label={tag} />)}
+          </div>
+        </div>
+
+        <aside class="card h-fit p-6 sm:p-7" data-reveal>
+          <h2 class="font-mono text-[11px] uppercase tracking-[0.22em] text-accent-400">
+            At a glance
+          </h2>
+          <dl class="mt-5 space-y-4 text-sm">
+            <div class="flex items-start justify-between gap-4">
+              <dt class="text-slate-500">Status</dt>
+              <dd class="text-right"><StatusBadge status={project.status} /></dd>
+            </div>
+            <div class="flex items-start justify-between gap-4">
+              <dt class="text-slate-500">Year</dt>
+              <dd class="text-right text-slate-300">{project.year}</dd>
+            </div>
+            {
+              project.platform && (
+                <div class="flex items-start justify-between gap-4">
+                  <dt class="text-slate-500">Platform</dt>
+                  <dd class="text-right text-slate-300">{project.platform}</dd>
+                </div>
+              )
+            }
+            <div class="flex items-start justify-between gap-4">
+              <dt class="text-slate-500">Areas</dt>
+              <dd class="text-right text-slate-300">{project.categories.join(', ')}</dd>
+            </div>
+          </dl>
+
+          {
+            project.stack && (
+              <div class="mt-6 border-t border-white/10 pt-5">
+                <h3 class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-slate-500">
+                  <Cpu class="h-3.5 w-3.5" />
+                  Stack
+                </h3>
+                <div class="mt-3 flex flex-wrap gap-1.5">
+                  {project.stack.map((item) => <Tag label={item} />)}
+                </div>
+              </div>
+            )
+          }
+
+          {
+            project.links && project.links.length > 0 && (
+              <div class="mt-6 space-y-2 border-t border-white/10 pt-5">
+                {project.links.map((link) => {
+                  const Icon = linkIcon(link.icon);
+                  return (
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-2.5 text-xs text-slate-300 transition hover:border-accent-400/40 hover:text-accent-300"
+                    >
+                      <span class="inline-flex items-center gap-2">
+                        <Icon class="h-3.5 w-3.5" />
+                        {link.label}
+                      </span>
+                      <ArrowUpRight class="h-3.5 w-3.5 text-slate-500" />
+                    </a>
+                  );
+                })}
+              </div>
+            )
+          }
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-white/10 pb-20 pt-12 sm:pt-16">
+    <div class="container-page grid gap-12 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16">
+      <div class="min-w-0">
+        {
+          project.youtubeId ? (
+            <VideoEmbed
+              youtubeId={project.youtubeId}
+              title={project.title}
+              poster={project.cover}
+              caption={`Research video — ${project.shortTitle}`}
+            />
+          ) : project.video ? (
+            <LocalVideo
+              src={project.video.src}
+              poster={project.video.poster}
+              title={project.video.title}
+              caption={`Research video — ${project.shortTitle}`}
+            />
+          ) : (
+            <div class="overflow-hidden rounded-2xl border border-white/10 bg-ink-800">
+              <img
+                src={url(project.cover)}
+                alt={project.coverAlt}
+                width="1280"
+                height="800"
+                class="aspect-[16/9] w-full object-cover"
+              />
+            </div>
+          )
+        }
+
+        {
+          project.detailLevel === 'full' ? (
+            <>
+              {project.overview && project.overview.length > 0 && (
+                <section class="mt-12" data-reveal>
+                  <h2 class="text-2xl font-semibold tracking-tight">Overview</h2>
+                  <div class="prose-custom mt-5 max-w-3xl">
+                    {project.overview.map((paragraph) => <p>{paragraph}</p>)}
+                  </div>
+                </section>
+              )}
+
+              {project.highlights && project.highlights.length > 0 && (
+                <section class="mt-12" data-reveal>
+                  <h2 class="text-2xl font-semibold tracking-tight">Key contributions</h2>
+                  <ul class="mt-5 grid gap-3 sm:grid-cols-2">
+                    {project.highlights.map((highlight) => (
+                      <li class="flex gap-3 rounded-xl border border-white/10 bg-white/[0.025] p-4 text-sm leading-relaxed text-slate-400">
+                        <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-400" />
+                        <span>{highlight}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+
+              {project.results && project.results.length > 0 && (
+                <section class="mt-12" data-reveal>
+                  <h2 class="text-2xl font-semibold tracking-tight">Results</h2>
+                  <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                    {project.results.map((result) => (
+                      <div class="rounded-2xl border border-white/10 bg-white/[0.025] p-4">
+                        <div class="font-display text-xl font-semibold text-slate-100">
+                          {result.value}
+                        </div>
+                        <div class="mt-1 font-mono text-[9px] uppercase leading-relaxed tracking-[0.12em] text-slate-500">
+                          {result.label}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              )}
+
+              {project.gallery && project.gallery.length > 0 && (
+                <section class="mt-12" data-reveal>
+                  <h2 class="text-2xl font-semibold tracking-tight">Gallery</h2>
+                  <div class="mt-5 grid gap-4 sm:grid-cols-2">
+                    {project.gallery.map((media) => (
+                      <figure class="overflow-hidden rounded-2xl border border-white/10 bg-ink-900">
+                        <img
+                          src={url(media.src)}
+                          alt={media.alt}
+                          width="1280"
+                          height="800"
+                          loading="lazy"
+                          class="aspect-[4/3] w-full object-contain p-2"
+                        />
+                        {media.caption && (
+                          <figcaption class="border-t border-white/10 px-4 py-3 text-xs leading-relaxed text-slate-500">
+                            {media.caption}
+                          </figcaption>
+                        )}
+                      </figure>
+                    ))}
+                  </div>
+                </section>
+              )}
+
+              {project.publications && project.publications.length > 0 && (
+                <section class="mt-12" data-reveal>
+                  <h2 class="text-2xl font-semibold tracking-tight">Publications</h2>
+                  <ul class="mt-5 space-y-2">
+                    {project.publications.map((publication) => (
+                      <li>
+                        <a
+                          href={publication.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-white/[0.025] px-4 py-3 text-sm text-slate-300 transition hover:border-accent-400/40 hover:text-accent-300"
+                        >
+                          <span>{publication.label}</span>
+                          <ArrowUpRight class="h-4 w-4 shrink-0 text-slate-500" />
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+            </>
+          ) : (
+            <>
+              <section class="mt-12" data-reveal>
+                <div class="rounded-2xl border border-amber-400/20 bg-amber-400/[0.06] px-5 py-4 text-sm leading-relaxed text-amber-200/80">
+                  This project is in preparation. Only a high-level summary and the research video
+                  are shown until the work is published.
+                </div>
+                {project.bullets && project.bullets.length > 0 && (
+                  <div class="mt-8">
+                    <h2 class="text-2xl font-semibold tracking-tight">Overview</h2>
+                    <ul class="mt-5 space-y-3">
+                      {project.bullets.map((bullet) => (
+                        <li class="flex gap-3 text-sm leading-relaxed text-slate-400">
+                          <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-400" />
+                          <span>{bullet}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </section>
+            </>
+          )
+        }
+      </div>
+
+      <aside class="lg:pt-2">
+        <div class="sticky top-24 space-y-4">
+          <div class="card p-6" data-reveal>
+            <h2 class="text-sm font-semibold text-slate-100">Interested in this work?</h2>
+            <p class="mt-2 text-sm leading-relaxed text-slate-400">
+              I&rsquo;m happy to discuss the technical details, code, or potential collaborations.
+            </p>
+            <a href={`mailto:${site.email}`} class="btn btn-secondary mt-4 w-full text-xs">
+              Get in touch
+              <ArrowUpRight class="h-3.5 w-3.5" />
+            </a>
+          </div>
+          <div class="card p-6" data-reveal>
+            <h2 class="font-mono text-[10px] uppercase tracking-[0.16em] text-slate-500">
+              Project details
+            </h2>
+            <div class="mt-4 space-y-3 text-xs text-slate-400">
+              <p class="flex items-center gap-2">
+                <Calendar class="h-3.5 w-3.5 text-accent-400/80" />
+                {project.year}
+              </p>
+              <p class="flex items-center gap-2">
+                <Cpu class="h-3.5 w-3.5 text-accent-400/80" />
+                {project.platform ?? 'Robotics research'}
+              </p>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="border-t border-white/10">
+    <div class="container-page grid gap-4 py-10 sm:grid-cols-2">
+      <a
+        href={url(`/projects/${prev.slug}/`)}
+        class="group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.025] p-5 transition hover:border-accent-400/30"
+      >
+        <ArrowLeft class="h-5 w-5 shrink-0 text-slate-500 transition group-hover:-translate-x-1 group-hover:text-accent-300" />
+        <div class="min-w-0">
+          <p class="font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500">Previous</p>
+          <p class="mt-1 truncate text-sm text-slate-300">{prev.shortTitle}</p>
+        </div>
+      </a>
+      <a
+        href={url(`/projects/${next.slug}/`)}
+        class="group flex items-center justify-end gap-4 rounded-2xl border border-white/10 bg-white/[0.025] p-5 text-right transition hover:border-accent-400/30"
+      >
+        <div class="min-w-0">
+          <p class="font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500">Next</p>
+          <p class="mt-1 truncate text-sm text-slate-300">{next.shortTitle}</p>
+        </div>
+        <ArrowRight class="h-5 w-5 shrink-0 text-slate-500 transition group-hover:translate-x-1 group-hover:text-accent-300" />
+      </a>
+    </div>
+  </section>
+</BaseLayout>

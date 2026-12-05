@@ -1,0 +1,400 @@
+---
+import {
+  ArrowUpRight,
+  Award,
+  Bot,
+  CircuitBoard,
+  Cpu,
+  Download,
+  GraduationCap,
+  Handshake,
+  Mail,
+  MapPin,
+  Users,
+  Wrench,
+} from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Timeline from '../components/Timeline.astro';
+import Tag from '../components/Tag.astro';
+import { site } from '../data/site';
+import { url } from '../lib/url';
+
+const education = [
+  {
+    school: 'University of Delaware',
+    degree: 'Ph.D. in Mechanical Engineering',
+    period: 'Sept 2022 – Expected Aug 2027',
+    details: 'GPA 3.821/4.0 · HORC Lab · Advisor: Prof. Panagiotis Artemiadis',
+    note: 'George W. Laird Fellowship Finalist (top 10)',
+  },
+  {
+    school: 'Indian Institute of Technology Bombay',
+    degree: 'B.Tech + M.Tech (4+1) in Mechanical Engineering',
+    period: '2017 – 2022',
+    details: 'CGPA 8.52/10.0 · INDUS Lab · Advisor: Prof. Vivek Sangwan',
+    note: 'Undergraduate Research Award · JEE Advanced AIR 1687',
+  },
+];
+
+const experience = [
+  {
+    period: 'Nov 2025 – Present',
+    title: 'Collaborative Lifting and Locomotion using Deep Reinforcement Learning',
+    org: 'HORC Lab, University of Delaware · Ph.D. Thesis',
+    points: [
+      'Developing RL policies for the Digit humanoid to collaborate with a human on lifting tasks under substantial variation in object inertial properties.',
+      'Configured simulated environments with Digit and an object, and collected human–human collaboration data for modeling.',
+    ],
+  },
+  {
+    period: 'Dec 2025 – Present',
+    title: 'Shared Autonomy for Safe Human–Humanoid Co-Transportation',
+    org: 'HORC Lab, University of Delaware · Ph.D. Thesis',
+    points: [
+      'Developing a framework that switches the humanoid between leader and follower roles to adjust the human’s intended trajectory around obstacles beyond their view.',
+      'Implemented force-based human intent estimation, a nonlinear MPC for autonomy switching, and a unified low-level MPC-QP controller.',
+      'Working toward onboard LiDAR-based free-space prediction for faster high-level planning.',
+    ],
+  },
+  {
+    period: 'Sept 2023 – Sept 2025',
+    title: 'Physical Human–Humanoid Collaboration',
+    org: 'HORC Lab, University of Delaware · Ph.D. Thesis',
+    points: [
+      'Developed a hierarchical MPC-QP control framework for physical human–humanoid co-transportation, validated on the physical Digit platform with loads up to 16 kg.',
+      'Designed the Interaction Linear Inverted Pendulum (I-LIP) with an admittance model for compliant footstep planning, plus an object-informed QP whole-body controller.',
+      'Introduced an efficiency metric showing how compliance improves human efficiency and robot balance.',
+      'Built a ROS 2 C++ deployment pipeline with shared memory, motion capture, and force/torque sensing.',
+    ],
+  },
+  {
+    period: 'Dec 2022 – Dec 2023',
+    title: 'Bipedal Navigation in Cluttered Spaces using the Capturability Framework',
+    org: 'DRAIL Lab, University of Delaware · Research',
+    points: [
+      'Derived N-step capture regions for the Linear Inverted Pendulum under asymmetric reachability constraints.',
+      'Designed a recursively feasible MPC for safe footstep planning in constrained environments, with capturability-aware switching between safe corridors.',
+      'Established sufficient conditions for recursive feasibility of the full MPC–QP loop using control barrier functions.',
+    ],
+  },
+];
+
+const skills = [
+  {
+    icon: Cpu,
+    title: 'Programming & AI/ML',
+    items: ['Python', 'C++', 'PyTorch', 'TensorFlow', 'MATLAB'],
+  },
+  {
+    icon: Bot,
+    title: 'Robotics & Systems',
+    items: ['ROS 2', 'IP networking', 'Real-time control', 'Motion capture', 'Force/torque sensing'],
+  },
+  {
+    icon: CircuitBoard,
+    title: 'Modeling & Simulation',
+    items: ['MuJoCo', 'Isaac Sim', 'Isaac Lab', 'Genesis', 'Simulink'],
+  },
+  {
+    icon: Wrench,
+    title: 'Design & Documentation',
+    items: ['SolidWorks', 'AutoCAD', 'Fusion 360', 'LaTeX', 'Git'],
+  },
+];
+
+const leadership = [
+  {
+    title: 'Robotics Graduate Student Organization (RGSO)',
+    role: 'President · Vice President · Treasurer · Founding member',
+    period: 'Oct 2023 – Present',
+    points: [
+      'Led an industry panel with the UD Career Center, securing speakers from NVIDIA, Persona AI, and universities.',
+      'Directed AeroQuest, a hands-on drone project for students covering ROS, control, simulation, and estimation.',
+      'Managed a weekly seminar series in collaboration with the Center for Autonomous and Robotic Systems (CARS).',
+    ],
+  },
+  {
+    title: 'Mentorship',
+    role: 'MS and undergraduate researchers',
+    period: '2024 – 2025',
+    points: [
+      'Human intent prediction: designed an EKF to estimate the leader’s intention in physical human–humanoid interaction.',
+      'Motion and force/torque data collection: developed C++ calibration and ROS 2 data-collection nodes for ATI sensors and motion capture.',
+      'Passive wrists and object for Digit: supported the design and fabrication of a custom object with force/torque sensing.',
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="About"
+  description="About Shubham S. Kumbhar — robotics Ph.D. candidate at the University of Delaware working on human–humanoid collaboration, legged locomotion, MPC, and learning-based control."
+>
+  <section class="section pt-16 sm:pt-24">
+    <div class="container-page">
+      <div class="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
+        <div data-reveal>
+          <p class="eyebrow">About</p>
+          <h1 class="mt-5 text-4xl font-semibold tracking-[-0.03em] sm:text-5xl">
+            Robotics, control, and the path from simulation to the real world.
+          </h1>
+          <p class="mt-6 max-w-2xl text-base leading-relaxed text-slate-400">
+            I&rsquo;m a Ph.D. candidate in Mechanical Engineering at the University of Delaware,
+            working in the Human-Oriented Robotics and Control (HORC) Lab with Prof. Panagiotis
+            Artemiadis. My research focuses on control frameworks that let humanoid robots
+            physically collaborate with people and move reliably through real environments.
+          </p>
+          <p class="mt-4 max-w-2xl text-base leading-relaxed text-slate-400">
+            I care about the full stack: the dynamics and optimization behind a controller, the
+            perception that informs it, and the deployment engineering that makes it work on
+            hardware. Most of my work is validated in MuJoCo and then tested on the Agility
+            Robotics Digit humanoid.
+          </p>
+
+          <div class="mt-8 flex flex-wrap gap-2">
+            {site.researchInterests.map((interest) => <Tag label={interest} />)}
+          </div>
+        </div>
+
+        <aside class="card h-fit p-6 sm:p-8" data-reveal>
+          <h2 class="font-mono text-[11px] uppercase tracking-[0.22em] text-accent-400">
+            Quick facts
+          </h2>
+          <div class="mt-6 space-y-5 text-sm">
+            <div class="flex gap-3">
+              <GraduationCap aria-hidden="true" class="mt-0.5 h-4 w-4 shrink-0 text-accent-400/80" />
+              <div>
+                <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-slate-500">
+                  Education
+                </p>
+                <p class="mt-1 text-slate-300">
+                  Ph.D. Mechanical Engineering, University of Delaware
+                </p>
+              </div>
+            </div>
+            <div class="flex gap-3">
+              <Handshake aria-hidden="true" class="mt-0.5 h-4 w-4 shrink-0 text-accent-400/80" />
+              <div>
+                <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-slate-500">
+                  Lab
+                </p>
+                <p class="mt-1 text-slate-300">{site.lab}</p>
+              </div>
+            </div>
+            <div class="flex gap-3">
+              <Users aria-hidden="true" class="mt-0.5 h-4 w-4 shrink-0 text-accent-400/80" />
+              <div>
+                <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-slate-500">
+                  Advisor
+                </p>
+                <p class="mt-1 text-slate-300">{site.advisor}</p>
+              </div>
+            </div>
+            <div class="flex gap-3">
+              <MapPin aria-hidden="true" class="mt-0.5 h-4 w-4 shrink-0 text-accent-400/80" />
+              <div>
+                <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-slate-500">
+                  Location
+                </p>
+                <p class="mt-1 text-slate-300">{site.location}</p>
+              </div>
+            </div>
+            <div class="flex gap-3">
+              <Mail aria-hidden="true" class="mt-0.5 h-4 w-4 shrink-0 text-accent-400/80" />
+              <div>
+                <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-slate-500">
+                  Email
+                </p>
+                <a
+                  href={`mailto:${site.email}`}
+                  class="mt-1 block text-slate-300 underline decoration-white/20 underline-offset-4 transition hover:text-accent-300"
+                >
+                  {site.email}
+                </a>
+              </div>
+            </div>
+          </div>
+          <a href={url(site.resume)} class="btn btn-secondary mt-7 w-full" download>
+            <Download class="h-4 w-4" />
+            Download CV
+          </a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section border-t border-white/10">
+    <div class="container-page">
+      <div class="grid gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
+        <div data-reveal>
+          <p class="eyebrow">Research statement</p>
+          <h2 class="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
+            Make it work in the physical world.
+          </h2>
+        </div>
+        <blockquote class="relative border-l border-accent-400/40 pl-6 sm:pl-8" data-reveal>
+          <p class="text-lg leading-relaxed text-slate-300 sm:text-xl">
+            &ldquo;My core drive is to solve the hardest problems in robotics: moving from
+            sim-to-real and making things work reliably in the physical world.&rdquo;
+          </p>
+          <footer class="mt-4 font-mono text-[10px] uppercase tracking-[0.18em] text-slate-500">
+            Research philosophy
+          </footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="section border-t border-white/10">
+    <div class="container-page">
+      <SectionHeading
+        eyebrow="Education"
+        title="Training across mechanics, control, and robotics."
+      />
+      <div class="mt-8 grid gap-4 md:grid-cols-2">
+        {
+          education.map((item) => (
+            <article class="card p-6 sm:p-7" data-reveal>
+              <div class="flex items-start justify-between gap-4">
+                <div class="grid h-11 w-11 place-items-center rounded-xl border border-accent-400/20 bg-accent-400/10 text-accent-300">
+                  <GraduationCap class="h-5 w-5" />
+                </div>
+                <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-slate-500">
+                  {item.period}
+                </span>
+              </div>
+              <h3 class="mt-5 text-lg font-semibold text-slate-100">{item.school}</h3>
+              <p class="mt-1 text-sm text-slate-300">{item.degree}</p>
+              <p class="mt-2 text-xs leading-relaxed text-slate-500">{item.details}</p>
+              <p class="mt-3 font-mono text-[10px] uppercase tracking-[0.12em] text-accent-400/90">
+                {item.note}
+              </p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section border-t border-white/10">
+    <div class="container-page">
+      <SectionHeading
+        eyebrow="Research experience"
+        title="From theory to Digit hardware."
+        description="A chronological view of the projects and questions I have worked on."
+      />
+      <div class="mt-10">
+        <Timeline items={experience} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section border-t border-white/10">
+    <div class="container-page">
+      <SectionHeading
+        eyebrow="Toolkit"
+        title="Skills and tools"
+        description="The languages, frameworks, simulators, and hardware I use to build and deploy robotic systems."
+      />
+      <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          skills.map((group) => {
+            const Icon = group.icon;
+            return (
+              <article class="card p-6" data-reveal>
+                <div class="grid h-10 w-10 place-items-center rounded-xl border border-white/10 bg-white/[0.04] text-accent-300">
+                  <Icon class="h-4 w-4" />
+                </div>
+                <h3 class="mt-4 text-sm font-semibold text-slate-100">{group.title}</h3>
+                <ul class="mt-4 space-y-2">
+                  {group.items.map((item) => (
+                    <li class="text-sm text-slate-400">{item}</li>
+                  ))}
+                </ul>
+              </article>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section border-t border-white/10">
+    <div class="container-page">
+      <div class="grid gap-12 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
+        <div data-reveal>
+          <p class="eyebrow">Leadership & mentoring</p>
+          <h2 class="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
+            Building the community around the work.
+          </h2>
+          <p class="mt-4 text-sm leading-relaxed text-slate-400">
+            Beyond research, I enjoy organizing technical events, teaching hands-on robotics, and
+            mentoring students on their first research projects.
+          </p>
+          <div class="mt-8 card p-6">
+            <div class="flex items-center gap-3">
+              <Award class="h-5 w-5 text-accent-400" />
+              <h3 class="text-sm font-semibold text-slate-100">Awards</h3>
+            </div>
+            <ul class="mt-4 space-y-3 text-sm text-slate-400">
+              <li>George W. Laird Fellowship Finalist (top 10), University of Delaware</li>
+              <li>Undergraduate Research Award, IIT Bombay</li>
+              <li>JEE Advanced All India Rank 1687 (among 1.2M+ applicants)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          {
+            leadership.map((item) => (
+              <article class="card p-6 sm:p-7" data-reveal>
+                <div class="flex items-start justify-between gap-4">
+                  <div>
+                    <h3 class="text-lg font-semibold text-slate-100">{item.title}</h3>
+                    <p class="mt-1 text-sm text-slate-400">{item.role}</p>
+                  </div>
+                  <span class="shrink-0 font-mono text-[10px] uppercase tracking-[0.14em] text-slate-500">
+                    {item.period}
+                  </span>
+                </div>
+                <ul class="mt-5 space-y-2.5">
+                  {item.points.map((point) => (
+                    <li class="flex gap-3 text-sm leading-relaxed text-slate-400">
+                      <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-400/80" />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section border-t border-white/10">
+    <div class="container-page">
+      <div class="card flex flex-col gap-6 p-8 sm:flex-row sm:items-center sm:justify-between sm:p-10" data-reveal>
+        <div>
+          <h2 class="text-2xl font-semibold tracking-tight sm:text-3xl">Let&rsquo;s work together.</h2>
+          <p class="mt-2 text-sm text-slate-400">
+            I&rsquo;m happy to hear about robotics R&amp;D roles, research collaborations, and
+            interesting control problems.
+          </p>
+        </div>
+        <div class="flex shrink-0 flex-col gap-3 sm:flex-row">
+          <a href={`mailto:${site.email}`} class="btn btn-primary">
+            <Mail class="h-4 w-4" />
+            Email me
+          </a>
+          <a href={url('/contact/')} class="btn btn-secondary">
+            Contact
+            <ArrowUpRight class="h-4 w-4" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
