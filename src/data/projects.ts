@@ -150,8 +150,7 @@ export const projects: Project[] = [
     tags: ['LiDAR', 'DSP map', 'MPC', 'WBC', 'Digit', 'ROS 2'],
     cover: '/images/projects/lidar-cover.webp',
     coverAlt: 'Simulation view of the Digit humanoid navigating around a moving U-shaped obstacle.',
-    featured: true,
-    order: 2,
+    order: 5,
     platform: 'Agility Robotics Digit',
     overview: [
       'Navigating a humanoid through dynamic, non-convex environments requires tightly coupling onboard perception with footstep planning and whole-body control. This work presents a real-time framework that constructs spatio-temporal safe corridors directly from LiDAR-based particle representations.',
@@ -228,7 +227,8 @@ export const projects: Project[] = [
     cover: '/images/projects/shared-autonomy-collision.webp',
     coverAlt:
       'LiDAR map and lab view of a human and Digit co-transporting an object with a dynamic obstacle highlighted.',
-    order: 3,
+    featured: true,
+    order: 2,
     platform: 'Agility Robotics Digit',
     bullets: [
       'Estimates the human’s intended object velocity from physical interaction forces.',
@@ -259,7 +259,7 @@ export const projects: Project[] = [
   {
     slug: 'semantic-intent-shared-autonomy',
     title: 'Semantic Intent-Guided Shared Autonomy for Physical Human–Humanoid Collaboration',
-    shortTitle: 'Semantic Intent Shared Autonomy',
+    shortTitle: 'VLM-Guided Shared Autonomy',
     tagline: 'Vision-language perception and shared autonomy for intuitive physical collaboration.',
     summary:
       'A vision-language-guided shared-autonomy pipeline that interprets semantic intent and tracks task-relevant objects for physical collaboration.',
@@ -271,6 +271,7 @@ export const projects: Project[] = [
     cover: '/images/projects/vlm-shared-autonomy.webp',
     coverAlt:
       'LiDAR point cloud and lab view showing a human collaborator highlighted by semantic perception.',
+    featured: true,
     order: 4,
     platform: 'Agility Robotics Digit',
     bullets: [
@@ -313,7 +314,8 @@ export const projects: Project[] = [
     tags: ['Reinforcement learning', 'PPO', 'mjlab', 'MuJoCo-Warp', 'rsl_rl', 'Digit'],
     cover: '/images/projects/digit-rl.webp',
     coverAlt: 'The Digit humanoid standing in a lab with a researcher nearby.',
-    order: 5,
+    featured: true,
+    order: 3,
     platform: 'Agility Robotics Digit v3',
     bullets: [
       'Trains standing and locomotion policies for Digit v3 with PPO.',
@@ -356,7 +358,6 @@ export const projects: Project[] = [
     cover: '/images/projects/capturability-cover.webp',
     coverAlt:
       'Simulation of Digit walking toward a doorway with a plot of the divergent component of motion.',
-    featured: true,
     order: 6,
     platform: 'Agility Robotics Digit',
     overview: [
@@ -536,4 +537,6 @@ export const projects: Project[] = [
   },
 ];
 
-export const featuredProjects = projects.filter((project) => project.featured);
+export const featuredProjects = projects
+  .filter((project) => project.featured)
+  .sort((a, b) => a.order - b.order);

@@ -20,12 +20,13 @@ import { site } from '../../data/site';
 import { url } from '../../lib/url';
 
 export function getStaticPaths() {
-  return projects.map((project, index) => ({
+  const orderedProjects = [...projects].sort((a, b) => a.order - b.order);
+  return orderedProjects.map((project, index) => ({
     params: { slug: project.slug },
     props: {
       project,
-      prev: projects[(index - 1 + projects.length) % projects.length],
-      next: projects[(index + 1) % projects.length],
+      prev: orderedProjects[(index - 1 + orderedProjects.length) % orderedProjects.length],
+      next: orderedProjects[(index + 1) % orderedProjects.length],
     },
   }));
 }

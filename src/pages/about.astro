@@ -54,6 +54,7 @@ const experience = [
     points: [
       'Developing a framework that switches the humanoid between leader and follower roles to adjust the human’s intended trajectory around obstacles beyond their view.',
       'Implemented force-based human intent estimation, a nonlinear MPC for autonomy switching, and a unified low-level MPC-QP controller.',
+      'Built a vision-language (Qwen3-VL) and LiDAR perception stack for semantic intent and 3D object tracking.',
       'Working toward onboard LiDAR-based free-space prediction for faster high-level planning.',
     ],
   },
@@ -84,12 +85,27 @@ const skills = [
   {
     icon: Cpu,
     title: 'Programming & AI/ML',
-    items: ['Python', 'C++', 'PyTorch', 'TensorFlow', 'MATLAB'],
+    items: [
+      'Python',
+      'C++',
+      'PyTorch',
+      'TensorFlow',
+      'MATLAB',
+      'Reinforcement learning (PPO)',
+      'Vision-language models',
+    ],
   },
   {
     icon: Bot,
     title: 'Robotics & Systems',
-    items: ['ROS 2', 'IP networking', 'Real-time control', 'Motion capture', 'Force/torque sensing'],
+    items: [
+      'ROS 2',
+      'MPC-QP',
+      'CasADi / qpOASES',
+      'Real-time control',
+      'Motion capture',
+      'Force/torque sensing',
+    ],
   },
   {
     icon: CircuitBoard,
@@ -142,8 +158,9 @@ const leadership = [
           <p class="mt-6 max-w-2xl text-base leading-relaxed text-slate-400">
             I&rsquo;m a Ph.D. candidate in Mechanical Engineering at the University of Delaware,
             working in the Human-Oriented Robotics and Control (HORC) Lab with Prof. Panagiotis
-            Artemiadis. My research focuses on control frameworks that let humanoid robots
-            physically collaborate with people and move reliably through real environments.
+            Artemiadis. My research focuses on MPC-QP control, perception, and learning frameworks
+            that let humanoid robots physically collaborate with people and move reliably through
+            real environments.
           </p>
           <p class="mt-4 max-w-2xl text-base leading-relaxed text-slate-400">
             I care about the full stack: the dynamics and optimization behind a controller, the

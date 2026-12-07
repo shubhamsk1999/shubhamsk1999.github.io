@@ -10,7 +10,7 @@ export const site = {
   email: 'shubhamk@udel.edu',
   location: 'Newark, Delaware, USA',
   description:
-    'Shubham S. Kumbhar is a robotics Ph.D. candidate at the University of Delaware working on physical human–humanoid collaboration, legged locomotion, model predictive control, and learning-based control.',
+    'Shubham S. Kumbhar is a robotics Ph.D. candidate at the University of Delaware working on physical human–humanoid collaboration, MPC-QP control, vision-language perception, and reinforcement learning for legged robots.',
   url: 'https://shubhamsk1999.github.io',
   // Preview mode adds noindex/nofollow to every page and disallows crawling.
   // Set to false and update public/robots.txt when the site is ready to be public.

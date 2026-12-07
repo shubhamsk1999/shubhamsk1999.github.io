@@ -3,6 +3,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import { projects } from '../../data/projects';
 
+const orderedProjects = [...projects].sort((a, b) => a.order - b.order);
+
 const filters = [
   { label: 'All', value: 'all' },
   { label: 'Human–Humanoid', value: 'Human-Humanoid' },
@@ -56,7 +58,7 @@ const filters = [
 
       <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3" data-project-grid>
         {
-          projects.map((project) => (
+          orderedProjects.map((project) => (
             <div
               data-project-card
               data-categories={project.categories.join(' ')}
