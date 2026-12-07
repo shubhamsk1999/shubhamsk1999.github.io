@@ -5,7 +5,6 @@ import {
   Download,
   Footprints,
   Handshake,
-  Mail,
   MapPin,
   Radar,
 } from '@lucide/astro';
@@ -192,41 +191,6 @@ const focus = [
         {selectedPublications.map((publication) => (
           <PublicationItem publication={publication} />
         ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="section border-t border-white/10">
-    <div class="container-page">
-      <div
-        class="relative overflow-hidden rounded-[2rem] border border-accent-400/20 bg-gradient-to-br from-accent-400/10 via-white/[0.02] to-transparent p-8 sm:p-12"
-        data-reveal
-      >
-        <div
-          class="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-accent-400/15 blur-3xl"
-        >
-        </div>
-        <div class="relative max-w-2xl">
-          <p class="eyebrow">Open to conversations</p>
-          <h2 class="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
-            Have a hard robotics problem?
-          </h2>
-          <p class="mt-4 text-sm leading-relaxed text-slate-400 sm:text-base">
-            I&rsquo;m interested in roles where model-based control, learning, and real hardware
-            meet—especially humanoids, physical interaction, and legged autonomy. If that sounds
-            like your team, I&rsquo;d love to talk.
-          </p>
-          <div class="mt-7 flex flex-col gap-3 sm:flex-row">
-            <a href={`mailto:${site.email}`} class="btn btn-primary">
-              <Mail class="h-4 w-4" />
-              {site.email}
-            </a>
-            <a href={url('/contact/')} class="btn btn-secondary">
-              More ways to connect
-              <ArrowUpRight class="h-4 w-4" />
-            </a>
-          </div>
-        </div>
       </div>
     </div>
   </section>
