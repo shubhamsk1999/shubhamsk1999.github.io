@@ -210,8 +210,8 @@ export const projects: Project[] = [
     year: '2026',
     status: 'In preparation',
     detailLevel: 'bullets',
-    categories: ['Human-Humanoid'],
-    tags: ['Shared autonomy', 'Nonlinear MPC', 'Force estimation', 'LiDAR', 'Digit'],
+    categories: ['Human-Humanoid', 'Perception'],
+    tags: ['Shared autonomy', 'Nonlinear MPC', 'Perception', 'Force estimation', 'LiDAR', 'Digit'],
     cover: '/images/projects/shared-autonomy-collision.webp',
     coverAlt:
       'LiDAR map and lab view of a human and Digit co-transporting an object with a dynamic obstacle highlighted.',
