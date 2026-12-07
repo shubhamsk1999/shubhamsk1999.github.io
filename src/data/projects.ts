@@ -103,18 +103,6 @@ export const projects: Project[] = [
       'Force/torque sensing',
     ],
     youtubeId: 'VeCh9ycYWWA',
-    gallery: [
-      {
-        src: '/images/projects/transportation-framework.webp',
-        alt: 'Control framework diagram showing MPC, I-LIP, admittance, and low-level QP blocks.',
-        caption: 'Control architecture: high-level I-LIP planning, stiffness modulation, and low-level QP.',
-      },
-      {
-        src: '/images/projects/transportation-icra.webp',
-        alt: 'Simulation of the Digit humanoid tracking a desired trajectory while carrying a box.',
-        caption: 'Compliant co-transport behavior in simulation (ICRA 2025).',
-      },
-    ],
     publications: [
       {
         label: 'Kumbhar, Kulkarni & Artemiadis — Autonomous Robots, 2026',
