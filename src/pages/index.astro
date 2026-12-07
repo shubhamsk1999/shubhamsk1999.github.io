@@ -1,9 +1,7 @@
 ---
 import {
   ArrowUpRight,
-  Bot,
   BrainCircuit,
-  Cpu,
   Download,
   Footprints,
   Handshake,
@@ -25,13 +23,6 @@ const selectedPublications = sortPublications(publications)
     ['Published', 'Accepted', 'Preprint'].includes(publication.status)
   )
   .slice(0, 4);
-
-const capabilities = [
-  { icon: Cpu, value: 'MPC + QP', label: 'Control & optimization' },
-  { icon: Radar, value: 'VLM + LiDAR', label: 'Perception & autonomy' },
-  { icon: BrainCircuit, value: 'PPO + RL', label: 'Learning & sim-to-real' },
-  { icon: Bot, value: 'Digit', label: 'Real-world humanoid' },
-];
 
 const focus = [
   {
@@ -136,46 +127,6 @@ const focus = [
     </div>
   </section>
 
-  <section class="border-y border-white/10 bg-white/[0.015]">
-    <div class="container-page grid grid-cols-2 gap-y-7 py-8 sm:grid-cols-4 sm:gap-y-0">
-      {
-        capabilities.map((capability) => {
-          const Icon = capability.icon;
-          return (
-            <div
-              class="flex flex-col items-center px-4 text-center sm:border-l sm:border-white/10 sm:first:border-l-0"
-              data-reveal
-            >
-              <Icon class="h-5 w-5 text-accent-400/80" />
-              <div class="mt-2 font-display text-lg font-semibold tracking-tight text-slate-100 sm:text-xl">
-                {capability.value}
-              </div>
-              <div class="mt-1 font-mono text-[9px] uppercase tracking-[0.14em] text-slate-500">
-                {capability.label}
-              </div>
-            </div>
-          );
-        })
-      }
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container-page">
-      <SectionHeading
-        eyebrow="Selected work"
-        title="Featured projects"
-        description="Physical human–humanoid collaboration, shared autonomy, vision-language perception, and reinforcement learning—research spanning MPC-QP control, onboard perception, and sim-to-real deployment on the Digit humanoid."
-        link="/projects/"
-        linkLabel="All projects"
-      />
-
-      <div class="mt-10 grid gap-6 md:grid-cols-2">
-        {featuredProjects.map((project) => <ProjectCard project={project} />)}
-      </div>
-    </div>
-  </section>
-
   <section class="section border-t border-white/10">
     <div class="container-page">
       <SectionHeading
@@ -204,6 +155,22 @@ const focus = [
             );
           })
         }
+      </div>
+    </div>
+  </section>
+
+  <section class="section border-t border-white/10">
+    <div class="container-page">
+      <SectionHeading
+        eyebrow="Selected work"
+        title="Featured projects"
+        description="Physical human–humanoid collaboration, shared autonomy, vision-language perception, and reinforcement learning—research spanning MPC-QP control, onboard perception, and sim-to-real deployment on the Digit humanoid."
+        link="/projects/"
+        linkLabel="All projects"
+      />
+
+      <div class="mt-10 grid gap-6 md:grid-cols-2">
+        {featuredProjects.map((project) => <ProjectCard project={project} />)}
       </div>
     </div>
   </section>
