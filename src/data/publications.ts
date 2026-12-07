@@ -66,10 +66,10 @@ export const publications: Publication[] = [
     title:
       'LiDAR-based humanoid navigation in dynamic, non-convex environments via spatio-temporal safe corridors',
     authors: 'S. S. Kumbhar and P. Artemiadis',
-    venue: 'arXiv preprint',
+    venue: 'IEEE Robotics and Automation Letters (RA-L)',
     year: '2026',
-    type: 'Preprint',
-    status: 'Preprint',
+    type: 'Journal',
+    status: 'Under review',
     links: [{ label: 'arXiv', href: 'https://arxiv.org/abs/2610.17232' }],
   },
   {
@@ -140,10 +140,17 @@ export const publications: Publication[] = [
   },
 ];
 
+const publishedStatuses: PublicationStatus[] = ['Published', 'Accepted'];
+
 export const publicationCounts = {
-  journals: publications.filter((p) => p.type === 'Journal').length,
-  conferences: publications.filter((p) => p.type === 'Conference').length,
-  preprints: publications.filter((p) => p.type === 'Preprint').length,
+  journals: publications.filter(
+    (p) => p.type === 'Journal' && publishedStatuses.includes(p.status)
+  ).length,
+  conferences: publications.filter(
+    (p) => p.type === 'Conference' && publishedStatuses.includes(p.status)
+  ).length,
+  underReview: publications.filter((p) => p.status === 'Under review').length,
+  inPreparation: publications.filter((p) => p.status === 'In preparation').length,
 };
 
 export function sortPublications(items: Publication[]): Publication[] {

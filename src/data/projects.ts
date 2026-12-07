@@ -126,8 +126,8 @@ export const projects: Project[] = [
     summary:
       'A full-stack LiDAR perception, safe-corridor planning, LIP-MPC, and whole-body control framework for the Digit humanoid.',
     year: '2026',
-    status: 'Preprint',
-    statusNote: 'arXiv 2026',
+    status: 'Under review',
+    statusNote: 'IEEE RA-L · arXiv 2026',
     detailLevel: 'full',
     categories: ['Locomotion', 'Perception'],
     tags: ['LiDAR', 'DSP map', 'MPC', 'WBC', 'Digit', 'ROS 2'],

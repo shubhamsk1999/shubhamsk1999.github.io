@@ -16,24 +16,20 @@ const filters = [
   { label: 'All', value: 'all' },
   { label: 'Journal', value: 'Journal' },
   { label: 'Conference', value: 'Conference' },
-  { label: 'Preprint', value: 'Preprint' },
   { label: 'Manuscript', value: 'Manuscript' },
 ];
 
 const stats = [
   { value: publicationCounts.journals, label: 'Journal articles' },
   { value: publicationCounts.conferences, label: 'Conference papers' },
-  { value: publicationCounts.preprints, label: 'Preprints' },
-  {
-    value: publications.filter((publication) => publication.type === 'Manuscript').length,
-    label: 'In progress',
-  },
+  { value: publicationCounts.underReview, label: 'Under review' },
+  { value: publicationCounts.inPreparation, label: 'In preparation' },
 ];
 ---
 
 <BaseLayout
   title="Publications"
-  description="Peer-reviewed publications and preprints by Shubham S. Kumbhar on human–humanoid collaboration, legged locomotion, model predictive control, and robotics."
+  description="Publications by Shubham S. Kumbhar — journal articles, conference papers, and manuscripts on human–humanoid collaboration, legged locomotion, model predictive control, and robotics."
 >
   <section class="section pt-16 sm:pt-24">
     <div class="container-page">
@@ -44,7 +40,7 @@ const stats = [
             Research, written down.
           </h1>
           <p class="mt-6 max-w-2xl text-base leading-relaxed text-slate-400 sm:text-lg">
-            Journal articles, conference papers, and preprints on physical human–humanoid
+            Journal articles, conference papers, and manuscripts on physical human–humanoid
             interaction, legged locomotion, optimization-based control, and learning.
           </p>
           <p class="mt-3 font-mono text-[10px] uppercase tracking-[0.16em] text-slate-500">
