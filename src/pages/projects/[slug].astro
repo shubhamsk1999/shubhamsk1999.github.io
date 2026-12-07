@@ -3,7 +3,6 @@ import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
-  Calendar,
   Cpu,
   ExternalLink,
   FileText,
@@ -16,7 +15,6 @@ import VideoEmbed from '../../components/VideoEmbed.astro';
 import LocalVideo from '../../components/LocalVideo.astro';
 import { projects } from '../../data/projects';
 import type { Project, ProjectLink } from '../../data/projects';
-import { site } from '../../data/site';
 import { url } from '../../lib/url';
 
 export function getStaticPaths() {
@@ -153,7 +151,7 @@ const linkIcon = (icon?: ProjectLink['icon']) => {
   </section>
 
   <section class="border-t border-white/10 pb-20 pt-12 sm:pt-16">
-    <div class="container-page grid gap-12 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16">
+    <div class="mx-auto w-full max-w-5xl px-5 sm:px-8">
       <div class="min-w-0">
         {
           project.youtubeId ? (
@@ -299,35 +297,6 @@ const linkIcon = (icon?: ProjectLink['icon']) => {
         }
       </div>
 
-      <aside class="lg:pt-2">
-        <div class="sticky top-24 space-y-4">
-          <div class="card p-6" data-reveal>
-            <h2 class="text-sm font-semibold text-slate-100">Interested in this work?</h2>
-            <p class="mt-2 text-sm leading-relaxed text-slate-400">
-              I&rsquo;m happy to discuss the technical details, code, or potential collaborations.
-            </p>
-            <a href={`mailto:${site.email}`} class="btn btn-secondary mt-4 w-full text-xs">
-              Get in touch
-              <ArrowUpRight class="h-3.5 w-3.5" />
-            </a>
-          </div>
-          <div class="card p-6" data-reveal>
-            <h2 class="font-mono text-[10px] uppercase tracking-[0.16em] text-slate-500">
-              Project details
-            </h2>
-            <div class="mt-4 space-y-3 text-xs text-slate-400">
-              <p class="flex items-center gap-2">
-                <Calendar class="h-3.5 w-3.5 text-accent-400/80" />
-                {project.year}
-              </p>
-              <p class="flex items-center gap-2">
-                <Cpu class="h-3.5 w-3.5 text-accent-400/80" />
-                {project.platform ?? 'Robotics research'}
-              </p>
-            </div>
-          </div>
-        </div>
-      </aside>
     </div>
   </section>
 
