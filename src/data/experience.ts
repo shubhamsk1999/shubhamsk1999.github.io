@@ -50,7 +50,7 @@ export const experience = [
       'Designed and manufactured a 7-DOF lower-limb exoskeleton for gait rehabilitation of stroke patients.',
       'Implemented PD control on a dSPACE MicroLabBox and an adaptive assist-as-needed controller derived using Lyapunov theory.',
       'Estimated human joint torques from exoskeleton pose and force/torque measurements.',
-      'Published the work at IMECE 2022 and received the Undergraduate Research Award at IIT Bombay.',
+      'Published the work at IMECE 2022.',
     ],
   },
 ];
