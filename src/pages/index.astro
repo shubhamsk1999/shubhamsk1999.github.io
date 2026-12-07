@@ -14,15 +14,18 @@ import SectionHeading from '../components/SectionHeading.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import PublicationItem from '../components/PublicationItem.astro';
 import { featuredProjects } from '../data/projects';
-import { publications, sortPublications } from '../data/publications';
+import { publications } from '../data/publications';
 import { site } from '../data/site';
 import { url } from '../lib/url';
 
-const selectedPublications = sortPublications(publications)
-  .filter((publication) =>
-    ['Published', 'Accepted', 'Preprint'].includes(publication.status)
-  )
-  .slice(0, 4);
+const selectedPublications = [
+  'auton-robots-2026',
+  'lidar-navigation-2026',
+  'jirs-2026',
+  'humanoids-2026',
+]
+  .map((id) => publications.find((publication) => publication.id === id))
+  .filter((publication) => publication !== undefined);
 
 const focus = [
   {
@@ -118,7 +121,7 @@ const focus = [
             sizes="(min-width: 1024px) 420px, 85vw"
             width="640"
             height="800"
-            alt="Shubham Kumbhar standing in front of a waterfall."
+            alt="Portrait of Shubham Kumbhar."
             class="aspect-[4/5] w-full object-cover"
             fetchpriority="high"
           />
