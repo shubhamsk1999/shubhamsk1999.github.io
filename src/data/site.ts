@@ -36,12 +36,6 @@ export const site = {
       icon: 'scholar' as SocialIcon,
       handle: 'Citation profile',
     },
-    {
-      label: 'YouTube',
-      href: 'https://www.youtube.com/@shubhamkumbhar3307',
-      icon: 'youtube' as SocialIcon,
-      handle: '@shubhamkumbhar3307',
-    },
   ],
   nav: [
     { label: 'Home', href: '/' },
