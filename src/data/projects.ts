@@ -50,7 +50,7 @@ export type Project = {
   youtubeId?: string;
   video?: { src: string; poster: string; title: string };
   gallery?: ProjectMedia[];
-  publications?: { label: string; href: string }[];
+  publications?: { label: string; href?: string; status?: string }[];
   links?: ProjectLink[];
 };
 
@@ -392,6 +392,10 @@ export const projects: Project[] = [
       {
         label: 'Kyriakopoulos et al. — Humanoids 2026, accepted',
         href: 'https://arxiv.org/abs/2611.10169',
+      },
+      {
+        label: 'Kumbhar, Narkhede & Poulakakis — ECC 2027',
+        status: 'Under review',
       },
     ],
     links: [

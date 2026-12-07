@@ -133,15 +133,26 @@ const { project, prev, next } = Astro.props;
                   <ul class="mt-5 space-y-2">
                     {project.publications.map((publication) => (
                       <li>
-                        <a
-                          href={publication.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          class="flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-white/[0.025] px-4 py-3 text-sm text-slate-300 transition hover:border-accent-400/40 hover:text-accent-300"
-                        >
-                          <span>{publication.label}</span>
-                          <ArrowUpRight class="h-4 w-4 shrink-0 text-slate-500" />
-                        </a>
+                        {publication.href ? (
+                          <a
+                            href={publication.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-white/[0.025] px-4 py-3 text-sm text-slate-300 transition hover:border-accent-400/40 hover:text-accent-300"
+                          >
+                            <span>{publication.label}</span>
+                            <ArrowUpRight class="h-4 w-4 shrink-0 text-slate-500" />
+                          </a>
+                        ) : (
+                          <div class="flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-white/[0.025] px-4 py-3 text-sm text-slate-300">
+                            <span>{publication.label}</span>
+                            {publication.status && (
+                              <span class="shrink-0 rounded-full border border-amber-400/25 bg-amber-400/10 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.12em] text-amber-300">
+                                {publication.status}
+                              </span>
+                            )}
+                          </div>
+                        )}
                       </li>
                     ))}
                   </ul>

@@ -117,13 +117,13 @@ export const publications: Publication[] = [
     ],
   },
   {
-    id: 'lcss-manuscript',
+    id: 'ecc-2027',
     title:
       'Closed-loop recursive feasibility of LIP-based bipedal locomotion in constrained regions',
     authors: 'S. S. Kumbhar, K. S. Narkhede, and I. Poulakakis',
-    venue: 'IEEE Control Systems Letters (L-CSS)',
-    year: '2026',
-    type: 'Manuscript',
+    venue: 'European Control Conference (ECC)',
+    year: '2027',
+    type: 'Conference',
     status: 'Under review',
     links: [],
   },
