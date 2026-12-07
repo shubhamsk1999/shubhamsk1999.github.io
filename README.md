@@ -40,6 +40,8 @@ npm run preview  # preview the production build
 | Publications, statuses, links | `src/data/publications.ts` |
 | Home page | `src/pages/index.astro` |
 | About page | `src/pages/about.astro` |
+| Leadership & service page | `src/pages/leadership.astro` |
+| Leadership/mentorship data | `src/data/leadership.ts` |
 | Projects index | `src/pages/projects/index.astro` |
 | Project detail template | `src/pages/projects/[slug].astro` |
 | Publications page | `src/pages/publications.astro` |

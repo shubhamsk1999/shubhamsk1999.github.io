@@ -55,25 +55,3 @@ export const experience = [
   },
 ];
 
-export const leadership = [
-  {
-    title: 'Robotics Graduate Student Organization (RGSO)',
-    role: 'President · Vice President · Treasurer · Founding member',
-    period: 'Oct 2023 – Present',
-    points: [
-      'Led an industry panel with the UD Career Center, securing speakers from NVIDIA, Persona AI, and universities.',
-      'Directed AeroQuest, a hands-on drone project for students covering ROS, control, simulation, and estimation.',
-      'Managed a weekly seminar series in collaboration with the Center for Autonomous and Robotic Systems (CARS).',
-    ],
-  },
-  {
-    title: 'Mentorship',
-    role: 'MS and undergraduate researchers',
-    period: '2024 – 2025',
-    points: [
-      'Human intent prediction: designed an EKF to estimate the leader’s intention in physical human–humanoid interaction.',
-      'Motion and force/torque data collection: developed C++ calibration and ROS 2 data-collection nodes for ATI sensors and motion capture.',
-      'Passive wrists and object for Digit: supported the design and fabrication of a custom object with force/torque sensing.',
-    ],
-  },
-];

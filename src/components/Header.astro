@@ -34,7 +34,7 @@ const isActive = (href: string) => {
       </span>
     </a>
 
-    <nav class="hidden items-center gap-1 md:flex" aria-label="Primary navigation">
+    <nav class="hidden items-center gap-1 lg:flex" aria-label="Primary navigation">
       {
         site.nav.map((item) => (
           <a
@@ -67,7 +67,7 @@ const isActive = (href: string) => {
       </a>
       <button
         type="button"
-        class="grid h-10 w-10 place-items-center rounded-xl border border-white/10 bg-white/5 text-slate-200 transition hover:border-accent-400/40 hover:text-accent-300 md:hidden"
+        class="grid h-10 w-10 place-items-center rounded-xl border border-white/10 bg-white/5 text-slate-200 transition hover:border-accent-400/40 hover:text-accent-300 lg:hidden"
         aria-label="Open menu"
         aria-expanded="false"
         aria-controls="mobile-menu"
@@ -79,7 +79,7 @@ const isActive = (href: string) => {
     </div>
   </div>
 
-  <div id="mobile-menu" class="hidden border-t border-white/10 bg-ink-950/95 md:hidden">
+  <div id="mobile-menu" class="hidden border-t border-white/10 bg-ink-950/95 lg:hidden">
     <nav class="container-page flex flex-col gap-1 py-4" aria-label="Mobile navigation">
       {
         site.nav.map((item) => (
