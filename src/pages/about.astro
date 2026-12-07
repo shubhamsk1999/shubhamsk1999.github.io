@@ -15,7 +15,6 @@ import {
 } from '@lucide/astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionHeading from '../components/SectionHeading.astro';
-import Timeline from '../components/Timeline.astro';
 import Tag from '../components/Tag.astro';
 import { site } from '../data/site';
 import { url } from '../lib/url';
@@ -37,58 +36,22 @@ const education = [
   },
 ];
 
-const experience = [
+
+const awards = [
   {
-    period: 'Nov 2025 – Present',
-    title: 'Collaborative Lifting and Locomotion using Deep Reinforcement Learning',
-    org: 'HORC Lab, University of Delaware · Ph.D. Thesis',
-    points: [
-      'Developing RL policies for the Digit humanoid to collaborate with a human on lifting tasks under substantial variation in object inertial properties.',
-      'Configured simulated environments with Digit and an object, and collected human–human collaboration data for modeling.',
-    ],
+    title: 'George W. Laird Fellowship Finalist',
+    org: 'University of Delaware',
+    detail: 'Top-10 finalist',
   },
   {
-    period: 'Dec 2025 – Present',
-    title: 'Shared Autonomy for Safe Human–Humanoid Co-Transportation',
-    org: 'HORC Lab, University of Delaware · Ph.D. Thesis',
-    points: [
-      'Developing a framework that switches the humanoid between leader and follower roles to adjust the human’s intended trajectory around obstacles beyond their view.',
-      'Implemented force-based human intent estimation, a nonlinear MPC for autonomy switching, and a unified low-level MPC-QP controller.',
-      'Built a vision-language (Qwen3-VL) and LiDAR perception stack for semantic intent and 3D object tracking.',
-      'Working toward onboard LiDAR-based free-space prediction for faster high-level planning.',
-    ],
+    title: 'Undergraduate Research Award',
+    org: 'Indian Institute of Technology Bombay',
+    detail: 'For undergraduate research at the INDUS Lab',
   },
   {
-    period: 'Sept 2023 – Sept 2025',
-    title: 'Physical Human–Humanoid Collaboration',
-    org: 'HORC Lab, University of Delaware · Ph.D. Thesis',
-    points: [
-      'Developed a hierarchical MPC-QP control framework for physical human–humanoid co-transportation, validated on the physical Digit platform with loads up to 16 kg.',
-      'Designed the Interaction Linear Inverted Pendulum (I-LIP) with an admittance model for compliant footstep planning, plus an object-informed QP whole-body controller.',
-      'Introduced an efficiency metric showing how compliance improves human efficiency and robot balance.',
-      'Built a ROS 2 C++ deployment pipeline with shared memory, motion capture, and force/torque sensing.',
-    ],
-  },
-  {
-    period: 'Dec 2022 – Dec 2023',
-    title: 'Bipedal Navigation in Cluttered Spaces using the Capturability Framework',
-    org: 'DRAIL Lab, University of Delaware · Research',
-    points: [
-      'Derived N-step capture regions for the Linear Inverted Pendulum under asymmetric reachability constraints.',
-      'Designed a recursively feasible MPC for safe footstep planning in constrained environments, with capturability-aware switching between safe corridors.',
-      'Established sufficient conditions for recursive feasibility of the full MPC–QP loop using control barrier functions.',
-    ],
-  },
-  {
-    period: '2019 – 2022',
-    title: 'Undergraduate Research — Lower-Limb Exoskeleton for Gait Rehabilitation',
-    org: 'INDUS Lab, IIT Bombay · Advisor: Prof. Vivek Sangwan',
-    points: [
-      'Designed and manufactured a 7-DOF lower-limb exoskeleton for gait rehabilitation of stroke patients.',
-      'Implemented PD control on a dSPACE MicroLabBox and an adaptive assist-as-needed controller derived using Lyapunov theory.',
-      'Estimated human joint torques from exoskeleton pose and force/torque measurements.',
-      'Published the work at IMECE 2022 and received the Undergraduate Research Award at IIT Bombay.',
-    ],
+    title: 'JEE Advanced — All India Rank 1687',
+    org: 'Among 1.2M+ applicants',
+    detail: 'National engineering entrance examination',
   },
 ];
 
@@ -130,28 +93,7 @@ const skills = [
   },
 ];
 
-const leadership = [
-  {
-    title: 'Robotics Graduate Student Organization (RGSO)',
-    role: 'President · Vice President · Treasurer · Founding member',
-    period: 'Oct 2023 – Present',
-    points: [
-      'Led an industry panel with the UD Career Center, securing speakers from NVIDIA, Persona AI, and universities.',
-      'Directed AeroQuest, a hands-on drone project for students covering ROS, control, simulation, and estimation.',
-      'Managed a weekly seminar series in collaboration with the Center for Autonomous and Robotic Systems (CARS).',
-    ],
-  },
-  {
-    title: 'Mentorship',
-    role: 'MS and undergraduate researchers',
-    period: '2024 – 2025',
-    points: [
-      'Human intent prediction: designed an EKF to estimate the leader’s intention in physical human–humanoid interaction.',
-      'Motion and force/torque data collection: developed C++ calibration and ROS 2 data-collection nodes for ATI sensors and motion capture.',
-      'Passive wrists and object for Digit: supported the design and fabrication of a custom object with force/torque sensing.',
-    ],
-  },
-];
+
 ---
 
 <BaseLayout
@@ -254,31 +196,9 @@ const leadership = [
 
   <section class="section border-t border-white/10">
     <div class="container-page">
-      <div class="grid gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
-        <div data-reveal>
-          <p class="eyebrow">Research statement</p>
-          <h2 class="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
-            Make it work in the physical world.
-          </h2>
-        </div>
-        <blockquote class="relative border-l border-accent-400/40 pl-6 sm:pl-8" data-reveal>
-          <p class="text-lg leading-relaxed text-slate-300 sm:text-xl">
-            &ldquo;My core drive is to solve the hardest problems in robotics: moving from
-            sim-to-real and making things work reliably in the physical world.&rdquo;
-          </p>
-          <footer class="mt-4 font-mono text-[10px] uppercase tracking-[0.18em] text-slate-500">
-            Research philosophy
-          </footer>
-        </blockquote>
-      </div>
-    </div>
-  </section>
-
-  <section class="section border-t border-white/10">
-    <div class="container-page">
       <SectionHeading
-        eyebrow="Education"
-        title="Training across mechanics, control, and robotics."
+        eyebrow="Academic background"
+        title="Education"
       />
       <div class="mt-8 grid gap-4 md:grid-cols-2">
         {
@@ -308,12 +228,27 @@ const leadership = [
   <section class="section border-t border-white/10">
     <div class="container-page">
       <SectionHeading
-        eyebrow="Research experience"
-        title="From theory to Digit hardware."
-        description="A chronological view of the projects and questions I have worked on."
+        eyebrow="Honors"
+        title="Awards & recognition"
+        description="Fellowships, research awards, and national entrance rankings."
       />
-      <div class="mt-10">
-        <Timeline items={experience} />
+      <div class="mt-8 grid gap-4 md:grid-cols-3">
+        {
+          awards.map((award) => (
+            <article class="card p-6 sm:p-7" data-reveal>
+              <div class="grid h-11 w-11 place-items-center rounded-xl border border-accent-400/20 bg-accent-400/10 text-accent-300">
+                <Award class="h-5 w-5" />
+              </div>
+              <h3 class="mt-5 text-lg font-semibold leading-snug text-slate-100">
+                {award.title}
+              </h3>
+              <p class="mt-2 text-sm text-slate-400">{award.org}</p>
+              <p class="mt-2 font-mono text-[10px] uppercase tracking-[0.12em] text-slate-500">
+                {award.detail}
+              </p>
+            </article>
+          ))
+        }
       </div>
     </div>
   </section>
@@ -344,60 +279,6 @@ const leadership = [
             );
           })
         }
-      </div>
-    </div>
-  </section>
-
-  <section class="section border-t border-white/10">
-    <div class="container-page">
-      <div class="grid gap-12 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
-        <div data-reveal>
-          <p class="eyebrow">Leadership & mentoring</p>
-          <h2 class="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
-            Building the community around the work.
-          </h2>
-          <p class="mt-4 text-sm leading-relaxed text-slate-400">
-            Beyond research, I enjoy organizing technical events, teaching hands-on robotics, and
-            mentoring students on their first research projects.
-          </p>
-          <div class="mt-8 card p-6">
-            <div class="flex items-center gap-3">
-              <Award class="h-5 w-5 text-accent-400" />
-              <h3 class="text-sm font-semibold text-slate-100">Awards</h3>
-            </div>
-            <ul class="mt-4 space-y-3 text-sm text-slate-400">
-              <li>George W. Laird Fellowship Finalist (top 10), University of Delaware</li>
-              <li>Undergraduate Research Award, IIT Bombay</li>
-              <li>JEE Advanced All India Rank 1687 (among 1.2M+ applicants)</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="space-y-4">
-          {
-            leadership.map((item) => (
-              <article class="card p-6 sm:p-7" data-reveal>
-                <div class="flex items-start justify-between gap-4">
-                  <div>
-                    <h3 class="text-lg font-semibold text-slate-100">{item.title}</h3>
-                    <p class="mt-1 text-sm text-slate-400">{item.role}</p>
-                  </div>
-                  <span class="shrink-0 font-mono text-[10px] uppercase tracking-[0.14em] text-slate-500">
-                    {item.period}
-                  </span>
-                </div>
-                <ul class="mt-5 space-y-2.5">
-                  {item.points.map((point) => (
-                    <li class="flex gap-3 text-sm leading-relaxed text-slate-400">
-                      <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-400/80" />
-                      <span>{point}</span>
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            ))
-          }
-        </div>
       </div>
     </div>
   </section>
