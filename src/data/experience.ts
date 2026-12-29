@@ -1,4 +1,4 @@
-// Research experience shown on the Experience page.
+// Research experience shown on the Projects page.
 
 export const experience = [
   {

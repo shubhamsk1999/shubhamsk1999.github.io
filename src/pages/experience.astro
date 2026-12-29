@@ -1,117 +1,22 @@
 ---
-import { Bot, CircuitBoard, Cpu, GraduationCap } from '@lucide/astro';
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Timeline from '../components/Timeline.astro';
-import { education, skills } from '../data/academics';
-import { experience } from '../data/experience';
-import { site } from '../data/site';
 import { url } from '../lib/url';
 
-const skillIcons = {
-  software: Cpu,
-  simulation: CircuitBoard,
-  hardware: Bot,
-};
+const target = url('/projects/#experience');
 ---
 
-<BaseLayout
-  title="Experience"
-  description="Research experience, education, and technical skills of Shubham S. Kumbhar — robotics Ph.D. candidate at the University of Delaware."
->
-  <section class="container-page pb-8 pt-2">
-    <div class="mx-auto max-w-4xl text-center">
-      <h1 class="text-4xl font-bold sm:text-5xl">Experience</h1>
-      <p class="mt-5 text-base leading-relaxed text-ink sm:text-lg">
-        I am a Ph.D. candidate in Mechanical Engineering at the University of Delaware, working in
-        the <a href={site.labUrl} target="_blank" rel="noopener noreferrer">Human-Oriented Robotics and Control (HORC) Lab</a>{' '}
-        with Dr. Panagiotis Artemiadis. My work spans physical human–humanoid collaboration,
-        legged locomotion, shared autonomy, and learning-based control. I have also worked with
-        the DRAIL Lab at the University of Delaware and the INDUS Lab at IIT Bombay.
-      </p>
-    </div>
-  </section>
-
-  <section class="container-page">
-    <div class="mx-auto max-w-5xl">
-      <h2 class="text-2xl font-bold sm:text-[2rem]">Research Experience &amp; Key Projects</h2>
-      <div class="mt-6">
-        <Timeline items={experience} />
-      </div>
-    </div>
-  </section>
-
-  <section class="container-page mt-12">
-    <div class="mx-auto max-w-5xl">
-      <h2 class="text-2xl font-bold sm:text-[2rem]">Education</h2>
-      <ul class="mt-6 space-y-6">
-        {
-          education.map((item) => (
-            <li class="flex gap-3">
-              <GraduationCap class="mt-0.5 h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
-              <div>
-                <h3 class="text-base font-bold leading-snug text-ink">{item.degree}</h3>
-                <p class="mt-0.5 text-sm text-muted">{item.school} · {item.period}</p>
-                <p class="mt-1 text-sm leading-relaxed text-muted">{item.details}</p>
-                {item.honors && item.honors.length > 0 && (
-                  <ul class="mt-1.5 space-y-1 text-sm text-muted">
-                    {item.honors.map((honor) => (
-                      <li class="flex gap-2">
-                        <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                        <span>{honor}</span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </section>
-
-  <section class="container-page mt-12">
-    <div class="mx-auto max-w-5xl">
-      <h2 class="text-2xl font-bold sm:text-[2rem]">Technical Skills</h2>
-      <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {
-          skills.map((group) => {
-            const Icon = skillIcons[group.icon];
-            return (
-              <article class="card p-6">
-                <div class="flex items-center gap-3">
-                  <span class="grid h-10 w-10 place-items-center rounded-full bg-accent/10 text-accent">
-                    <Icon class="h-5 w-5" aria-hidden="true" />
-                  </span>
-                  <h3 class="text-base font-bold text-ink">{group.title}</h3>
-                </div>
-                <ul class="mt-4 flex flex-wrap gap-2">
-                  {group.items.map((item) => (
-                    <li class="rounded-full border border-line bg-white px-2.5 py-1 text-xs text-muted">
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            );
-          })
-        }
-      </div>
-    </div>
-  </section>
-
-  <section class="container-page mt-12 pb-6">
-    <div
-      class="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 rounded-[15px] border border-line bg-white p-6 text-center shadow-[0_10px_28px_rgb(17_17_17/0.07)] sm:flex-row sm:text-left"
-    >
-      <div>
-        <h2 class="text-xl font-bold">See the work in practice.</h2>
-        <p class="mt-1 text-sm text-muted">Projects and publications are one click away.</p>
-      </div>
-      <div class="flex flex-wrap justify-center gap-3">
-        <a href={url('/projects/')} class="btn btn-primary">Projects</a>
-        <a href={url('/publications/')} class="btn btn-secondary">Publications</a>
-      </div>
-    </div>
-  </section>
-</BaseLayout>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={url('/projects/')} />
+    <title>Redirecting to Projects</title>
+  </head>
+  <body>
+    <p>Redirecting to <a href={target}>Projects &mdash; Experience</a>&hellip;</p>
+    <script is:inline define:vars={{ target }}>
+      window.location.replace(target);
+    </script>
+  </body>
+</html>

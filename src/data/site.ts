@@ -43,7 +43,6 @@ export const site = {
   ],
   nav: [
     { label: 'Home', href: '/' },
-    { label: 'Experience', href: '/experience/' },
     { label: 'Projects', href: '/projects/' },
     { label: 'Publications', href: '/publications/' },
     { label: 'Leadership', href: '/leadership/' },

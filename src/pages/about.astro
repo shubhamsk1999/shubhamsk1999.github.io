@@ -1,7 +1,7 @@
 ---
 import { url } from '../lib/url';
 
-const target = url('/experience/');
+const target = url('/projects/#experience');
 ---
 
 <!doctype html>
@@ -10,11 +10,11 @@ const target = url('/experience/');
     <meta charset="utf-8" />
     <meta http-equiv="refresh" content={`0; url=${target}`} />
     <meta name="robots" content="noindex" />
-    <link rel="canonical" href={target} />
-    <title>Redirecting to Experience</title>
+    <link rel="canonical" href={url('/projects/')} />
+    <title>Redirecting to Projects</title>
   </head>
   <body>
-    <p>Redirecting to <a href={target}>Experience</a>&hellip;</p>
+    <p>Redirecting to <a href={target}>Projects &mdash; Experience</a>&hellip;</p>
     <script is:inline define:vars={{ target }}>
       window.location.replace(target);
     </script>
