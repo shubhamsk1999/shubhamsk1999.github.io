@@ -19,10 +19,8 @@ const filters = [
 ];
 
 const stats = [
-  { value: publicationCounts.journals, label: 'Journal articles' },
-  { value: publicationCounts.conferences, label: 'Conference papers' },
-  { value: publicationCounts.underReview, label: 'Under review' },
-  { value: publicationCounts.inPreparation, label: 'In preparation' },
+  { label: 'Journal articles', ...publicationCounts.journals },
+  { label: 'Conference papers', ...publicationCounts.conferences },
 ];
 
 const scholarUrl = site.socials.find((social) => social.icon === 'scholar')?.href;
@@ -44,14 +42,36 @@ const scholarUrl = site.socials.find((social) => social.icon === 'scholar')?.hre
       </p>
     </div>
 
-    <div class="mx-auto mt-8 grid max-w-4xl grid-cols-2 gap-3 sm:grid-cols-4">
+    <div class="mx-auto mt-8 grid max-w-4xl gap-4 sm:grid-cols-2">
       {
         stats.map((stat) => (
-          <div class="card p-4 text-center">
-            <div class="text-2xl font-bold text-ink">{stat.value}</div>
-            <div class="mt-1 text-xs font-semibold uppercase leading-relaxed tracking-[0.08em] text-muted">
-              {stat.label}
+          <div class="card p-5 sm:p-6">
+            <div class="flex items-baseline gap-3">
+              <span class="text-3xl font-bold leading-none text-ink">{stat.total}</span>
+              <h2 class="text-sm font-bold uppercase tracking-[0.08em] text-muted">
+                {stat.label}
+              </h2>
             </div>
+            <dl class="mt-4 grid grid-cols-3 gap-2 border-t border-line pt-4 text-center">
+              <div>
+                <dt class="text-[11px] font-semibold uppercase leading-tight tracking-[0.06em] text-muted">
+                  Published / accepted
+                </dt>
+                <dd class="mt-1 text-xl font-bold text-ink">{stat.accepted}</dd>
+              </div>
+              <div>
+                <dt class="text-[11px] font-semibold uppercase leading-tight tracking-[0.06em] text-muted">
+                  Under review
+                </dt>
+                <dd class="mt-1 text-xl font-bold text-ink">{stat.underReview}</dd>
+              </div>
+              <div>
+                <dt class="text-[11px] font-semibold uppercase leading-tight tracking-[0.06em] text-muted">
+                  In preparation
+                </dt>
+                <dd class="mt-1 text-xl font-bold text-ink">{stat.inPreparation}</dd>
+              </div>
+            </dl>
           </div>
         ))
       }

@@ -151,17 +151,23 @@ export const publications: Publication[] = [
   },
 ];
 
-const publishedStatuses: PublicationStatus[] = ['Published', 'Accepted'];
+function countByType(type: PublicationType) {
+  const items = publications.filter((publication) => publication.type === type);
+  const count = (...statuses: PublicationStatus[]) =>
+    items.filter((publication) => statuses.includes(publication.status)).length;
+
+  return {
+    total: items.length,
+    accepted: count('Published', 'Accepted'),
+    underReview: count('Under review'),
+    inPreparation: count('In preparation'),
+  };
+}
 
 export const publicationCounts = {
-  journals: publications.filter(
-    (p) => p.type === 'Journal' && publishedStatuses.includes(p.status)
-  ).length,
-  conferences: publications.filter(
-    (p) => p.type === 'Conference' && publishedStatuses.includes(p.status)
-  ).length,
-  underReview: publications.filter((p) => p.status === 'Under review').length,
-  inPreparation: publications.filter((p) => p.status === 'In preparation').length,
+  journals: countByType('Journal'),
+  conferences: countByType('Conference'),
+  total: publications.length,
 };
 
 export function sortPublications(items: Publication[]): Publication[] {
