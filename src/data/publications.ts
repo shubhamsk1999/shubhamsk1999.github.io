@@ -129,7 +129,8 @@ export const publications: Publication[] = [
   },
   {
     id: 'blind-locomotion-2026',
-    title: 'Blind Locomotion for Humanoid Robots',
+    title:
+      'Blind Humanoid Locomotion and Static-Obstacle Navigation via Proprioceptive Compliant Interaction',
     authors: 'S. S. Kumbhar and P. Artemiadis',
     venue: 'IEEE Robotics and Automation Letters (RA-L)',
     year: '2026',
