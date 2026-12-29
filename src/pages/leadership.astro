@@ -201,11 +201,15 @@ const rgsUrl = 'https://sites.udel.edu/robograd/';
               <div class="flex items-start justify-between gap-3">
                 <div>
                   <h3 class="text-base font-bold text-ink">{mentee.name}</h3>
-                  <p class="mt-1 text-sm leading-relaxed text-muted">{mentee.degree}</p>
+                  {mentee.degree && (
+                    <p class="mt-1 text-sm leading-relaxed text-muted">{mentee.degree}</p>
+                  )}
                 </div>
-                <span class="shrink-0 text-xs font-semibold leading-relaxed text-muted">
-                  {mentee.period}
-                </span>
+                {mentee.period && (
+                  <span class="shrink-0 text-xs font-semibold leading-relaxed text-muted">
+                    {mentee.period}
+                  </span>
+                )}
               </div>
               <p class="mt-5 text-xs font-semibold uppercase tracking-[0.08em] text-accent">
                 {mentee.project}

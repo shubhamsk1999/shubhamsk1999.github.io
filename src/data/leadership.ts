@@ -87,7 +87,16 @@ export const leadershipInitiatives: {
   },
 ];
 
-export const mentees = [
+export interface Mentee {
+  name: string;
+  degree?: string;
+  period?: string;
+  project: string;
+  points: string[];
+  tags: string[];
+}
+
+export const mentees: Mentee[] = [
   {
     name: 'Shubham Shah',
     degree: 'MS in Robotics, University of Delaware',
@@ -120,6 +129,30 @@ export const mentees = [
       'Developed passive wrist-like articulation for the Digit humanoid and the required attachments.',
     ],
     tags: ['Mechanical design', 'Manufacturing', 'F/T sensing'],
+  },
+  {
+    name: 'Giorgos Barkas',
+    project: 'Residual Learning for Reduced-Order Planning',
+    points: [
+      'Applies residual learning to improve reduced-order planning.',
+    ],
+    tags: ['Residual learning', 'Reduced-order planning'],
+  },
+  {
+    name: 'Arjun Nandakumar',
+    project: 'VLM & LiDAR Target Tracking',
+    points: [
+      'Integrates vision-language models with LiDAR target tracking for human–humanoid collaboration.',
+    ],
+    tags: ['VLM', 'LiDAR', 'Target tracking'],
+  },
+  {
+    name: 'Gabe Walker',
+    project: 'AR/VR Human–Robot Feedback',
+    points: [
+      'Explores AR/VR feedback for human–robot interaction.',
+    ],
+    tags: ['AR/VR', 'Human–robot interaction'],
   },
 ];
 
