@@ -1,10 +1,12 @@
-export type LeadershipIcon = 'rocket' | 'presentation' | 'handshake' | 'symposium';
+export type LeadershipIcon = 'rocket' | 'presentation' | 'handshake';
 
 export const leadershipStats = [
   { value: '2023–26', label: 'RGSO founding member & president' },
+  { value: '2026', label: 'ME Research Symposium co-chair' },
   { value: '23', label: 'Seminars hosted' },
   { value: '10+', label: 'AeroQuest participants' },
   { value: '6', label: 'Students mentored' },
+  { value: '4', label: 'Reviewer venues' },
 ];
 
 export const leadershipRoles = [
@@ -75,17 +77,29 @@ export const leadershipInitiatives: {
       'Hosted lab tours and coffee hours for students across campus.',
     ],
   },
-  {
-    icon: 'symposium',
-    title: 'Inaugural UD ME Research Symposium',
-    tag: 'Co-Chair · 2026',
-    description:
-      'Co-chaired the inaugural department-wide Mechanical Engineering Research Symposium.',
-    points: [
-      'Featured three keynote speakers, an industry panel, student research talks, presentations, and lab demonstrations.',
-    ],
-  },
 ];
+
+export const symposium = {
+  title: 'Inaugural UD Mechanical Engineering Research Symposium',
+  role: 'Co-Chair',
+  period: '2026',
+  description:
+    'Co-led the organization of the inaugural department-wide Mechanical Engineering Research Symposium, bringing together faculty, students, and industry.',
+  highlights: [
+    {
+      title: 'Keynotes & industry panel',
+      description: 'Three keynote speakers and an industry panel.',
+    },
+    {
+      title: 'Student research',
+      description: 'Student research talks and presentations from across the department.',
+    },
+    {
+      title: 'Lab demonstrations',
+      description: 'Department-wide lab demonstrations.',
+    },
+  ],
+};
 
 export interface Mentee {
   name: string;

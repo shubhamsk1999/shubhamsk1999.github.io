@@ -21,6 +21,7 @@ import {
   leadershipStats,
   mentees,
   serviceItems,
+  symposium,
 } from '../data/leadership';
 import { site } from '../data/site';
 import { url } from '../lib/url';
@@ -29,7 +30,6 @@ const iconMap = {
   rocket: Rocket,
   presentation: Presentation,
   handshake: Handshake,
-  symposium: Calendar,
 };
 
 const serviceIcons = [Network, Sparkles, Users, BookOpen];
@@ -38,7 +38,7 @@ const rgsUrl = 'https://sites.udel.edu/robograd/';
 
 <BaseLayout
   title="Leadership & Service"
-  description="Leadership, mentorship, and service by Shubham S. Kumbhar — founding member and president of the Robotics Graduate Student Organization at the University of Delaware."
+  description="Leadership, mentorship, and service by Shubham S. Kumbhar — founding member and president of the Robotics Graduate Student Organization and co-chair of the inaugural UD Mechanical Engineering Research Symposium."
 >
   <section class="container-page pb-8 pt-2">
     <div class="mx-auto grid max-w-6xl items-start gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
@@ -62,15 +62,25 @@ const rgsUrl = 'https://sites.udel.edu/robograd/';
             RGSO at UD
             <ArrowUpRight class="h-4 w-4" />
           </a>
+          <a href="#symposium" class="btn btn-secondary">
+            Symposium
+            <ArrowDown class="h-4 w-4" />
+          </a>
           <a href="#mentorship" class="btn btn-secondary">
             Mentorship
             <ArrowDown class="h-4 w-4" />
           </a>
         </div>
-        <p class="mt-6 inline-flex items-center gap-2 text-sm text-muted">
-          <span class="h-1.5 w-1.5 rounded-full bg-accent" />
-          Robotics Graduate Student Organization · University of Delaware
-        </p>
+        <div class="mt-6 space-y-2 text-sm text-muted">
+          <p class="inline-flex items-center gap-2">
+            <span class="h-1.5 w-1.5 rounded-full bg-accent" />
+            Robotics Graduate Student Organization · University of Delaware · 2023–2026
+          </p>
+          <p class="inline-flex items-center gap-2">
+            <span class="h-1.5 w-1.5 rounded-full bg-accent" />
+            Mechanical Engineering Research Symposium · Co-Chair · 2026
+          </p>
+        </div>
       </div>
 
       <aside class="card p-6 sm:p-8">
@@ -91,6 +101,7 @@ const rgsUrl = 'https://sites.udel.edu/robograd/';
         </div>
         <p class="mt-5 text-sm leading-relaxed text-muted">
           Founding member of RGSO, serving as Treasurer, Vice President, and President (2023–2026).
+          Co-chair of the inaugural UD Mechanical Engineering Research Symposium (2026).
         </p>
       </aside>
     </div>
@@ -177,6 +188,56 @@ const rgsUrl = 'https://sites.udel.edu/robograd/';
                       <li>{point}</li>
                     ))}
                   </ul>
+                </article>
+              );
+            })
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="symposium" class="section scroll-mt-24 border-t border-line">
+    <div class="container-page">
+      <SectionHeading
+        eyebrow="Mechanical Engineering Research Symposium"
+        title="Co-chairing the inaugural department-wide symposium."
+        description={symposium.description}
+      />
+
+      <div class="mt-8 grid gap-6 lg:grid-cols-[0.8fr_1.2fr]">
+        <div class="card h-fit p-6 sm:p-8">
+          <div class="flex items-center gap-3">
+            <span class="grid h-11 w-11 place-items-center rounded-full bg-accent/10 text-accent">
+              <Calendar class="h-5 w-5" aria-hidden="true" />
+            </span>
+            <div>
+              <h3 class="text-base font-bold text-ink">{symposium.role}</h3>
+              <p class="text-sm text-muted">{symposium.period}</p>
+            </div>
+          </div>
+          <p class="mt-5 text-sm leading-relaxed text-muted">{symposium.title}</p>
+          <p class="mt-3 text-sm leading-relaxed text-muted">
+            Helped lead a department-wide forum connecting the Mechanical Engineering community
+            through keynotes, industry perspectives, student research, and hands-on lab demos.
+          </p>
+        </div>
+
+        <div class="grid gap-4">
+          {
+            symposium.highlights.map((highlight, index) => {
+              const Icon = [Presentation, Users, Sparkles][index] ?? Users;
+              return (
+                <article class="card p-6 sm:p-7">
+                  <div class="flex items-start gap-3">
+                    <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-accent/10 text-accent">
+                      <Icon class="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <div>
+                      <h3 class="text-lg font-bold text-ink">{highlight.title}</h3>
+                      <p class="mt-1 text-sm leading-relaxed text-muted">{highlight.description}</p>
+                    </div>
+                  </div>
                 </article>
               );
             })
