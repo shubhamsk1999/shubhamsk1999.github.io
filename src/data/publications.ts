@@ -62,12 +62,12 @@ export const publications: Publication[] = [
     links: [{ label: 'arXiv', href: 'https://arxiv.org/abs/2611.10169' }],
   },
   {
-    id: 'lidar-navigation-2026',
+    id: 'lidar-navigation-2027',
     title:
       'LiDAR-based humanoid navigation in dynamic, non-convex environments via spatio-temporal safe corridors',
     authors: 'S. S. Kumbhar and P. Artemiadis',
     venue: 'IEEE Robotics and Automation Letters (RA-L)',
-    year: '2026',
+    year: '2027',
     type: 'Journal',
     status: 'Under review',
     links: [{ label: 'arXiv', href: 'https://arxiv.org/abs/2610.17232' }],
