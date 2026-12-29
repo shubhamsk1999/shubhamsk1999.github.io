@@ -7,8 +7,11 @@ export const site = {
   affiliation: 'University of Delaware',
   lab: 'Human-Oriented Robotics and Control (HORC) Lab',
   labUrl: 'https://sites.udel.edu/horclab/',
-  advisor: 'Prof. Panagiotis Artemiadis',
+  advisor: 'Dr. Panagiotis Artemiadis',
   email: 'shubhamk@udel.edu',
+  altEmail: 'kshubh1999@gmail.com',
+  phone: '+1 (302) 553-4922',
+  phoneHref: 'tel:+13025534922',
   location: 'Newark, Delaware, USA',
   description:
     'Shubham S. Kumbhar is a robotics Ph.D. candidate at the University of Delaware working on physical human–humanoid collaboration, MPC-QP control, vision-language perception, and reinforcement learning for legged robots.',

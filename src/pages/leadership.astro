@@ -2,6 +2,7 @@
 import {
   ArrowDown,
   ArrowUpRight,
+  BookOpen,
   Calendar,
   Handshake,
   Mail,
@@ -28,9 +29,10 @@ const iconMap = {
   rocket: Rocket,
   presentation: Presentation,
   handshake: Handshake,
+  symposium: Calendar,
 };
 
-const serviceIcons = [Network, Sparkles, Users];
+const serviceIcons = [Network, Sparkles, Users, BookOpen];
 const rgsUrl = 'https://sites.udel.edu/robograd/';
 ---
 
@@ -88,7 +90,7 @@ const rgsUrl = 'https://sites.udel.edu/robograd/';
           }
         </div>
         <p class="mt-5 text-sm leading-relaxed text-muted">
-          Founding member of RGSO, serving as Treasurer, Vice President, and now President.
+          Founding member of RGSO, serving as Treasurer, Vice President, and President (2023–2026).
         </p>
       </aside>
     </div>
@@ -110,7 +112,7 @@ const rgsUrl = 'https://sites.udel.edu/robograd/';
             </span>
             <div>
               <h3 class="text-base font-bold text-ink">Role progression</h3>
-              <p class="text-sm text-muted">Oct 2023 – Present</p>
+              <p class="text-sm text-muted">Oct 2023 – May 2026</p>
             </div>
           </div>
 
@@ -189,7 +191,7 @@ const rgsUrl = 'https://sites.udel.edu/robograd/';
       <SectionHeading
         eyebrow="Mentorship"
         title="Helping students turn ideas into working systems."
-        description="I’ve mentored MS and undergraduate researchers on perception, interaction, and hardware projects—from the first prototype to working ROS 2 code."
+        description="I’ve mentored six MS and undergraduate researchers on hardware and software, including residual learning for reduced-order planning, VLM and LiDAR target tracking, AR/VR human–robot feedback, EKF intent estimation, F/T sensor calibration in C++, and passive wrist and instrumented-object design for Digit."
       />
 
       <div class="mt-8 grid gap-4 md:grid-cols-3">
@@ -231,7 +233,7 @@ const rgsUrl = 'https://sites.udel.edu/robograd/';
         description="Leadership is also about making the community more visible, welcoming, and connected across disciplines."
       />
 
-      <div class="mt-8 grid gap-4 md:grid-cols-3">
+      <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {
           serviceItems.map((item, index) => {
             const Icon = serviceIcons[index] ?? Users;

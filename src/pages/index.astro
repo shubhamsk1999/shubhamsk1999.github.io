@@ -80,7 +80,7 @@ const quickLinks = [
         <p class="mt-5 text-base leading-relaxed text-ink sm:text-lg">
           I am a Ph.D. candidate in Mechanical Engineering at the University of Delaware, working in
           the <a href={site.labUrl} target="_blank" rel="noopener noreferrer">Human-Oriented Robotics and Control (HORC) Lab</a>{' '}
-          with Prof. Panagiotis Artemiadis.
+          with Dr. Panagiotis Artemiadis.
         </p>
         <p class="mt-4 text-base leading-relaxed text-ink sm:text-lg">
           My research focuses on <strong>physical human–humanoid collaboration</strong>, legged
@@ -126,6 +126,16 @@ const quickLinks = [
                   <p class="font-bold text-ink">{item.degree}</p>
                   <p class="mt-0.5 text-sm text-muted">{item.school} · {item.period}</p>
                   <p class="mt-1 text-sm leading-relaxed text-muted">{item.details}</p>
+                  {item.honors && item.honors.length > 0 && (
+                    <ul class="mt-1.5 space-y-1 text-sm text-muted">
+                      {item.honors.map((honor) => (
+                        <li class="flex gap-2">
+                          <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                          <span>{honor}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
               </li>
             ))

@@ -24,7 +24,7 @@ export const publications: Publication[] = [
     title:
       'Efficient and compliant control framework for versatile human–humanoid collaborative transportation',
     authors: 'S. S. Kumbhar, A. M. Kulkarni, and P. Artemiadis',
-    venue: 'Autonomous Robots, vol. 50, art. 45',
+    venue: 'Autonomous Robots, 50(4)',
     year: '2026',
     type: 'Journal',
     status: 'Published',

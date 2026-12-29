@@ -3,24 +3,30 @@ export interface EducationItem {
   degree: string;
   period: string;
   details: string;
+  honors?: string[];
 }
 
 export const education: EducationItem[] = [
   {
     school: 'University of Delaware',
     degree: 'Ph.D. in Mechanical Engineering',
-    period: 'Sept 2022 – Expected Aug 2027',
-    details: 'GPA 3.821/4.0 · HORC Lab · Advisor: Prof. Panagiotis Artemiadis',
+    period: 'Expected May 2027',
+    details: 'GPA 3.821/4.0 · HORC Lab · Advisor: Dr. Panagiotis Artemiadis',
+    honors: ['Laird Fellowship Finalist'],
   },
   {
     school: 'Indian Institute of Technology Bombay',
-    degree: 'B.Tech + M.Tech (4+1) in Mechanical Engineering',
+    degree: 'B.Tech + M.Tech in Mechanical Engineering',
     period: '2017 – 2022',
-    details: 'CGPA 8.52/10.0 · INDUS Lab · Advisor: Prof. Vivek Sangwan',
+    details: 'CGPA 8.52/10 · INDUS Lab · Advisor: Dr. Vivek Sangwan',
+    honors: [
+      'Undergraduate Research Award',
+      'JEE Advanced Rank 1687 (99.01 percentile, 0.15 million candidates)',
+    ],
   },
 ];
 
-export type SkillIcon = 'cpu' | 'bot' | 'circuit' | 'wrench';
+export type SkillIcon = 'software' | 'simulation' | 'hardware';
 
 export interface SkillGroup {
   icon: SkillIcon;
@@ -30,39 +36,46 @@ export interface SkillGroup {
 
 export const skills: SkillGroup[] = [
   {
-    icon: 'cpu',
-    title: 'Programming & AI/ML',
+    icon: 'software',
+    title: 'Software',
     items: [
-      'Python',
       'C++',
+      'Python',
+      'ROS 2',
+      'CasADi',
+      'qpOASES',
       'PyTorch',
       'TensorFlow',
       'MATLAB',
-      'Reinforcement learning (PPO)',
-      'Vision-language models',
+      'Git',
+      'Real-time shared-memory & UDP pipelines',
     ],
   },
   {
-    icon: 'bot',
-    title: 'Robotics & Systems',
+    icon: 'simulation',
+    title: 'Simulation',
     items: [
-      'ROS 2',
-      'MPC-QP',
-      'CasADi / qpOASES',
-      'Real-time control',
-      'Motion capture',
-      'Force/torque sensing',
+      'MuJoCo',
+      'MuJoCo-Warp',
+      'mjlab',
+      'Isaac Lab',
+      'Isaac Sim',
+      'Genesis',
+      'Simulink',
     ],
   },
   {
-    icon: 'circuit',
-    title: 'Modeling & Simulation',
-    items: ['MuJoCo', 'Isaac Sim', 'Isaac Lab', 'Genesis', 'Simulink'],
-  },
-  {
-    icon: 'wrench',
-    title: 'Design & Documentation',
-    items: ['SolidWorks', 'AutoCAD', 'Fusion 360', 'LaTeX', 'Git'],
+    icon: 'hardware',
+    title: 'Hardware & Sensing',
+    items: [
+      'Agility Robotics Digit (v3)',
+      'LiDAR',
+      'Force/torque sensors',
+      'Motion capture',
+      'SolidWorks',
+      'Fusion 360',
+      'AutoCAD',
+    ],
   },
 ];
 
@@ -90,6 +103,6 @@ export const researchAreas: ResearchArea[] = [
   {
     title: 'Learning for Loco-Manipulation',
     description:
-      'Reinforcement learning and sim-to-real pipelines for humanoid standing, walking, and object interaction.',
+      'Reinforcement learning, sim-to-real locomotion, and vision-free navigation for humanoids that interact with their environment.',
   },
 ];

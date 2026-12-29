@@ -1,15 +1,15 @@
-export type LeadershipIcon = 'rocket' | 'presentation' | 'handshake';
+export type LeadershipIcon = 'rocket' | 'presentation' | 'handshake' | 'symposium';
 
 export const leadershipStats = [
-  { value: '3+ yrs', label: 'RGSO leadership' },
+  { value: '2023–26', label: 'RGSO founding member & president' },
   { value: '23', label: 'Seminars hosted' },
   { value: '10+', label: 'AeroQuest participants' },
-  { value: '3', label: 'Students mentored' },
+  { value: '6', label: 'Students mentored' },
 ];
 
 export const leadershipRoles = [
   {
-    period: 'Oct 2023 – Present',
+    period: 'Oct 2023 – May 2026',
     title: 'Founding Member',
     description: 'Helped establish RGSO and shape its early direction.',
     current: false,
@@ -27,10 +27,11 @@ export const leadershipRoles = [
     current: false,
   },
   {
-    period: 'May 2025 – Present',
+    period: 'May 2025 – May 2026',
     title: 'President',
-    description: 'Leading the organization’s technical, career, and community initiatives.',
-    current: true,
+    description:
+      'Led the organization’s technical, career, and community initiatives, including an industry panel with NVIDIA and Persona AI engineers (~25 attendees), a 23-talk seminar series, and the AeroQuest drone project (~10 students).',
+    current: false,
   },
 ];
 
@@ -70,8 +71,18 @@ export const leadershipInitiatives: {
     description:
       'Events that connect students with robotics companies, labs, and each other.',
     points: [
-      'Organized an industry panel with the UD Career Center, including NVIDIA and Persona AI.',
+      'Organized an industry panel with the UD Career Center, including NVIDIA and Persona AI engineers (~25 attendees).',
       'Hosted lab tours and coffee hours for students across campus.',
+    ],
+  },
+  {
+    icon: 'symposium',
+    title: 'Inaugural UD ME Research Symposium',
+    tag: 'Co-Chair · 2026',
+    description:
+      'Co-chaired the inaugural department-wide Mechanical Engineering Research Symposium.',
+    points: [
+      'Featured three keynote speakers, an industry panel, student research talks, presentations, and lab demonstrations.',
     ],
   },
 ];
@@ -127,5 +138,9 @@ export const serviceItems = [
     title: 'Social events',
     description:
       'Hosted coffee hours and cross-disciplinary meetups—often with robots in tow—to make the robotics community more visible and welcoming.',
+  },
+  {
+    title: 'Peer reviewer',
+    description: 'Reviewer for IEEE ICRA, IEEE HRI, IEEE Humanoids, and IEEE RA-L.',
   },
 ];

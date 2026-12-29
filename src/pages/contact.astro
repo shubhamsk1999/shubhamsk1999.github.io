@@ -50,7 +50,17 @@ import { url } from '../lib/url';
             <span data-copy-label aria-live="polite">Copy address</span>
           </button>
         </div>
-        <p class="mt-5 text-sm leading-relaxed text-muted">
+        <div class="mt-5 grid gap-1.5 border-t border-line pt-4 text-sm text-muted sm:grid-cols-2">
+          <p>
+            <span class="font-semibold text-ink">Alternate email:</span>{' '}
+            <a href={`mailto:${site.altEmail}`} class="font-medium">{site.altEmail}</a>
+          </p>
+          <p>
+            <span class="font-semibold text-ink">Phone:</span>{' '}
+            <a href={site.phoneHref} class="font-medium">{site.phone}</a>
+          </p>
+        </div>
+        <p class="mt-4 text-sm leading-relaxed text-muted">
           The best way to reach me is email. I usually respond within a few days.
         </p>
       </div>

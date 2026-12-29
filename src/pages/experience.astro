@@ -1,5 +1,5 @@
 ---
-import { Bot, CircuitBoard, Cpu, GraduationCap, Wrench } from '@lucide/astro';
+import { Bot, CircuitBoard, Cpu, GraduationCap } from '@lucide/astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Timeline from '../components/Timeline.astro';
 import { education, skills } from '../data/academics';
@@ -8,10 +8,9 @@ import { site } from '../data/site';
 import { url } from '../lib/url';
 
 const skillIcons = {
-  cpu: Cpu,
-  bot: Bot,
-  circuit: CircuitBoard,
-  wrench: Wrench,
+  software: Cpu,
+  simulation: CircuitBoard,
+  hardware: Bot,
 };
 ---
 
@@ -25,15 +24,16 @@ const skillIcons = {
       <p class="mt-5 text-base leading-relaxed text-ink sm:text-lg">
         I am a Ph.D. candidate in Mechanical Engineering at the University of Delaware, working in
         the <a href={site.labUrl} target="_blank" rel="noopener noreferrer">Human-Oriented Robotics and Control (HORC) Lab</a>{' '}
-        with Prof. Panagiotis Artemiadis. My work spans physical human–humanoid collaboration,
-        legged locomotion, shared autonomy, and learning-based control.
+        with Dr. Panagiotis Artemiadis. My work spans physical human–humanoid collaboration,
+        legged locomotion, shared autonomy, and learning-based control. I have also worked with
+        the DRAIL Lab at the University of Delaware and the INDUS Lab at IIT Bombay.
       </p>
     </div>
   </section>
 
   <section class="container-page">
     <div class="mx-auto max-w-5xl">
-      <h2 class="text-2xl font-bold sm:text-[2rem]">Research Experience</h2>
+      <h2 class="text-2xl font-bold sm:text-[2rem]">Research Experience &amp; Key Projects</h2>
       <div class="mt-6">
         <Timeline items={experience} />
       </div>
@@ -52,6 +52,16 @@ const skillIcons = {
                 <h3 class="text-base font-bold leading-snug text-ink">{item.degree}</h3>
                 <p class="mt-0.5 text-sm text-muted">{item.school} · {item.period}</p>
                 <p class="mt-1 text-sm leading-relaxed text-muted">{item.details}</p>
+                {item.honors && item.honors.length > 0 && (
+                  <ul class="mt-1.5 space-y-1 text-sm text-muted">
+                    {item.honors.map((honor) => (
+                      <li class="flex gap-2">
+                        <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                        <span>{honor}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
             </li>
           ))
@@ -62,8 +72,8 @@ const skillIcons = {
 
   <section class="container-page mt-12">
     <div class="mx-auto max-w-5xl">
-      <h2 class="text-2xl font-bold sm:text-[2rem]">Skills &amp; Tools</h2>
-      <div class="mt-6 grid gap-4 sm:grid-cols-2">
+      <h2 class="text-2xl font-bold sm:text-[2rem]">Technical Skills</h2>
+      <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {
           skills.map((group) => {
             const Icon = skillIcons[group.icon];
