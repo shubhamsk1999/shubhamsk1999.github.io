@@ -43,7 +43,7 @@ const quickLinks = [
   },
   {
     label: 'Resume',
-    description: 'Opens PDF in a new tab',
+    description: 'View PDF',
     href: site.resume,
     icon: FileText,
     external: true,
@@ -76,37 +76,19 @@ const quickLinks = [
         </p>
         <p class="mt-4 text-base leading-relaxed text-ink sm:text-lg">
           My research focuses on <strong>physical human–humanoid collaboration</strong>, legged
-          locomotion, and shared autonomy&mdash;from MPC-QP control and perception to sim-to-real
-          deployment on the Digit humanoid.
+          locomotion, and shared autonomy&mdash;spanning MPC-QP control, perception, reinforcement
+          learning, and sim-to-real deployment on the Digit humanoid.
         </p>
         <p class="mt-4 text-base leading-relaxed text-ink sm:text-lg">
           Please feel welcome to look around and reach out via the links below. You can
-          also <a href={url(site.resume)} target="_blank" rel="noopener noreferrer">view my CV</a>{' '}
-          in a new browser tab.
+          also <a href={url(site.resume)} target="_blank" rel="noopener noreferrer">view my CV</a>.
         </p>
       </div>
     </div>
   </section>
 
   <section class="container-page py-8">
-    <div class="mx-auto grid max-w-6xl gap-10 md:grid-cols-2 md:gap-16">
-      <div>
-        <h2 class="text-2xl font-bold sm:text-[2rem]">Interests</h2>
-        <ul class="mt-5 space-y-5">
-          {
-            researchAreas.map((area) => (
-              <li class="flex gap-3">
-                <span class="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-accent" />
-                <div>
-                  <h3 class="text-base font-bold leading-snug text-ink">{area.title}</h3>
-                  <p class="mt-1 text-sm leading-relaxed text-muted">{area.description}</p>
-                </div>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-
+    <div class="mx-auto max-w-4xl space-y-10">
       <div>
         <h2 class="text-2xl font-bold sm:text-[2rem]">Education</h2>
         <ul class="mt-5 space-y-6">
@@ -134,6 +116,23 @@ const quickLinks = [
           }
         </ul>
       </div>
+
+      <div class="border-t border-line pt-8">
+        <h2 class="text-2xl font-bold sm:text-[2rem]">Research Interests</h2>
+        <ul class="mt-5 space-y-5">
+          {
+            researchAreas.map((area) => (
+              <li class="flex gap-3">
+                <span class="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-accent" />
+                <div>
+                  <h3 class="text-base font-bold leading-snug text-ink">{area.title}</h3>
+                  <p class="mt-1 text-sm leading-relaxed text-muted">{area.description}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -152,7 +151,7 @@ const quickLinks = [
               target={link.external ? '_blank' : undefined}
               rel={link.external ? 'noopener noreferrer' : undefined}
               class="tile-card clickable"
-              aria-label={link.external ? `${link.label} (PDF, opens in a new tab)` : link.label}
+              aria-label={link.external ? `${link.label} (PDF)` : link.label}
             >
               <Icon class="tile-card-icon" aria-hidden="true" />
               <span class="tile-card-title">{link.label}</span>

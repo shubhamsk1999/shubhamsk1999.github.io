@@ -51,8 +51,8 @@ export const site = {
   researchInterests: [
     'Physical Human–Humanoid Interaction',
     'Perception & Shared Autonomy',
-    'Legged Locomotion & Whole-Body Control',
     'Learning for Loco-Manipulation',
+    'Legged Locomotion & Whole-Body Control',
   ],
 };
 

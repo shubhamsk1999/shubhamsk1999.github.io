@@ -96,13 +96,13 @@ export const researchAreas: ResearchArea[] = [
       'LiDAR, vision-language models, and safe-corridor planning for navigation in cluttered, dynamic environments.',
   },
   {
-    title: 'Legged Locomotion & Whole-Body Control',
-    description:
-      'Capture-aware planning, MPC, and QP control for dynamic bipedal walking in constrained spaces.',
-  },
-  {
     title: 'Learning for Loco-Manipulation',
     description:
       'Reinforcement learning, sim-to-real locomotion, and vision-free navigation for humanoids that interact with their environment.',
+  },
+  {
+    title: 'Legged Locomotion & Whole-Body Control',
+    description:
+      'Capture-aware planning, MPC, and QP control for dynamic bipedal walking in constrained spaces.',
   },
 ];
