@@ -31,48 +31,41 @@ const { project, prev, next } = Astro.props;
 ---
 
 <BaseLayout title={project.shortTitle} description={project.summary} type="article">
-  <section class="pb-16 pt-12 sm:pb-20 sm:pt-16">
-    <div class="container-page">
-      <a
-        href={url('/projects/')}
-        class="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-slate-500 transition hover:text-accent-300"
-      >
-        <ArrowLeft class="h-3.5 w-3.5" />
-        All projects
-      </a>
+  <section class="container-page pb-8 pt-2">
+    <a
+      href={url('/projects/')}
+      class="inline-flex items-center gap-2 text-sm font-semibold text-muted transition hover:text-accent"
+    >
+      <ArrowLeft class="h-4 w-4" />
+      All projects
+    </a>
 
-      <div class="mt-8 max-w-4xl">
-        <div data-reveal>
-          <div class="flex flex-wrap items-center gap-2">
-            <StatusBadge status={project.status} />
-            <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-slate-500">
-              {project.year}
-            </span>
-            {project.statusNote && (
-              <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-slate-500">
-                · {project.statusNote}
-              </span>
-            )}
-          </div>
+    <div class="mt-6 max-w-4xl">
+      <div class="flex flex-wrap items-center gap-2">
+        <StatusBadge status={project.status} />
+        <span class="text-xs font-semibold uppercase tracking-[0.1em] text-muted">
+          {project.year}
+        </span>
+        {project.statusNote && (
+          <span class="text-xs font-semibold uppercase tracking-[0.1em] text-muted">
+            · {project.statusNote}
+          </span>
+        )}
+      </div>
 
-          <h1 class="mt-5 text-3xl font-semibold tracking-[-0.03em] sm:text-5xl">
-            {project.title}
-          </h1>
-          <p class="mt-5 max-w-2xl text-base leading-relaxed text-slate-400 sm:text-lg">
-            {project.tagline}
-          </p>
-          <div class="mt-6 flex flex-wrap gap-2">
-            {project.tags.map((tag) => <Tag label={tag} />)}
-          </div>
-        </div>
-
+      <h1 class="mt-4 text-3xl font-bold sm:text-5xl">{project.title}</h1>
+      <p class="mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+        {project.tagline}
+      </p>
+      <div class="mt-5 flex flex-wrap gap-2">
+        {project.tags.map((tag) => <Tag label={tag} />)}
       </div>
     </div>
   </section>
 
-  <section class="border-t border-white/10 pb-20 pt-12 sm:pt-16">
-    <div class="mx-auto w-full max-w-5xl px-5 sm:px-8">
-      <div class="min-w-0">
+  <section class="border-t border-line py-10 sm:py-12">
+    <div class="container-page">
+      <div class="mx-auto min-w-0 max-w-5xl">
         {
           project.youtubeId ? (
             <VideoEmbed
@@ -89,7 +82,7 @@ const { project, prev, next } = Astro.props;
               caption={`Research video — ${project.shortTitle}`}
             />
           ) : (
-            <div class="overflow-hidden rounded-2xl border border-white/10 bg-ink-800">
+            <div class="overflow-hidden rounded-[15px] border border-line bg-white shadow-[0_12px_32px_rgb(17_17_17/0.18)]">
               <img
                 src={url(project.cover)}
                 alt={project.coverAlt}
@@ -105,21 +98,21 @@ const { project, prev, next } = Astro.props;
           project.detailLevel === 'full' ? (
             <>
               {project.overview && project.overview.length > 0 && (
-                <section class="mt-12" data-reveal>
-                  <h2 class="text-2xl font-semibold tracking-tight">Overview</h2>
-                  <div class="prose-custom mt-5 max-w-3xl">
+                <section class="mt-10">
+                  <h2 class="text-2xl font-bold">Overview</h2>
+                  <div class="prose-custom mt-4 max-w-3xl">
                     {project.overview.map((paragraph) => <p>{paragraph}</p>)}
                   </div>
                 </section>
               )}
 
               {project.highlights && project.highlights.length > 0 && (
-                <section class="mt-12" data-reveal>
-                  <h2 class="text-2xl font-semibold tracking-tight">Key contributions</h2>
-                  <ul class="mt-5 grid gap-3 sm:grid-cols-2">
+                <section class="mt-10">
+                  <h2 class="text-2xl font-bold">Key contributions</h2>
+                  <ul class="mt-4 grid gap-3 sm:grid-cols-2">
                     {project.highlights.map((highlight) => (
-                      <li class="flex gap-3 rounded-xl border border-white/10 bg-white/[0.025] p-4 text-sm leading-relaxed text-slate-400">
-                        <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-400" />
+                      <li class="card flex gap-3 p-4 text-sm leading-relaxed text-ink">
+                        <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
                         <span>{highlight}</span>
                       </li>
                     ))}
@@ -128,9 +121,9 @@ const { project, prev, next } = Astro.props;
               )}
 
               {project.publications && project.publications.length > 0 && (
-                <section class="mt-12" data-reveal>
-                  <h2 class="text-2xl font-semibold tracking-tight">Publications</h2>
-                  <ul class="mt-5 space-y-2">
+                <section class="mt-10">
+                  <h2 class="text-2xl font-bold">Publications</h2>
+                  <ul class="mt-3 divide-y divide-line">
                     {project.publications.map((publication) => (
                       <li>
                         {publication.href ? (
@@ -138,16 +131,16 @@ const { project, prev, next } = Astro.props;
                             href={publication.href}
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-white/[0.025] px-4 py-3 text-sm text-slate-300 transition hover:border-accent-400/40 hover:text-accent-300"
+                            class="flex items-center justify-between gap-4 py-3 text-sm font-medium text-ink transition hover:text-accent"
                           >
                             <span>{publication.label}</span>
-                            <ArrowUpRight class="h-4 w-4 shrink-0 text-slate-500" />
+                            <ArrowUpRight class="h-4 w-4 shrink-0 text-muted" />
                           </a>
                         ) : (
-                          <div class="flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-white/[0.025] px-4 py-3 text-sm text-slate-300">
+                          <div class="flex items-center justify-between gap-4 py-3 text-sm text-ink">
                             <span>{publication.label}</span>
                             {publication.status && (
-                              <span class="shrink-0 rounded-full border border-amber-400/25 bg-amber-400/10 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.12em] text-amber-300">
+                              <span class="shrink-0 rounded-full border border-amber-700/20 bg-amber-50 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-amber-800">
                                 {publication.status}
                               </span>
                             )}
@@ -161,20 +154,17 @@ const { project, prev, next } = Astro.props;
             </>
           ) : (
             <>
-              <section class="mt-12" data-reveal>
-                <div class="rounded-2xl border border-amber-400/20 bg-amber-400/[0.06] px-5 py-4 text-sm leading-relaxed text-amber-200/80">
+              <section class="mt-10">
+                <div class="rounded-[15px] border border-amber-700/15 bg-amber-50 px-5 py-4 text-sm leading-relaxed text-amber-900">
                   This project is in preparation. Only a high-level summary and the research video
                   are shown until the work is published.
                 </div>
                 {project.bullets && project.bullets.length > 0 && (
                   <div class="mt-8">
-                    <h2 class="text-2xl font-semibold tracking-tight">Overview</h2>
-                    <ul class="mt-5 space-y-3">
+                    <h2 class="text-2xl font-bold">Overview</h2>
+                    <ul class="mt-4 max-w-3xl list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted marker:text-accent">
                       {project.bullets.map((bullet) => (
-                        <li class="flex gap-3 text-sm leading-relaxed text-slate-400">
-                          <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-400" />
-                          <span>{bullet}</span>
-                        </li>
+                        <li>{bullet}</li>
                       ))}
                     </ul>
                   </div>
@@ -184,31 +174,30 @@ const { project, prev, next } = Astro.props;
           )
         }
       </div>
-
     </div>
   </section>
 
-  <section class="border-t border-white/10">
-    <div class="container-page grid gap-4 py-10 sm:grid-cols-2">
+  <section class="border-t border-line">
+    <div class="container-page grid gap-4 py-8 sm:grid-cols-2">
       <a
         href={url(`/projects/${prev.slug}/`)}
-        class="group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.025] p-5 transition hover:border-accent-400/30"
+        class="card group flex items-center gap-4 p-5 transition hover:border-accent/50"
       >
-        <ArrowLeft class="h-5 w-5 shrink-0 text-slate-500 transition group-hover:-translate-x-1 group-hover:text-accent-300" />
+        <ArrowLeft class="h-5 w-5 shrink-0 text-muted transition group-hover:-translate-x-1 group-hover:text-accent" />
         <div class="min-w-0">
-          <p class="font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500">Previous</p>
-          <p class="mt-1 truncate text-sm text-slate-300">{prev.shortTitle}</p>
+          <p class="text-xs font-semibold uppercase tracking-[0.1em] text-muted">Previous</p>
+          <p class="mt-1 truncate text-sm font-semibold text-ink">{prev.shortTitle}</p>
         </div>
       </a>
       <a
         href={url(`/projects/${next.slug}/`)}
-        class="group flex items-center justify-end gap-4 rounded-2xl border border-white/10 bg-white/[0.025] p-5 text-right transition hover:border-accent-400/30"
+        class="card group flex items-center justify-end gap-4 p-5 text-right transition hover:border-accent/50"
       >
         <div class="min-w-0">
-          <p class="font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500">Next</p>
-          <p class="mt-1 truncate text-sm text-slate-300">{next.shortTitle}</p>
+          <p class="text-xs font-semibold uppercase tracking-[0.1em] text-muted">Next</p>
+          <p class="mt-1 truncate text-sm font-semibold text-ink">{next.shortTitle}</p>
         </div>
-        <ArrowRight class="h-5 w-5 shrink-0 text-slate-500 transition group-hover:translate-x-1 group-hover:text-accent-300" />
+        <ArrowRight class="h-5 w-5 shrink-0 text-muted transition group-hover:translate-x-1 group-hover:text-accent" />
       </a>
     </div>
   </section>

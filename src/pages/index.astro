@@ -1,197 +1,164 @@
 ---
 import {
-  ArrowUpRight,
-  BrainCircuit,
-  Download,
-  Footprints,
-  Handshake,
-  MapPin,
-  Radar,
+  BookOpen,
+  Briefcase,
+  FileText,
+  FolderOpen,
+  GraduationCap,
+  Mail,
+  Users,
 } from '@lucide/astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import SectionHeading from '../components/SectionHeading.astro';
-import ProjectCard from '../components/ProjectCard.astro';
-import PublicationItem from '../components/PublicationItem.astro';
-import { featuredProjects } from '../data/projects';
-import { publications } from '../data/publications';
+import { education, researchAreas } from '../data/academics';
 import { site } from '../data/site';
 import { url } from '../lib/url';
 
-const selectedPublications = [
-  'auton-robots-2026',
-  'lidar-navigation-2026',
-  'jirs-2026',
-  'icra-2025-capturability',
-]
-  .map((id) => publications.find((publication) => publication.id === id))
-  .filter((publication) => publication !== undefined);
-
-const focus = [
+const quickLinks = [
   {
-    icon: Handshake,
-    title: 'Physical Human–Humanoid Interaction',
-    description:
-      'Compliant control, intent estimation, and shared autonomy for robots that physically collaborate with people.',
+    label: 'Experience',
+    description: 'Research, education, skills',
+    href: '/experience/',
+    icon: Briefcase,
+    external: false,
   },
   {
-    icon: Radar,
-    title: 'Perception & Shared Autonomy',
-    description:
-      'LiDAR, vision-language models, and safe-corridor planning for navigation in cluttered, dynamic environments.',
+    label: 'Projects',
+    description: 'Built and deployed systems',
+    href: '/projects/',
+    icon: FolderOpen,
+    external: false,
   },
   {
-    icon: Footprints,
-    title: 'Legged Locomotion & Whole-Body Control',
-    description:
-      'Capture-aware planning, MPC, and QP control for dynamic bipedal walking in constrained spaces.',
+    label: 'Publications',
+    description: 'Papers and manuscripts',
+    href: '/publications/',
+    icon: BookOpen,
+    external: false,
   },
   {
-    icon: BrainCircuit,
-    title: 'Learning for Loco-Manipulation',
-    description:
-      'Reinforcement learning and sim-to-real pipelines for humanoid standing, walking, and object interaction.',
+    label: 'Leadership',
+    description: 'RGSO, mentorship, service',
+    href: '/leadership/',
+    icon: Users,
+    external: false,
+  },
+  {
+    label: 'Contact',
+    description: 'Email and social links',
+    href: '/contact/',
+    icon: Mail,
+    external: false,
+  },
+  {
+    label: 'Resume',
+    description: 'Opens PDF in a new tab',
+    href: site.resume,
+    icon: FileText,
+    external: true,
   },
 ];
 ---
 
 <BaseLayout>
-  <section class="relative overflow-hidden">
+  <section class="container-page pb-8 pt-2">
     <div
-      class="container-page grid items-center gap-12 pb-16 pt-14 sm:pt-20 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16 lg:pb-24"
+      class="mx-auto flex max-w-[1536px] flex-col items-center justify-center gap-6 min-[1200px]:flex-row min-[1200px]:gap-12"
     >
-      <div data-reveal>
-        <div
-          class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-slate-400"
-        >
-          <span class="relative flex h-2 w-2">
-            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-400 opacity-60"></span>
-            <span class="relative inline-flex h-2 w-2 rounded-full bg-accent-400"></span>
-          </span>
-          Ph.D. Candidate · University of Delaware
-        </div>
+      <img
+        src={url('/images/people/portrait.webp')}
+        srcset={`${url('/images/people/portrait.webp')} 640w, ${url('/images/people/portrait-960.webp')} 960w`}
+        sizes="(min-width: 1200px) 400px, 70vw"
+        width="640"
+        height="800"
+        alt="Portrait of Shubham Kumbhar."
+        class="main-image m-4 shrink-0"
+        fetchpriority="high"
+      />
 
-        <h1
-          class="mt-6 text-4xl font-semibold leading-[1.05] tracking-[-0.035em] sm:text-6xl lg:text-[4.15rem]"
-        >
-          Building humanoids that
-          <span class="text-gradient"> work with people.</span>
-        </h1>
-
-        <p class="mt-6 max-w-xl text-base leading-relaxed text-slate-400 sm:text-lg">
-          I develop MPC-QP control, vision-language perception, and reinforcement learning for
-          physical human–humanoid collaboration and legged robots—taking systems from simulation
-          to real-world deployment on the Digit humanoid.
+      <div class="m-4 max-w-3xl">
+        <h1 class="text-4xl font-bold sm:text-5xl">Shubham S. Kumbhar</h1>
+        <p class="mt-5 text-base leading-relaxed text-ink sm:text-lg">
+          I am a Ph.D. candidate in Mechanical Engineering at the University of Delaware, working in
+          the <a href={site.labUrl} target="_blank" rel="noopener noreferrer">Human-Oriented Robotics and Control (HORC) Lab</a>{' '}
+          with Prof. Panagiotis Artemiadis.
         </p>
-
-        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-          <a href={url('/projects/')} class="btn btn-primary">
-            Explore projects
-            <ArrowUpRight class="h-4 w-4" />
-          </a>
-          <a href={url(site.resume)} class="btn btn-secondary" download>
-            <Download class="h-4 w-4" />
-            Download CV
-          </a>
-        </div>
-
-        <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-500">
-          <span class="inline-flex items-center gap-2">
-            <MapPin class="h-3.5 w-3.5 text-accent-400/80" />
-            Newark, Delaware
-          </span>
-          <a
-            href={url('/contact/')}
-            class="inline-flex items-center gap-1.5 text-slate-400 transition hover:text-accent-300"
-          >
-            Get in touch
-            <ArrowUpRight class="h-3.5 w-3.5" />
-          </a>
-        </div>
-      </div>
-
-      <div class="relative mx-auto w-full max-w-md" data-reveal>
-        <div class="absolute -inset-6 rounded-[2.5rem] bg-accent-400/10 blur-3xl"></div>
-        <div
-          class="relative overflow-hidden rounded-[2rem] border border-white/10 bg-ink-800 shadow-2xl shadow-ink-950/60"
-        >
-          <img
-            src={url('/images/people/portrait.webp')}
-            srcset={`${url('/images/people/portrait.webp')} 640w, ${url('/images/people/portrait-960.webp')} 960w`}
-            sizes="(min-width: 1024px) 420px, 85vw"
-            width="640"
-            height="800"
-            alt="Portrait of Shubham Kumbhar."
-            class="aspect-[4/5] w-full object-cover"
-            fetchpriority="high"
-          />
-        </div>
+        <p class="mt-4 text-base leading-relaxed text-ink sm:text-lg">
+          My research focuses on <strong>physical human–humanoid collaboration</strong>, legged
+          locomotion, and shared autonomy&mdash;from MPC-QP control and perception to sim-to-real
+          deployment on the Digit humanoid.
+        </p>
+        <p class="mt-4 text-base leading-relaxed text-ink sm:text-lg">
+          Please feel welcome to look around and reach out via the links below. You can
+          also <a href={url(site.resume)} target="_blank" rel="noopener noreferrer">view my CV</a>{' '}
+          in a new browser tab.
+        </p>
       </div>
     </div>
   </section>
 
-  <section class="section border-t border-white/10">
-    <div class="container-page">
-      <SectionHeading
-        eyebrow="Research focus"
-        title="Control, learning, and perception for robots that share our world."
-        description="My work sits at the intersection of model-based control, learning, and real hardware. The goal is simple: make robots reliable enough to work alongside people, not just in demos."
-      />
-
-      <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {
-          focus.map((item) => {
-            const Icon = item.icon;
-            return (
-              <article
-                class="group rounded-2xl border border-white/10 bg-white/[0.025] p-6 transition duration-300 hover:-translate-y-1 hover:border-accent-400/30 hover:bg-white/[0.04]"
-                data-reveal
-              >
-                <div class="grid h-11 w-11 place-items-center rounded-xl border border-accent-400/20 bg-accent-400/10 text-accent-300">
-                  <Icon class="h-5 w-5" />
+  <section class="container-page py-8">
+    <div class="mx-auto grid max-w-6xl gap-10 md:grid-cols-2 md:gap-16">
+      <div>
+        <h2 class="text-2xl font-bold sm:text-[2rem]">Interests</h2>
+        <ul class="mt-5 space-y-5">
+          {
+            researchAreas.map((area) => (
+              <li class="flex gap-3">
+                <span class="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-accent" />
+                <div>
+                  <h3 class="text-base font-bold leading-snug text-ink">{area.title}</h3>
+                  <p class="mt-1 text-sm leading-relaxed text-muted">{area.description}</p>
                 </div>
-                <h3 class="mt-5 text-base font-semibold leading-snug text-slate-100">
-                  {item.title}
-                </h3>
-                <p class="mt-3 text-sm leading-relaxed text-slate-400">{item.description}</p>
-              </article>
-            );
-          })
-        }
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="text-2xl font-bold sm:text-[2rem]">Education</h2>
+        <ul class="mt-5 space-y-6">
+          {
+            education.map((item) => (
+              <li class="flex gap-3">
+                <GraduationCap class="mt-0.5 h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
+                <div>
+                  <p class="font-bold text-ink">{item.degree}</p>
+                  <p class="mt-0.5 text-sm text-muted">{item.school} · {item.period}</p>
+                  <p class="mt-1 text-sm leading-relaxed text-muted">{item.details}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
       </div>
     </div>
   </section>
 
-  <section class="section border-t border-white/10">
-    <div class="container-page">
-      <SectionHeading
-        eyebrow="Selected work"
-        title="Featured projects"
-        description="Physical human–humanoid collaboration, shared autonomy, vision-language perception, and reinforcement learning—research spanning MPC-QP control, onboard perception, and sim-to-real deployment on the Digit humanoid."
-        link="/projects/"
-        linkLabel="All projects"
-      />
-
-      <div class="mt-10 grid gap-6 md:grid-cols-2">
-        {featuredProjects.map((project) => <ProjectCard project={project} />)}
-      </div>
+  <section class="container-page pb-6 pt-8">
+    <div class="text-center">
+      <h2 class="text-2xl font-bold sm:text-[2rem]">Explore</h2>
+      <p class="mt-2 text-sm text-muted sm:text-base">Everything on the site, one click away.</p>
     </div>
-  </section>
-
-  <section class="section border-t border-white/10">
-    <div class="container-page">
-      <SectionHeading
-        eyebrow="Publications"
-        title="Selected publications"
-        description="Peer-reviewed work in human–humanoid interaction, legged locomotion, and control."
-        link="/publications/"
-        linkLabel="All publications"
-      />
-
-      <div class="mt-8">
-        {selectedPublications.map((publication) => (
-          <PublicationItem publication={publication} />
-        ))}
-      </div>
+    <div class="mt-6 flex flex-wrap justify-center gap-8 lg:gap-12">
+      {
+        quickLinks.map((link) => {
+          const Icon = link.icon;
+          return (
+            <a
+              href={url(link.href)}
+              target={link.external ? '_blank' : undefined}
+              rel={link.external ? 'noopener noreferrer' : undefined}
+              class="tile-card clickable"
+              aria-label={link.external ? `${link.label} (PDF, opens in a new tab)` : link.label}
+            >
+              <Icon class="tile-card-icon" aria-hidden="true" />
+              <span class="tile-card-title">{link.label}</span>
+              <span class="tile-card-subtext">{link.description}</span>
+            </a>
+          );
+        })
+      }
     </div>
   </section>
 </BaseLayout>

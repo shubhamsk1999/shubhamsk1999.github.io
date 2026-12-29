@@ -13,27 +13,27 @@ interface Props {
 const { status, class: className = '', dot = true } = Astro.props;
 
 const styles: Record<Status, string> = {
-  Published: 'border-emerald-400/25 bg-emerald-400/10 text-emerald-300',
-  Accepted: 'border-sky-400/25 bg-sky-400/10 text-sky-300',
-  Preprint: 'border-cyan-400/25 bg-cyan-400/10 text-cyan-300',
-  'Under review': 'border-amber-400/25 bg-amber-400/10 text-amber-300',
-  'In preparation': 'border-slate-400/20 bg-slate-400/10 text-slate-300',
-  Project: 'border-violet-400/25 bg-violet-400/10 text-violet-300',
+  Published: 'border-emerald-700/20 bg-emerald-50 text-emerald-800',
+  Accepted: 'border-sky-700/20 bg-sky-50 text-sky-800',
+  Preprint: 'border-cyan-700/20 bg-cyan-50 text-cyan-800',
+  'Under review': 'border-amber-700/20 bg-amber-50 text-amber-800',
+  'In preparation': 'border-gray-500/20 bg-gray-100 text-gray-700',
+  Project: 'border-violet-700/20 bg-violet-50 text-violet-800',
 };
 
 const dotStyles: Record<Status, string> = {
-  Published: 'bg-emerald-400',
-  Accepted: 'bg-sky-400',
-  Preprint: 'bg-cyan-400',
-  'Under review': 'bg-amber-400',
-  'In preparation': 'bg-slate-400',
-  Project: 'bg-violet-400',
+  Published: 'bg-emerald-600',
+  Accepted: 'bg-sky-600',
+  Preprint: 'bg-cyan-600',
+  'Under review': 'bg-amber-600',
+  'In preparation': 'bg-gray-500',
+  Project: 'bg-violet-600',
 };
 ---
 
 <span
   class:list={[
-    'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em]',
+    'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.08em]',
     styles[status],
     className,
   ]}

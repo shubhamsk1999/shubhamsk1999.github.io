@@ -38,67 +38,63 @@ const rgsUrl = 'https://sites.udel.edu/robograd/';
   title="Leadership & Service"
   description="Leadership, mentorship, and service by Shubham S. Kumbhar — founding member and president of the Robotics Graduate Student Organization at the University of Delaware."
 >
-  <section class="section pt-16 sm:pt-24">
-    <div class="container-page">
-      <div class="grid items-start gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
-        <div data-reveal>
-          <p class="eyebrow">Leadership & Service</p>
-          <h1 class="mt-5 text-4xl font-semibold tracking-[-0.03em] sm:text-6xl">
-            Building the robotics community beyond the lab.
-          </h1>
-          <p class="mt-6 max-w-2xl text-base leading-relaxed text-slate-400 sm:text-lg">
-            I believe the best robotics communities are built by students, for students. At UD,
-            I&rsquo;ve helped create spaces where graduate students can learn hands-on skills, meet
-            researchers from other labs, and support one another.
-          </p>
-          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a
-              href={rgsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-primary"
-            >
-              RGSO at UD
-              <ArrowUpRight class="h-4 w-4" />
-            </a>
-            <a href="#mentorship" class="btn btn-secondary">
-              Mentorship
-              <ArrowDown class="h-4 w-4" />
-            </a>
-          </div>
-          <div class="mt-8 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-slate-400">
-            <span class="h-1.5 w-1.5 rounded-full bg-accent-400" />
-            Robotics Graduate Student Organization · University of Delaware
-          </div>
+  <section class="container-page pb-8 pt-2">
+    <div class="mx-auto grid max-w-6xl items-start gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
+      <div>
+        <p class="eyebrow">Leadership &amp; Service</p>
+        <h1 class="mt-4 text-4xl font-bold sm:text-5xl">
+          Building the robotics community beyond the lab.
+        </h1>
+        <p class="mt-5 max-w-2xl text-base leading-relaxed text-ink sm:text-lg">
+          I believe the best robotics communities are built by students, for students. At UD,
+          I&rsquo;ve helped create spaces where graduate students can learn hands-on skills, meet
+          researchers from other labs, and support one another.
+        </p>
+        <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+          <a
+            href={rgsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary"
+          >
+            RGSO at UD
+            <ArrowUpRight class="h-4 w-4" />
+          </a>
+          <a href="#mentorship" class="btn btn-secondary">
+            Mentorship
+            <ArrowDown class="h-4 w-4" />
+          </a>
         </div>
-
-        <aside class="card p-6 sm:p-8" data-reveal>
-          <h2 class="font-mono text-[11px] uppercase tracking-[0.22em] text-accent-400">
-            By the numbers
-          </h2>
-          <div class="mt-5 grid grid-cols-2 gap-3">
-            {
-              leadershipStats.map((stat) => (
-                <div class="rounded-xl border border-white/10 bg-white/[0.025] p-4">
-                  <div class="font-display text-2xl font-semibold text-slate-100">
-                    {stat.value}
-                  </div>
-                  <div class="mt-1 font-mono text-[9px] uppercase leading-relaxed tracking-[0.12em] text-slate-500">
-                    {stat.label}
-                  </div>
-                </div>
-              ))
-            }
-          </div>
-          <p class="mt-5 text-xs leading-relaxed text-slate-500">
-            Founding member of RGSO, serving as Treasurer, Vice President, and now President.
-          </p>
-        </aside>
+        <p class="mt-6 inline-flex items-center gap-2 text-sm text-muted">
+          <span class="h-1.5 w-1.5 rounded-full bg-accent" />
+          Robotics Graduate Student Organization · University of Delaware
+        </p>
       </div>
+
+      <aside class="card p-6 sm:p-8">
+        <h2 class="text-xs font-bold uppercase tracking-[0.12em] text-accent">
+          By the numbers
+        </h2>
+        <div class="mt-5 grid grid-cols-2 gap-3">
+          {
+            leadershipStats.map((stat) => (
+              <div class="rounded-[15px] border border-line bg-white p-4">
+                <div class="text-2xl font-bold text-ink">{stat.value}</div>
+                <div class="mt-1 text-xs font-semibold uppercase leading-relaxed tracking-[0.08em] text-muted">
+                  {stat.label}
+                </div>
+              </div>
+            ))
+          }
+        </div>
+        <p class="mt-5 text-sm leading-relaxed text-muted">
+          Founding member of RGSO, serving as Treasurer, Vice President, and now President.
+        </p>
+      </aside>
     </div>
   </section>
 
-  <section class="section border-t border-white/10">
+  <section class="section border-t border-line">
     <div class="container-page">
       <SectionHeading
         eyebrow="RGSO"
@@ -106,42 +102,40 @@ const rgsUrl = 'https://sites.udel.edu/robograd/';
         description="The Robotics Graduate Student Organization brings together graduate students across UD’s robotics community for seminars, hands-on projects, career events, and socials."
       />
 
-      <div class="mt-10 grid gap-6 lg:grid-cols-[0.8fr_1.2fr]">
-        <div class="card h-fit p-6 sm:p-8" data-reveal>
+      <div class="mt-8 grid gap-6 lg:grid-cols-[0.8fr_1.2fr]">
+        <div class="card h-fit p-6 sm:p-8">
           <div class="flex items-center gap-3">
-            <div class="grid h-11 w-11 place-items-center rounded-xl border border-accent-400/20 bg-accent-400/10 text-accent-300">
-              <Users class="h-5 w-5" />
-            </div>
+            <span class="grid h-11 w-11 place-items-center rounded-full bg-accent/10 text-accent">
+              <Users class="h-5 w-5" aria-hidden="true" />
+            </span>
             <div>
-              <h3 class="text-base font-semibold text-slate-100">Role progression</h3>
-              <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-slate-500">
-                Oct 2023 – Present
-              </p>
+              <h3 class="text-base font-bold text-ink">Role progression</h3>
+              <p class="text-sm text-muted">Oct 2023 – Present</p>
             </div>
           </div>
 
-          <ol class="relative mt-7 border-l border-white/10 pl-6">
+          <ol class="relative mt-7 border-l border-line pl-6">
             {
               leadershipRoles.map((role) => (
                 <li class="relative pb-7 last:pb-0">
                   <span
                     class:list={[
-                      'absolute -left-[31px] top-1.5 h-3 w-3 rounded-full border-2 border-ink-950',
-                      role.current ? 'bg-accent-400' : 'bg-slate-600',
+                      'absolute -left-[31px] top-1.5 h-3 w-3 rounded-full border-2 border-white',
+                      role.current ? 'bg-accent' : 'bg-gray-400',
                     ]}
                   />
-                  <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-slate-500">
+                  <p class="text-xs font-semibold uppercase tracking-[0.08em] text-muted">
                     {role.period}
                   </p>
                   <div class="mt-1 flex flex-wrap items-center gap-2">
-                    <h4 class="text-sm font-semibold text-slate-100">{role.title}</h4>
+                    <h4 class="text-sm font-bold text-ink">{role.title}</h4>
                     {role.current && (
-                      <span class="rounded-full border border-accent-400/30 bg-accent-400/10 px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.1em] text-accent-300">
+                      <span class="rounded-full border border-accent/20 bg-accent/10 px-2 py-0.5 text-xs font-semibold text-accent">
                         Current
                       </span>
                     )}
                   </div>
-                  <p class="mt-1 text-xs leading-relaxed text-slate-500">{role.description}</p>
+                  <p class="mt-1 text-sm leading-relaxed text-muted">{role.description}</p>
                 </li>
               ))
             }
@@ -151,7 +145,7 @@ const rgsUrl = 'https://sites.udel.edu/robograd/';
             href={rgsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="mt-6 inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-slate-400 transition hover:text-accent-300"
+            class="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:text-accent-dark"
           >
             Visit RGSO
             <ArrowUpRight class="h-3.5 w-3.5" />
@@ -163,25 +157,22 @@ const rgsUrl = 'https://sites.udel.edu/robograd/';
             leadershipInitiatives.map((initiative) => {
               const Icon = iconMap[initiative.icon];
               return (
-                <article class="card p-6 sm:p-7" data-reveal>
+                <article class="card p-6 sm:p-7">
                   <div class="flex items-start justify-between gap-4">
-                    <div class="grid h-10 w-10 place-items-center rounded-xl border border-accent-400/20 bg-accent-400/10 text-accent-300">
-                      <Icon class="h-4 w-4" />
-                    </div>
-                    <span class="font-mono text-[9px] uppercase tracking-[0.14em] text-slate-500">
+                    <span class="grid h-10 w-10 place-items-center rounded-full bg-accent/10 text-accent">
+                      <Icon class="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <span class="text-xs font-semibold uppercase tracking-[0.08em] text-muted">
                       {initiative.tag}
                     </span>
                   </div>
-                  <h3 class="mt-4 text-lg font-semibold text-slate-100">{initiative.title}</h3>
-                  <p class="mt-2 text-sm leading-relaxed text-slate-400">
+                  <h3 class="mt-4 text-lg font-bold text-ink">{initiative.title}</h3>
+                  <p class="mt-2 text-sm leading-relaxed text-muted">
                     {initiative.description}
                   </p>
-                  <ul class="mt-4 space-y-2">
+                  <ul class="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted marker:text-accent">
                     {initiative.points.map((point) => (
-                      <li class="flex gap-2.5 text-sm leading-relaxed text-slate-400">
-                        <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-400/80" />
-                        <span>{point}</span>
-                      </li>
+                      <li>{point}</li>
                     ))}
                   </ul>
                 </article>
@@ -193,7 +184,7 @@ const rgsUrl = 'https://sites.udel.edu/robograd/';
     </div>
   </section>
 
-  <section id="mentorship" class="section scroll-mt-24 border-t border-white/10">
+  <section id="mentorship" class="section scroll-mt-24 border-t border-line">
     <div class="container-page">
       <SectionHeading
         eyebrow="Mentorship"
@@ -201,28 +192,25 @@ const rgsUrl = 'https://sites.udel.edu/robograd/';
         description="I’ve mentored MS and undergraduate researchers on perception, interaction, and hardware projects—from the first prototype to working ROS 2 code."
       />
 
-      <div class="mt-10 grid gap-4 md:grid-cols-3">
+      <div class="mt-8 grid gap-4 md:grid-cols-3">
         {
           mentees.map((mentee) => (
-            <article class="card flex flex-col p-6 sm:p-7" data-reveal>
+            <article class="card flex flex-col p-6 sm:p-7">
               <div class="flex items-start justify-between gap-3">
                 <div>
-                  <h3 class="text-base font-semibold text-slate-100">{mentee.name}</h3>
-                  <p class="mt-1 text-xs leading-relaxed text-slate-500">{mentee.degree}</p>
+                  <h3 class="text-base font-bold text-ink">{mentee.name}</h3>
+                  <p class="mt-1 text-sm leading-relaxed text-muted">{mentee.degree}</p>
                 </div>
-                <span class="shrink-0 font-mono text-[9px] uppercase leading-relaxed tracking-[0.12em] text-slate-500">
+                <span class="shrink-0 text-xs font-semibold leading-relaxed text-muted">
                   {mentee.period}
                 </span>
               </div>
-              <p class="mt-5 font-mono text-[10px] uppercase tracking-[0.14em] text-accent-400">
+              <p class="mt-5 text-xs font-semibold uppercase tracking-[0.08em] text-accent">
                 {mentee.project}
               </p>
-              <ul class="mt-3 space-y-2.5">
+              <ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted marker:text-accent">
                 {mentee.points.map((point) => (
-                  <li class="flex gap-2.5 text-sm leading-relaxed text-slate-400">
-                    <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-400/80" />
-                    <span>{point}</span>
-                  </li>
+                  <li>{point}</li>
                 ))}
               </ul>
               <div class="mt-auto flex flex-wrap gap-1.5 pt-5">
@@ -235,7 +223,7 @@ const rgsUrl = 'https://sites.udel.edu/robograd/';
     </div>
   </section>
 
-  <section class="section border-t border-white/10">
+  <section class="section border-t border-line">
     <div class="container-page">
       <SectionHeading
         eyebrow="Service"
@@ -248,24 +236,24 @@ const rgsUrl = 'https://sites.udel.edu/robograd/';
           serviceItems.map((item, index) => {
             const Icon = serviceIcons[index] ?? Users;
             return (
-              <article class="card p-6" data-reveal>
-                <div class="grid h-10 w-10 place-items-center rounded-xl border border-white/10 bg-white/[0.04] text-accent-300">
-                  <Icon class="h-4 w-4" />
-                </div>
-                <h3 class="mt-4 text-base font-semibold text-slate-100">{item.title}</h3>
-                <p class="mt-2 text-sm leading-relaxed text-slate-400">{item.description}</p>
+              <article class="card p-6">
+                <span class="grid h-10 w-10 place-items-center rounded-full bg-accent/10 text-accent">
+                  <Icon class="h-5 w-5" aria-hidden="true" />
+                </span>
+                <h3 class="mt-4 text-base font-bold text-ink">{item.title}</h3>
+                <p class="mt-2 text-sm leading-relaxed text-muted">{item.description}</p>
               </article>
             );
           })
         }
       </div>
 
-      <div class="mt-6 card flex flex-col gap-5 p-6 sm:flex-row sm:items-center sm:justify-between" data-reveal>
+      <div class="card mt-6 flex flex-col gap-5 p-6 sm:flex-row sm:items-center sm:justify-between">
         <div class="flex items-start gap-3">
-          <Calendar class="mt-0.5 h-5 w-5 shrink-0 text-accent-400" />
+          <Calendar class="mt-0.5 h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
           <div>
-            <h3 class="text-sm font-semibold text-slate-100">See what RGSO is up to</h3>
-            <p class="mt-1 text-xs leading-relaxed text-slate-500">
+            <h3 class="text-sm font-bold text-ink">See what RGSO is up to</h3>
+            <p class="mt-1 text-sm leading-relaxed text-muted">
               Seminars, lab tours, AeroQuest, and community events at the University of Delaware.
             </p>
           </div>
@@ -283,15 +271,15 @@ const rgsUrl = 'https://sites.udel.edu/robograd/';
     </div>
   </section>
 
-  <section class="section border-t border-white/10">
+  <section class="section border-t border-line">
     <div class="container-page">
-      <div class="card flex flex-col gap-6 p-8 sm:flex-row sm:items-center sm:justify-between sm:p-10" data-reveal>
+      <div class="card flex flex-col gap-6 p-8 sm:flex-row sm:items-center sm:justify-between sm:p-10">
         <div>
           <p class="eyebrow">Get involved</p>
-          <h2 class="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
+          <h2 class="mt-3 text-2xl font-bold sm:text-3xl">
             Have a student initiative in mind?
           </h2>
-          <p class="mt-2 max-w-xl text-sm text-slate-400">
+          <p class="mt-2 max-w-xl text-sm leading-relaxed text-muted">
             I&rsquo;m always happy to support student-led robotics projects, mentorship, and
             outreach. If you&rsquo;re building something at UD or beyond, let&rsquo;s talk.
           </p>

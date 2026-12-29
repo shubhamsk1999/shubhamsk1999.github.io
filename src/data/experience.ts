@@ -1,4 +1,4 @@
-// Preserved for a future dedicated Experience page.
+// Research experience shown on the Experience page.
 
 export const experience = [
   {

@@ -14,7 +14,7 @@ const { src, poster, title, caption, class: className = '' } = Astro.props;
 
 <figure class:list={[className]}>
   <video
-    class="aspect-video w-full rounded-2xl border border-white/10 bg-ink-800 shadow-2xl shadow-ink-950/40"
+    class="aspect-video w-full rounded-[15px] border border-line bg-tile shadow-[0_12px_32px_rgb(17_17_17/0.18)]"
     controls
     preload="none"
     playsinline
@@ -25,7 +25,7 @@ const { src, poster, title, caption, class: className = '' } = Astro.props;
   >
     <source src={url(src)} type="video/mp4" />
     Your browser does not support the video tag.
-    <a href={url(src)}>Download the video</a>.
+    <a href={url(src)}>Open the video</a>.
   </video>
-  {caption && <figcaption class="mt-3 text-xs leading-relaxed text-slate-500">{caption}</figcaption>}
+  {caption && <figcaption class="mt-3 text-xs leading-relaxed text-muted">{caption}</figcaption>}
 </figure>

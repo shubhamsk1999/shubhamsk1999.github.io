@@ -36,16 +36,19 @@ npm run preview  # preview the production build
 | What | Where |
 | --- | --- |
 | Name, email, social links, nav, research interests | `src/data/site.ts` |
+| Education, skills, and research focus areas | `src/data/academics.ts` |
+| Research experience entries | `src/data/experience.ts` |
 | Project cards and project detail pages | `src/data/projects.ts` |
 | Publications, statuses, links | `src/data/publications.ts` |
 | Home page | `src/pages/index.astro` |
-| About page | `src/pages/about.astro` |
+| Experience page | `src/pages/experience.astro` |
 | Leadership & service page | `src/pages/leadership.astro` |
 | Leadership/mentorship data | `src/data/leadership.ts` |
 | Projects index | `src/pages/projects/index.astro` |
 | Project detail template | `src/pages/projects/[slug].astro` |
 | Publications page | `src/pages/publications.astro` |
-| Resume page | `src/pages/resume.astro` |
+| About redirect (`/about/` → `/experience/`) | `src/pages/about.astro` |
+| Resume redirect (`/resume/` → PDF) | `src/pages/resume.astro` |
 | Contact page | `src/pages/contact.astro` |
 | Theme colors, fonts, shared styles | `src/styles/global.css` |
 
@@ -53,7 +56,7 @@ npm run preview  # preview the production build
 
 Each project in `src/data/projects.ts` has a `detailLevel`:
 
-- `full` — overview, highlights, results, gallery, publications
+- `full` — overview, highlights, publications
 - `bullets` — video plus a short bullet list only (used for unpublished/in-preparation work)
 
 To add a project, add an entry to `projects` and place its cover/gallery images in `public/images/projects/`. If it has a YouTube video, set `youtubeId`. For a self-hosted video, set `video: { src, poster, title }`.
@@ -64,13 +67,7 @@ Update `src/data/publications.ts` as papers move through review. Status values a
 
 ### Resume
 
-Replace `public/resume/Shubham_Kumbhar_Resume.pdf`, then regenerate the preview images:
-
-```bash
-pdftoppm -png -r 130 -f 1 -l 2 public/resume/Shubham_Kumbhar_Resume.pdf /tmp/resume
-convert /tmp/resume-1.png -resize '1200x1600>' -strip -quality 84 public/images/people/resume-page-1.webp
-convert /tmp/resume-2.png -resize '1200x1600>' -strip -quality 84 public/images/people/resume-page-2.webp
-```
+Replace `public/resume/Shubham_Kumbhar_Resume.pdf`. Every Resume/CV link on the site opens the PDF in a new browser tab; there is no forced download. The old `/resume/` URL redirects to the PDF and `/about/` redirects to `/experience/`.
 
 ### Images and video
 
@@ -123,8 +120,9 @@ The site is available at https://shubhamsk1999.github.io/.
 
 ## Design notes
 
-- Dark theme with cyan accent, Space Grotesk / Inter / JetBrains Mono.
-- Scroll-reveal animations with a fast fallback so content is always visible.
+- Light, minimal academic-portfolio theme inspired by chryskar.github.io: white background, Open Sans, blue links, centered text navigation, 15px rounded tiles with strong shadows, and an icon-only footer.
+- Streamlined hub navigation: Home, Experience, Projects, Publications, Leadership, Contact, plus a direct Resume PDF link.
+- Resume/CV links open the PDF in a new browser tab (no `download` attribute).
 - Lazy YouTube facades: no YouTube iframe loads until the play button is clicked.
 - SEO metadata, Open Graph image, JSON-LD Person schema, sitemap, and robots.txt.
 - Responsive layout, keyboard-accessible navigation, reduced-motion support.
