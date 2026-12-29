@@ -1,4 +1,4 @@
-export type PublicationType = 'Journal' | 'Conference' | 'Preprint' | 'Manuscript';
+export type PublicationType = 'Journal' | 'Conference' | 'Preprint';
 export type PublicationStatus = 'Published' | 'Accepted' | 'Preprint' | 'Under review' | 'In preparation';
 
 export type PublicationLink = {
@@ -139,13 +139,13 @@ export const publications: Publication[] = [
     links: [],
   },
   {
-    id: 'shared-autonomy-manuscript',
+    id: 'shared-autonomy-ral-2026',
     title:
       'Shared autonomy for safe human–humanoid co-transportation in dynamic environments',
     authors: 'S. S. Kumbhar and P. Artemiadis',
-    venue: 'Manuscript',
+    venue: 'IEEE Robotics and Automation Letters (RA-L)',
     year: '2026',
-    type: 'Manuscript',
+    type: 'Journal',
     status: 'In preparation',
     links: [],
   },
