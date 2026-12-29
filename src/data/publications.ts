@@ -128,23 +128,23 @@ export const publications: Publication[] = [
     links: [],
   },
   {
-    id: 'vision-free-locomotion-2026',
+    id: 'vision-free-locomotion-2027',
     title:
       'Vision-Free Humanoid Locomotion and Static-Obstacle Navigation via Proprioceptive Compliant Interaction',
     authors: 'S. S. Kumbhar and P. Artemiadis',
     venue: 'IEEE Robotics and Automation Letters (RA-L)',
-    year: '2026',
+    year: '2027',
     type: 'Journal',
     status: 'In preparation',
     links: [],
   },
   {
-    id: 'shared-autonomy-ral-2026',
+    id: 'shared-autonomy-ral-2027',
     title:
       'Shared autonomy for safe human–humanoid co-transportation in dynamic environments',
     authors: 'S. S. Kumbhar and P. Artemiadis',
     venue: 'IEEE Robotics and Automation Letters (RA-L)',
-    year: '2026',
+    year: '2027',
     type: 'Journal',
     status: 'In preparation',
     links: [],
