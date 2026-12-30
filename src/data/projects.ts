@@ -300,7 +300,7 @@ export const projects: Project[] = [
   {
     slug: 'digit-rl-locomotion',
     title: 'Deep RL Humanoid Locomotion and Vision-Free Static-Obstacle Navigation',
-    shortTitle: 'Vision-Free Navigation',
+    shortTitle: 'Deep RL & Vision-Free Navigation',
     tagline: 'Reinforcement learning for locomotion, zero-shot sim-to-real, and vision-free static-obstacle navigation on Digit.',
     summary:
       'A deep RL pipeline for humanoid locomotion, arm impedance control, and proprioceptive static-obstacle navigation on the Digit humanoid.',
