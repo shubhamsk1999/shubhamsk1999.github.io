@@ -227,14 +227,16 @@ export const projects: Project[] = [
       org: 'HORC Lab, University of Delaware · Ph.D. Researcher · Advisor: Dr. Panagiotis Artemiadis',
     },
     overview: [
-      'During physical co-transportation, a human partner cannot always see or deliberately avoid every obstacle around the team. This project develops a shared-autonomy framework that lets the humanoid take task leadership when needed so the team can avoid dynamic obstacles safely, especially when an obstacle is outside the human’s field of view and the human is not intentionally trying to avoid it.',
+      'During physical co-transportation, both the human and the humanoid have an intent for how the object should move. This project develops a shared-autonomy framework in which the humanoid estimates the human’s intent and acts as an active follower when the two intents match, while remaining ready to take leadership when an obstacle threatens the dyad, especially obstacles outside the human’s field of view that the human is not intentionally trying to avoid.',
+      'Using onboard LiDAR and predictive perception, the framework constructs convex representations of free space and plans a safe object velocity with an MPC. When there is no collision risk, the humanoid tracks the human’s intended velocity. When risk appears, it acts differently and maneuvers the dyad safely to reduce the risk; once the risk clears, it gradually converges back to the human’s intended velocity and continues active following.',
     ],
     contributions: [
-      'Estimated the human partner’s intended object velocity from interaction forces.',
-      'Switched the humanoid between leader and follower roles with a nonlinear MPC.',
-      'Built spatio-temporal safe corridors from LiDAR particle maps to constrain the MPC around moving, non-convex obstacles.',
-      'Used a single role-agnostic MPC-QP whole-body controller for both human-led and robot-led modes.',
-      'Validated the framework on the Digit humanoid in hardware collision-avoidance experiments.',
+      'Estimates the human’s intended object velocity from interaction forces and compares it with the humanoid’s own velocity intent.',
+      'Acts as an active follower when the human’s intent and the humanoid’s intent match.',
+      'Perceives the environment with LiDAR, extracts a DSP dynamic occupancy map, and predicts future particle occupancy.',
+      'Constructs convex polytopic representations of free space from these predictions and uses them in an MPC to plan the humanoid’s intended velocity.',
+      'Tracks the human’s intended velocity when collision risk is low; when risk is detected, maneuvers the dyad safely to reduce it, then gradually converges back to the human’s intent and resumes active following.',
+      'Runs a single role-agnostic MPC-QP whole-body controller across both modes and has been validated on the Digit humanoid in hardware collision-avoidance experiments.',
     ],
     stack: [
       'Shared autonomy',
