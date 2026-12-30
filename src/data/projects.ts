@@ -86,8 +86,8 @@ export const projects: Project[] = [
       org: 'HORC Lab, University of Delaware · Ph.D. Researcher · Advisor: Dr. Panagiotis Artemiadis',
     },
     overview: [
-      'Human–humanoid collaborative transportation requires a robot to stay balanced while following a human partner, adapt to unknown object dynamics, and maintain comfortable physical interaction. This project develops a hierarchical control framework for physical human–humanoid co-transportation and validates it on the Digit humanoid.',
-      'The framework enables compliant, efficient collaboration on heavy-object transport without requiring a predefined trajectory.',
+      'Human–humanoid collaborative transportation requires a robot to maintain balance while following a human partner, adapt to uncertain object dynamics, and regulate physical interaction for comfortable collaboration. This project develops a hierarchical control framework for physical human–humanoid co-transportation, validated on the Digit humanoid.',
+      'The framework enables compliant and efficient heavy-object transportation through online motion adaptation and interaction-aware control, without relying on predefined trajectories.',
     ],
     contributions: [
       'Developed a hierarchical MPC-QP co-transportation framework validated on Digit with loads up to 15 kg in translation, turning, and combined motions, without prior trajectory knowledge.',
