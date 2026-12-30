@@ -451,7 +451,7 @@ export const projects: Project[] = [
     },
     overview: [
       'This project designed and manufactured a 7-DOF lower-limb exoskeleton for gait rehabilitation of stroke patients, with the goal of providing adaptive assistance only when needed.',
-      'The system was tested in a lab test rig to track human gait patterns and evaluate assistive control strategies.',
+      'PD control and human gait tracking were tested and evaluated in simulation.',
     ],
     contributions: [
       'Designed, built, and controlled a 7-DOF lower-limb exoskeleton; designed a novel adaptive assist-as-needed controller using Lyapunov analysis.',
