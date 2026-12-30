@@ -28,7 +28,7 @@ export const education: EducationItem[] = [
     advisor: 'Dr. Vivek Sangwan',
     honors: [
       'Undergraduate Research Award',
-      'JEE Advanced Rank 1687 (99.01 percentile, 0.15 million candidates)',
+      'JEE Advanced All India Rank 1687 (99.01 percentile, 0.15 million candidates)',
     ],
   },
 ];
