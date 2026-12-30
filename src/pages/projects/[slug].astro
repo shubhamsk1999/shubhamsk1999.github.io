@@ -60,6 +60,11 @@ const { project, prev, next } = Astro.props;
       <div class="mt-5 flex flex-wrap gap-2">
         {project.tags.map((tag) => <Tag label={tag} />)}
       </div>
+      {project.experience && (
+        <p class="mt-4 max-w-3xl text-sm leading-relaxed text-muted">
+          <span class="font-semibold text-ink">{project.experience.period}</span> · {project.experience.org}
+        </p>
+      )}
     </div>
   </section>
 
@@ -94,103 +99,66 @@ const { project, prev, next } = Astro.props;
           )
         }
 
-        {project.experience && (
+        {project.detailLevel === 'bullets' && (
           <section class="mt-10">
-            <h2 class="text-2xl font-bold">Experience</h2>
-            <div class="card mt-4 p-5 sm:p-6">
-              <p class="text-sm font-semibold text-accent">{project.experience.period}</p>
-              <h3 class="mt-1 text-lg font-bold leading-snug text-ink">
-                {project.experience.title}
-              </h3>
-              <p class="mt-1 text-sm text-muted">{project.experience.org}</p>
-              <ul class="mt-3 max-w-3xl list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted marker:text-accent">
-                {project.experience.points.map((point) => (
-                  <li>{point}</li>
-                ))}
-              </ul>
+            <div class="rounded-[15px] border border-amber-700/15 bg-amber-50 px-5 py-4 text-sm leading-relaxed text-amber-900">
+              This project is in preparation. A high-level overview and contributions are shown
+              until the work is published.
             </div>
           </section>
         )}
 
-        {
-          project.detailLevel === 'full' ? (
-            <>
-              {project.overview && project.overview.length > 0 && (
-                <section class="mt-10">
-                  <h2 class="text-2xl font-bold">Overview</h2>
-                  <div class="prose-custom mt-4 max-w-3xl">
-                    {project.overview.map((paragraph) => <p>{paragraph}</p>)}
-                  </div>
-                </section>
-              )}
+        {project.overview && project.overview.length > 0 && (
+          <section class="mt-10">
+            <h2 class="text-2xl font-bold">Overview</h2>
+            <div class="prose-custom mt-4 max-w-3xl">
+              {project.overview.map((paragraph) => <p>{paragraph}</p>)}
+            </div>
+          </section>
+        )}
 
-              {project.highlights && project.highlights.length > 0 && (
-                <section class="mt-10">
-                  <h2 class="text-2xl font-bold">Key contributions</h2>
-                  <ul class="mt-4 grid gap-3 sm:grid-cols-2">
-                    {project.highlights.map((highlight) => (
-                      <li class="card flex gap-3 p-4 text-sm leading-relaxed text-ink">
-                        <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                        <span>{highlight}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              )}
+        {project.contributions && project.contributions.length > 0 && (
+          <section class="mt-10">
+            <h2 class="text-2xl font-bold">Contributions</h2>
+            <ul class="mt-4 max-w-4xl list-disc space-y-2.5 pl-5 text-sm leading-relaxed text-muted marker:text-accent">
+              {project.contributions.map((contribution) => (
+                <li>{contribution}</li>
+              ))}
+            </ul>
+          </section>
+        )}
 
-              {project.publications && project.publications.length > 0 && (
-                <section class="mt-10">
-                  <h2 class="text-2xl font-bold">Publications</h2>
-                  <ul class="mt-3 divide-y divide-line">
-                    {project.publications.map((publication) => (
-                      <li>
-                        {publication.href ? (
-                          <a
-                            href={publication.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="flex items-center justify-between gap-4 py-3 text-sm font-medium text-ink transition hover:text-accent"
-                          >
-                            <span>{publication.label}</span>
-                            <ArrowUpRight class="h-4 w-4 shrink-0 text-muted" />
-                          </a>
-                        ) : (
-                          <div class="flex items-center justify-between gap-4 py-3 text-sm text-ink">
-                            <span>{publication.label}</span>
-                            {publication.status && (
-                              <span class="shrink-0 rounded-full border border-amber-700/20 bg-amber-50 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-amber-800">
-                                {publication.status}
-                              </span>
-                            )}
-                          </div>
-                        )}
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              )}
-            </>
-          ) : (
-            <>
-              <section class="mt-10">
-                <div class="rounded-[15px] border border-amber-700/15 bg-amber-50 px-5 py-4 text-sm leading-relaxed text-amber-900">
-                  This project is in preparation. Only a high-level summary and the research video
-                  are shown until the work is published.
-                </div>
-                {project.bullets && project.bullets.length > 0 && (
-                  <div class="mt-8">
-                    <h2 class="text-2xl font-bold">Overview</h2>
-                    <ul class="mt-4 max-w-3xl list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted marker:text-accent">
-                      {project.bullets.map((bullet) => (
-                        <li>{bullet}</li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-              </section>
-            </>
-          )
-        }
+        {project.publications && project.publications.length > 0 && (
+          <section class="mt-10">
+            <h2 class="text-2xl font-bold">Publications</h2>
+            <ul class="mt-3 divide-y divide-line">
+              {project.publications.map((publication) => (
+                <li>
+                  {publication.href ? (
+                    <a
+                      href={publication.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="flex items-center justify-between gap-4 py-3 text-sm font-medium text-ink transition hover:text-accent"
+                    >
+                      <span>{publication.label}</span>
+                      <ArrowUpRight class="h-4 w-4 shrink-0 text-muted" />
+                    </a>
+                  ) : (
+                    <div class="flex items-center justify-between gap-4 py-3 text-sm text-ink">
+                      <span>{publication.label}</span>
+                      {publication.status && (
+                        <span class="shrink-0 rounded-full border border-amber-700/20 bg-amber-50 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-amber-800">
+                          {publication.status}
+                        </span>
+                      )}
+                    </div>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
       </div>
     </div>
   </section>
