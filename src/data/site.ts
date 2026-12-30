@@ -58,6 +58,7 @@ export const site = {
     'Reinforcement Learning',
     'Dynamics and Control',
     'Physical Human–Humanoid Collaboration',
+    'Space Robotics',
   ],
 };
 
