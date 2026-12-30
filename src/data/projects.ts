@@ -154,7 +154,7 @@ export const projects: Project[] = [
       'Rather than approximating complex obstacle geometries with conservative convex boundaries that eliminate potentially navigable space, the framework reasons about the spatiotemporal evolution of free space, preserving viable passageways and maneuvering regions within non-convex obstacles while planning safe motion over the prediction horizon.',
     ],
     contributions: [
-      'Built a LiDAR perception pipeline for Digit that constructs spatio-temporal safe corridors (convex polytopes) from particle-based maps of dynamic, cluttered environments.',
+      'Built a LiDAR perception pipeline for Digit that constructs spatio-temporal safe corridors (convex polytopes) from particle-based maps of dynamic, cluttered environments. These polytopes provide a convex prediction of future free space and are dynamically, kinematically, and temporally consistent.',
       'Integrated the safe polytopes with LIP-based MPC footstep planning and QP-based whole-body control for real-time collision-free locomotion.',
       'Applied these constraints to standalone humanoid navigation around and inside moving non-convex obstacles, reaching 96% success in simulation and remaining robust to noise, delays, and pushes.',
       'Evaluated the framework in a 24 × 24 m² dynamic arena; ablations show iterative polytope generation outperforms single-iteration baselines.',
