@@ -66,7 +66,7 @@ Update `src/data/publications.ts` as papers move through review. Status values a
 
 ### Resume
 
-Replace `public/resume/Shubham_Kumbhar_Resume.pdf`. Every Resume/CV link on the site opens the PDF in a new browser tab; there is no forced download. The old `/resume/` URL redirects to the PDF, `/about/` redirects to the home page, and `/experience/` redirects to `/projects/`.
+Replace `public/resume/Shubham_Kumbhar_Resume_2026.pdf` (the legacy `Shubham_Kumbhar_Resume.pdf` copy is kept for existing links). Every Resume/CV link on the site opens the PDF in a new browser tab; there is no forced download. The old `/resume/` URL redirects to the PDF, `/about/` redirects to the home page, and `/experience/` redirects to `/projects/`.
 
 ### Images and video
 

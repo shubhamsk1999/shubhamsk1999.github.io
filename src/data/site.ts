@@ -20,7 +20,7 @@ export const site = {
   // Preview mode adds noindex/nofollow to every page and disallows crawling.
   // Set to false and update public/robots.txt when the site is ready to be public.
   preview: true,
-  resume: '/resume/Shubham_Kumbhar_Resume.pdf',
+  resume: '/resume/Shubham_Kumbhar_Resume_2026.pdf',
   horcYoutube: 'https://www.youtube.com/@horcasu4198',
   socials: [
     {
