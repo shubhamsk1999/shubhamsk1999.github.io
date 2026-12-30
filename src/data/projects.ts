@@ -234,7 +234,7 @@ export const projects: Project[] = [
     contributions: [
       {
         title: 'Dynamic Environment Representation',
-        text: 'Develops a Light Detection and Ranging (LiDAR)-based Dual-Structure Particle-based (DSP) framework that constructs dynamic occupancy maps, predicts future obstacle particle distributions, and iteratively generates convex polytopic representations of safe, collision-free regions.',
+        text: 'Extends the Dual-Structure Particle-based (DSP) map for LiDAR-based perception and implements it to construct dynamic occupancy maps, predict future obstacle particle distributions, and iteratively generate convex polytopic representations of safe, collision-free regions.',
       },
       {
         title: 'Shared-Autonomy Motion Planning',
