@@ -249,13 +249,13 @@
     width: auto;
     max-width: 100%;
     height: auto;
-    max-height: 350px;
+    max-height: 320px;
     border-radius: 15px;
     filter: drop-shadow(1px 1px 5px hsl(0 0% 75%));
   }
   @media (min-width: 800px) {
     .main-image {
-      max-height: 500px;
+      max-height: 450px;
     }
   }
 
