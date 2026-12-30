@@ -77,7 +77,7 @@ export const projects: Project[] = [
     coverAlt:
       'A human and the Digit humanoid collaboratively carrying a table in a lab.',
     featured: true,
-    order: 1,
+    order: 3,
     platform: 'Agility Robotics Digit',
     experience: {
       period: 'Sep 2023 – Sep 2025',
@@ -220,7 +220,7 @@ export const projects: Project[] = [
     coverAlt:
       'LiDAR map and lab view of a human and Digit co-transporting an object with a dynamic obstacle highlighted.',
     featured: true,
-    order: 2,
+    order: 1,
     platform: 'Agility Robotics Digit',
     experience: {
       period: 'Nov 2025 – Present',
@@ -320,7 +320,7 @@ export const projects: Project[] = [
     cover: '/images/projects/digit-rl.webp',
     coverAlt: 'The Digit humanoid standing in a lab with a researcher nearby.',
     featured: true,
-    order: 3,
+    order: 2,
     platform: 'Agility Robotics Digit v3',
     experience: {
       period: 'Oct 2026 – Present',
