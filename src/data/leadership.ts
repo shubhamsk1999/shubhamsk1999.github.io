@@ -112,6 +112,39 @@ export interface Mentee {
 
 export const mentees: Mentee[] = [
   {
+    name: 'Giorgos Barkas',
+    degree: 'National Technical University of Athens (NTUA), Greece',
+    period: 'Nov 2026 – Present',
+    project: 'Residual Learning for I-LIP Adaptation',
+    points: [
+      'Improving the Interaction Linear Inverted Pendulum (I-LIP) model for physical human–humanoid interaction through residual learning.',
+      'Adapting the model to varying loads and changing human parameters and behaviors.',
+    ],
+    tags: ['Residual learning', 'I-LIP', 'pHRI', 'Adaptation'],
+  },
+  {
+    name: 'Gabe Walker',
+    degree: 'M.E. Undergraduate, University of Delaware',
+    period: 'Oct 2026 – Present',
+    project: 'Bidirectional Feedback in Physical Human–Humanoid Interaction',
+    points: [
+      'Developing an AR/VR-based interface for bidirectional feedback in physical human–humanoid interaction.',
+      'Working on integrating human feedback and robot-generated information to improve communication and coordination during physical collaboration.',
+    ],
+    tags: ['AR/VR', 'Bidirectional feedback', 'pHRI'],
+  },
+  {
+    name: 'Arjun Nandakumar',
+    degree: 'MS in Robotics, University of Delaware',
+    period: 'Jun 2026 – Present',
+    project: 'VLM-Based Semantic Perception and LiDAR Tracking',
+    points: [
+      'Integrated a vision-language model for semantic understanding and target identification in human–humanoid collaboration.',
+      'Developed a LiDAR-based 3D target localization and tracking pipeline, integrating semantic detections with point cloud data for real-time humanoid perception.',
+    ],
+    tags: ['VLM', 'LiDAR', '3D tracking', 'Perception'],
+  },
+  {
     name: 'Shubham Shah',
     degree: 'MS in Robotics, University of Delaware',
     period: 'Sept 2025 – Nov 2025',
@@ -143,37 +176,6 @@ export const mentees: Mentee[] = [
       'Developed passive wrist-like articulation for the Digit humanoid and the required attachments.',
     ],
     tags: ['Mechanical design', 'Manufacturing', 'F/T sensing'],
-  },
-  {
-    name: 'Giorgos Barkas',
-    project: 'Residual Learning for I-LIP Adaptation',
-    points: [
-      'Improving the Interaction Linear Inverted Pendulum (I-LIP) model for physical human–humanoid interaction through residual learning.',
-      'Adapting the model to varying loads and changing human parameters and behaviors.',
-    ],
-    tags: ['Residual learning', 'I-LIP', 'pHRI', 'Adaptation'],
-  },
-  {
-    name: 'Arjun Nandakumar',
-    degree: 'M.E. Undergraduate, University of Delaware',
-    period: 'Jun 2026 – Present',
-    project: 'VLM-Based Semantic Perception and LiDAR Tracking',
-    points: [
-      'Integrated a vision-language model for semantic understanding and target identification in human–humanoid collaboration.',
-      'Developed a LiDAR-based 3D target localization and tracking pipeline, integrating semantic detections with point cloud data for real-time humanoid perception.',
-    ],
-    tags: ['VLM', 'LiDAR', '3D tracking', 'Perception'],
-  },
-  {
-    name: 'Gabe Walker',
-    degree: 'M.E. Undergraduate, University of Delaware',
-    period: 'Oct 2026 – Present',
-    project: 'Bidirectional Feedback in Physical Human–Humanoid Interaction',
-    points: [
-      'Developing an AR/VR-based interface for bidirectional feedback in physical human–humanoid interaction.',
-      'Working on integrating human feedback and robot-generated information to improve communication and coordination during physical collaboration.',
-    ],
-    tags: ['AR/VR', 'Bidirectional feedback', 'pHRI'],
   },
 ];
 
