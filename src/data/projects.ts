@@ -62,7 +62,7 @@ export const projects: Project[] = [
     tagline: 'MPC-QP control that lets a humanoid carry heavy loads with a human partner.',
     summary:
       'A hierarchical MPC-QP framework for physical human–humanoid co-transportation, validated on the Digit humanoid with payloads up to 15 kg.',
-    year: '2026',
+    year: '2023–2025',
     status: 'Published',
     statusNote: 'Autonomous Robots 2026 · ICRA 2025',
     detailLevel: 'full',
@@ -202,7 +202,7 @@ export const projects: Project[] = [
     tagline: 'Leader/follower role switching for safe co-transportation around moving obstacles.',
     summary:
       'A shared-autonomy framework that lets a humanoid switch roles and adjust the human’s intended trajectory to avoid obstacles beyond the human’s view.',
-    year: '2026',
+    year: '2025–Present',
     status: 'In preparation',
     detailLevel: 'bullets',
     categories: ['Human-Humanoid', 'Perception'],
@@ -246,7 +246,7 @@ export const projects: Project[] = [
     tagline: 'Vision-language perception and shared autonomy for intuitive physical collaboration.',
     summary:
       'A Qwen3-VL and LiDAR perception stack that recognizes semantic leader intent and enables Digit to take navigation leadership from a human partner.',
-    year: '2026',
+    year: '2026–Present',
     status: 'In preparation',
     detailLevel: 'bullets',
     categories: ['Human-Humanoid', 'Perception'],
@@ -290,7 +290,7 @@ export const projects: Project[] = [
     tagline: 'Reinforcement learning for locomotion, zero-shot sim-to-real, and vision-free static-obstacle navigation on Digit.',
     summary:
       'A deep RL pipeline for humanoid locomotion, arm impedance control, and proprioceptive static-obstacle navigation on the Digit humanoid.',
-    year: '2026',
+    year: '2026–Present',
     status: 'In preparation',
     detailLevel: 'bullets',
     categories: ['Learning', 'Locomotion'],
@@ -333,7 +333,7 @@ export const projects: Project[] = [
     tagline: 'Recursively feasible MPC that keeps bipedal walking stable in cluttered spaces.',
     summary:
       'A capturability-aware sequential MPC framework for LIP-based humanoid footstep planning with safe corridors and recursive feasibility guarantees.',
-    year: '2025–2026',
+    year: '2022–2023',
     status: 'Published',
     statusNote: 'ICRA 2025 · Humanoids 2026',
     detailLevel: 'full',
@@ -411,7 +411,7 @@ export const projects: Project[] = [
     tagline: 'A 7-DOF gait rehabilitation exoskeleton with adaptive assist-as-needed control.',
     summary:
       'Designed and manufactured a 7-DOF lower-limb exoskeleton and an adaptive assist-as-needed controller for stroke gait rehabilitation.',
-    year: '2022',
+    year: '2019–2022',
     status: 'Published',
     statusNote: 'IMECE 2022',
     detailLevel: 'full',

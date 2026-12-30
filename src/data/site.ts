@@ -8,6 +8,7 @@ export const site = {
   lab: 'Human-Oriented Robotics and Control (HORC) Lab',
   labUrl: 'https://sites.udel.edu/horclab/',
   advisor: 'Dr. Panagiotis Artemiadis',
+  advisorUrl: 'https://me.udel.edu/faculty/panagiotis-artemiadis/',
   email: 'shubhamk@udel.edu',
   altEmail: 'kshubh1999@gmail.com',
   phone: '+1 (302) 553-4922',

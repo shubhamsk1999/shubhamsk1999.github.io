@@ -1,8 +1,12 @@
+import { site } from './site';
+
 export interface EducationItem {
   school: string;
   degree: string;
   period: string;
   details: string;
+  advisor?: string;
+  advisorUrl?: string;
   honors?: string[];
 }
 
@@ -11,14 +15,17 @@ export const education: EducationItem[] = [
     school: 'University of Delaware',
     degree: 'Ph.D. in Mechanical Engineering',
     period: 'Expected May 2027',
-    details: 'GPA 3.821/4.0 · HORC Lab · Advisor: Dr. Panagiotis Artemiadis',
+    details: 'GPA 3.821/4.0 · HORC Lab',
+    advisor: site.advisor,
+    advisorUrl: site.advisorUrl,
     honors: ['Laird Fellowship Finalist'],
   },
   {
     school: 'Indian Institute of Technology Bombay',
     degree: 'B.Tech + M.Tech in Mechanical Engineering',
     period: '2017 – 2022',
-    details: 'CGPA 8.52/10 · INDUS Lab · Advisor: Dr. Vivek Sangwan',
+    details: 'CGPA 8.52/10 · INDUS Lab',
+    advisor: 'Dr. Vivek Sangwan',
     honors: [
       'Undergraduate Research Award',
       'JEE Advanced Rank 1687 (99.01 percentile, 0.15 million candidates)',
