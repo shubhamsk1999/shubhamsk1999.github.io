@@ -1,7 +1,7 @@
 ---
 import { url } from '../lib/url';
 
-const target = url('/projects/#experience');
+const target = url('/projects/');
 ---
 
 <!doctype html>
@@ -14,7 +14,7 @@ const target = url('/projects/#experience');
     <title>Redirecting to Projects</title>
   </head>
   <body>
-    <p>Redirecting to <a href={target}>Projects - Experience</a>&hellip;</p>
+    <p>Redirecting to <a href={target}>Projects</a>&hellip;</p>
     <script is:inline define:vars={{ target }}>
       window.location.replace(target);
     </script>

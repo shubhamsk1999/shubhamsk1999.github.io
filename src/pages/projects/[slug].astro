@@ -94,6 +94,24 @@ const { project, prev, next } = Astro.props;
           )
         }
 
+        {project.experience && (
+          <section class="mt-10">
+            <h2 class="text-2xl font-bold">Experience</h2>
+            <div class="card mt-4 p-5 sm:p-6">
+              <p class="text-sm font-semibold text-accent">{project.experience.period}</p>
+              <h3 class="mt-1 text-lg font-bold leading-snug text-ink">
+                {project.experience.title}
+              </h3>
+              <p class="mt-1 text-sm text-muted">{project.experience.org}</p>
+              <ul class="mt-3 max-w-3xl list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted marker:text-accent">
+                {project.experience.points.map((point) => (
+                  <li>{point}</li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
+
         {
           project.detailLevel === 'full' ? (
             <>

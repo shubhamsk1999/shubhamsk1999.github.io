@@ -25,6 +25,13 @@ export type ProjectMedia = {
   caption?: string;
 };
 
+export type ProjectExperience = {
+  period: string;
+  title: string;
+  org: string;
+  points: string[];
+};
+
 export type Project = {
   slug: string;
   title: string;
@@ -42,6 +49,7 @@ export type Project = {
   featured?: boolean;
   order: number;
   platform?: string;
+  experience?: ProjectExperience;
   overview?: string[];
   bullets?: string[];
   highlights?: string[];
@@ -74,6 +82,17 @@ export const projects: Project[] = [
     featured: true,
     order: 1,
     platform: 'Agility Robotics Digit',
+    experience: {
+      period: 'Sep 2023 – Sep 2025',
+      title: 'Efficient Physical Human–Humanoid Co-Transportation of Heavy Objects',
+      org: 'HORC Lab, University of Delaware · Ph.D. Researcher · Advisor: Dr. Panagiotis Artemiadis',
+      points: [
+        'Developed a hierarchical MPC-QP co-transportation framework validated on Digit with loads up to 15 kg in translation, turning, and combined motions, without prior trajectory knowledge.',
+        'Designed the Interaction LIP and an admittance MPC with stiffness modulation, regulating humanoid–object compliance via footstep patterns and a low-level QP with coupled robot–object dynamics.',
+        'Introduced an efficiency metric and, through hardware experiments, identified the compliance settings for the footstep pattern and arms that maximize efficiency.',
+        'Built the C++ deployment pipeline for whole-body control, UDP communication with Digit, motion capture, F/T sensing, and live visualization, with a safety manager.',
+      ],
+    },
     overview: [
       'Human–humanoid collaborative transportation requires the robot to stay balanced while following a human partner, adapt to unknown object dynamics, and maintain a comfortable physical interaction. This work develops a hierarchical control framework that couples high-level footstep planning with a low-level whole-body controller.',
       'At the planning layer, an Interaction Linear Inverted Pendulum (I-LIP) model, an admittance model, and an MPC formulation generate compliant, dynamically feasible footsteps. A stiffness modulation mechanism regulates the robot–object interaction, while an object-informed QP whole-body controller tracks the plan using the coupled humanoid–object dynamics.',
@@ -135,6 +154,15 @@ export const projects: Project[] = [
     coverAlt: 'Simulation view of the Digit humanoid navigating around a moving U-shaped obstacle.',
     order: 5,
     platform: 'Agility Robotics Digit',
+    experience: {
+      period: 'Nov 2025 – Present',
+      title: 'LiDAR-Based Navigation & Shared Autonomy for Human–Humanoid Teams',
+      org: 'HORC Lab, University of Delaware · Ph.D. Researcher · Advisor: Dr. Panagiotis Artemiadis',
+      points: [
+        'Built a LiDAR perception pipeline for Digit that constructs spatio-temporal safe corridors (convex polytopes) from particle-based maps of dynamic, cluttered environments.',
+        'Applied these constraints to standalone humanoid navigation around and inside moving non-convex obstacles, reaching 96% success in simulation and remaining robust to noise, delays, and pushes.',
+      ],
+    },
     overview: [
       'Navigating a humanoid through dynamic, non-convex environments requires tightly coupling onboard perception with footstep planning and whole-body control. This work presents a real-time framework that constructs spatio-temporal safe corridors directly from LiDAR-based particle representations.',
       'The pipeline combines a modified DSP dynamic occupancy map, A* global guidance, LIP trajectory sampling, a capture-region-constrained MPC, and a QP-based whole-body controller. It reasons about future obstacle occupancy over the prediction horizon instead of collapsing the scene into simplified convex bounds.',
@@ -213,6 +241,14 @@ export const projects: Project[] = [
     featured: true,
     order: 2,
     platform: 'Agility Robotics Digit',
+    experience: {
+      period: 'Nov 2025 – Present',
+      title: 'LiDAR-Based Navigation & Shared Autonomy for Human–Humanoid Teams',
+      org: 'HORC Lab, University of Delaware · Ph.D. Researcher · Advisor: Dr. Panagiotis Artemiadis',
+      points: [
+        'Extended the constraints to a shared-autonomy MPC planner for co-transportation: Digit switches from active follower to leader to avoid obstacles outside the human’s field of view; validated on hardware.',
+      ],
+    },
     bullets: [
       'Estimates the human’s intended object velocity from physical interaction forces.',
       'Switches the humanoid between leader and follower roles with a nonlinear MPC.',
@@ -257,6 +293,14 @@ export const projects: Project[] = [
     featured: true,
     order: 4,
     platform: 'Agility Robotics Digit',
+    experience: {
+      period: 'Nov 2025 – Present',
+      title: 'LiDAR-Based Navigation & Shared Autonomy for Human–Humanoid Teams',
+      org: 'HORC Lab, University of Delaware · Ph.D. Researcher · Advisor: Dr. Panagiotis Artemiadis',
+      points: [
+        'Integrated a Qwen3-VL pipeline with LiDAR object tracking in ROS 2 for semantic leader-intent recognition, enabling Digit to take navigation leadership from the human; validated in experiments.',
+      ],
+    },
     bullets: [
       'Integrates a Qwen3-VL pipeline with LiDAR object tracking in ROS 2 for semantic leader-intent recognition.',
       'Enables Digit to take navigation leadership from the human based on recognized intent.',
@@ -300,6 +344,18 @@ export const projects: Project[] = [
     featured: true,
     order: 3,
     platform: 'Agility Robotics Digit v3',
+    experience: {
+      period: 'Oct 2026 – Present',
+      title: 'Deep RL Humanoid Locomotion and Vision-Free Static-Obstacle Navigation',
+      org: 'HORC Lab, University of Delaware · Ph.D. Researcher · Advisor: Dr. Panagiotis Artemiadis',
+      points: [
+        'Trained a locomotion policy for velocity tracking and gait shaping, with domain randomization (including random control delays) and sagittal-plane mirror symmetry for robustness and sample efficiency.',
+        'Achieved zero-shot sim-to-real transfer of learned locomotion policies to the Digit humanoid.',
+        'Combined model-based arm impedance control with an RL locomotion policy for compliant interaction with the environment, training the legs with the controller in the loop to adapt to its torques.',
+        'Trained a high-level policy on top of this controller that outputs velocity commands and arm targets, learning to probe with compliant hands to locate and navigate static obstacles using proprioception only.',
+        'Validated the framework in simulation; working toward real-robot experiments on Digit.',
+      ],
+    },
     bullets: [
       'Trains a locomotion policy for velocity tracking and gait shaping with domain randomization (including random control delays) and sagittal-plane mirror symmetry.',
       'Achieves zero-shot sim-to-real transfer of learned locomotion policies to the Digit humanoid.',
@@ -344,6 +400,16 @@ export const projects: Project[] = [
       'Simulation of Digit walking toward a doorway with a plot of the divergent component of motion.',
     order: 6,
     platform: 'Agility Robotics Digit',
+    experience: {
+      period: 'Dec 2022 – Dec 2023',
+      title: 'Bipedal Navigation in Cluttered Spaces using the Capturability Framework',
+      org: 'DRAIL Lab, University of Delaware · Research Assistant · Advisor: Dr. Ioannis Poulakakis',
+      points: [
+        'Derived N-step capture regions for the LIP under asymmetric reachability constraints and designed a recursively feasible sequential MPC for footstep planning in constrained regions.',
+        'Introduced capturability-aware switching between obstacle-free corridors and used control barrier functions in the QP to establish closed-loop recursive feasibility.',
+        'Validated the framework in MuJoCo on Digit, including turning motions.',
+      ],
+    },
     overview: [
       'Footstep planning in cluttered environments must jointly guarantee obstacle avoidance and locomotion stability. This line of work develops capturability-aware MPC formulations that remain recursively feasible while navigating constrained spaces.',
       'The ICRA 2025 paper derives N-step capture regions for the Linear Inverted Pendulum under asymmetric reachability constraints. A capturability-aware switching logic allows transitions between obstacle-free corridors, and control barrier functions establish sufficient conditions for recursive feasibility across the full MPC-QP loop.',
@@ -421,6 +487,16 @@ export const projects: Project[] = [
     coverAlt: 'The lower-limb exoskeleton test rig in a lab with a white backdrop.',
     order: 7,
     platform: '7-DOF lower-limb exoskeleton',
+    experience: {
+      period: 'Dec 2019 – Jun 2022',
+      title: 'Explorations on Mobility Using Limbs: Exoskeletons and Acrobatic Robots',
+      org: 'INDUS Lab, IIT Bombay · Undergraduate and Master’s Researcher · Advisor: Dr. Vivek Sangwan',
+      points: [
+        'Designed, built, and controlled a 7-DOF lower-limb exoskeleton; designed a novel adaptive assist-as-needed controller using Lyapunov analysis.',
+        'Planned near-periodic acrobot handspring motions and designed a torque-switching strategy that increased the solution space sixfold.',
+        'Published the exoskeleton work at IMECE 2022.',
+      ],
+    },
     overview: [
       'This project designed and manufactured a 7-DOF lower-limb exoskeleton for gait rehabilitation of stroke patients. The hardware was driven with PD control using a dSPACE MicroLabBox, and the system was used to track human gait patterns.',
       'An adaptive assist-as-needed controller was designed using Lyapunov theory to provide gait assistance without knowledge of the human leg’s inertial parameters. Human joint torques were estimated from the exoskeleton pose and force/torque measurements, creating a force field around the leg that provides assistance only when needed.',

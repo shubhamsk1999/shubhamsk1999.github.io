@@ -37,17 +37,16 @@ npm run preview  # preview the production build
 | --- | --- |
 | Name, email, social links, nav, research interests | `src/data/site.ts` |
 | Education, skills, and research focus areas | `src/data/academics.ts` |
-| Research experience entries | `src/data/experience.ts` |
 | Project cards and project detail pages | `src/data/projects.ts` |
 | Publications, statuses, links | `src/data/publications.ts` |
 | Home page | `src/pages/index.astro` |
 | Leadership & service page | `src/pages/leadership.astro` |
 | Leadership/mentorship data | `src/data/leadership.ts` |
-| Projects page (projects, experience, education, skills) | `src/pages/projects/index.astro` |
+| Projects page (projects and technical skills) | `src/pages/projects/index.astro` |
 | Project detail template | `src/pages/projects/[slug].astro` |
 | Publications page | `src/pages/publications.astro` |
-| About redirect (`/about/` → `/projects/#experience`) | `src/pages/about.astro` |
-| Experience redirect (`/experience/` → `/projects/#experience`) | `src/pages/experience.astro` |
+| About redirect (`/about/` → `/`) | `src/pages/about.astro` |
+| Experience redirect (`/experience/` → `/projects/`) | `src/pages/experience.astro` |
 | Resume redirect (`/resume/` → PDF) | `src/pages/resume.astro` |
 | Contact page | `src/pages/contact.astro` |
 | Theme colors, fonts, shared styles | `src/styles/global.css` |
@@ -67,7 +66,7 @@ Update `src/data/publications.ts` as papers move through review. Status values a
 
 ### Resume
 
-Replace `public/resume/Shubham_Kumbhar_Resume.pdf`. Every Resume/CV link on the site opens the PDF in a new browser tab; there is no forced download. The old `/resume/` URL redirects to the PDF, while `/about/` and `/experience/` redirect to `/projects/#experience`.
+Replace `public/resume/Shubham_Kumbhar_Resume.pdf`. Every Resume/CV link on the site opens the PDF in a new browser tab; there is no forced download. The old `/resume/` URL redirects to the PDF, `/about/` redirects to the home page, and `/experience/` redirects to `/projects/`.
 
 ### Images and video
 
@@ -121,7 +120,7 @@ The site is available at https://shubhamsk1999.github.io/.
 ## Design notes
 
 - Light, minimal academic-portfolio theme inspired by chryskar.github.io: white background, Open Sans, blue links, centered text navigation, 15px rounded tiles with strong shadows, and an icon-only footer.
-- Streamlined hub navigation: Home, Projects, Publications, Leadership, Contact, plus a direct Resume PDF link. Experience, education, and technical skills are combined into the Projects page.
+- Streamlined hub navigation: Home, Projects, Publications, Leadership, Contact, plus a direct Resume PDF link. Research experience details appear on each project page, technical skills are on the Projects page, and education is on Home.
 - Resume/CV links open the PDF in a new browser tab (no `download` attribute).
 - Lazy YouTube facades: no YouTube iframe loads until the play button is clicked.
 - SEO metadata, Open Graph image, JSON-LD Person schema, sitemap, and robots.txt.
