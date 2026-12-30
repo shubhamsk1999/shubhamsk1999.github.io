@@ -235,15 +235,15 @@ export const projects: Project[] = [
     contributions: [
       {
         title: 'Dynamic Environment Representation',
-        text: 'Extends the Dual-Structure Particle-based (DSP) map for LiDAR-based perception and implements it to construct dynamic occupancy maps, predict future obstacle particle distributions, and iteratively generate convex polytopic representations of safe, collision-free regions.',
+        text: 'Extended the Dual-Structure Particle-based (DSP) map for LiDAR-based perception and implemented it to construct dynamic occupancy maps, predict future obstacle particle distributions, and iteratively generate convex polytopic representations of safe, collision-free regions.',
       },
       {
         title: 'Shared-Autonomy Motion Planning',
-        text: 'Develops a shared-autonomy motion-planning framework based on Model Predictive Control (MPC) that incorporates predicted free-space polytopes as constraints to plan safe dyadic navigation and generate velocity commands representing the humanoid’s desired motion intent.',
+        text: 'Developed a shared-autonomy motion-planning framework based on Model Predictive Control (MPC) that incorporates predicted free-space polytopes as constraints to plan safe dyadic navigation and generate velocity commands representing the humanoid’s desired motion intent.',
       },
       {
         title: 'Unified Whole-Body Control',
-        text: 'Develops a role-agnostic Model Predictive Control with Quadratic Programming (MPC-QP) whole-body control framework that implements the desired humanoid motion during both active following and autonomous leadership, enabling seamless transitions between the two behaviors.',
+        text: 'Developed a role-agnostic Model Predictive Control with Quadratic Programming (MPC-QP) whole-body control framework that implements the desired humanoid motion during both active following and autonomous leadership, enabling seamless transitions between the two behaviors.',
       },
     ],
   },
