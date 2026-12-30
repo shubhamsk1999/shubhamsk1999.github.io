@@ -27,7 +27,7 @@ export const education: EducationItem[] = [
     details: 'CGPA 8.52/10 · INDUS Lab',
     advisor: 'Dr. Vivek Sangwan',
     honors: [
-      'Undergraduate Research Award',
+      'Undergraduate Research Award for “Explorations on Mobility using Limbs: Exoskeletons and Acrobatic Robots”',
       'JEE Advanced All India Rank 1687 (99.01 percentile, 0.15 million candidates)',
     ],
   },
