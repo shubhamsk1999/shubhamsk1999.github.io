@@ -126,7 +126,7 @@ export const mentees: Mentee[] = [
     name: 'Riya Banarwal',
     degree: 'MS in Robotics, University of Delaware',
     period: 'Sept 2024 – May 2025',
-    project: 'Motion & F/T Data Collection Framework',
+    project: 'Motion and F/T Data Collection Framework',
     points: [
       'Developed C++ code for gravity compensation and offset calibration of ATI Axia130 M125 force/torque sensors.',
       'Built ROS 2 nodes for human skeleton and object pose data collection from the motion capture system.',
@@ -137,7 +137,7 @@ export const mentees: Mentee[] = [
     name: 'Louis Dibiase',
     degree: 'M.E. Undergraduate, University of Delaware',
     period: 'Sept 2024 – Apr 2025',
-    project: 'Passive Wrists & Object for Digit',
+    project: 'Passive Wrists and Object for Digit',
     points: [
       'Designed and manufactured a custom object with an integrated force/torque sensor for human–humanoid co-transportation.',
       'Developed passive wrist-like articulation for the Digit humanoid and the required attachments.',
@@ -146,27 +146,34 @@ export const mentees: Mentee[] = [
   },
   {
     name: 'Giorgos Barkas',
-    project: 'Residual Learning for Reduced-Order Planning',
+    project: 'Residual Learning for I-LIP Adaptation',
     points: [
-      'Applies residual learning to improve reduced-order planning.',
+      'Improving the Interaction Linear Inverted Pendulum (I-LIP) model for physical human–humanoid interaction through residual learning.',
+      'Adapting the model to varying loads and changing human parameters and behaviors.',
     ],
-    tags: ['Residual learning', 'Reduced-order planning'],
+    tags: ['Residual learning', 'I-LIP', 'pHRI', 'Adaptation'],
   },
   {
     name: 'Arjun Nandakumar',
-    project: 'VLM & LiDAR Target Tracking',
+    degree: 'M.E. Undergraduate, University of Delaware',
+    period: 'Jun 2026 – Present',
+    project: 'VLM-Based Semantic Perception and LiDAR Tracking',
     points: [
-      'Integrates vision-language models with LiDAR target tracking for human–humanoid collaboration.',
+      'Integrated a vision-language model for semantic understanding and target identification in human–humanoid collaboration.',
+      'Developed a LiDAR-based 3D target localization and tracking pipeline, integrating semantic detections with point cloud data for real-time humanoid perception.',
     ],
-    tags: ['VLM', 'LiDAR', 'Target tracking'],
+    tags: ['VLM', 'LiDAR', '3D tracking', 'Perception'],
   },
   {
     name: 'Gabe Walker',
-    project: 'AR/VR Human–Robot Feedback',
+    degree: 'M.E. Undergraduate, University of Delaware',
+    period: 'Oct 2026 – Present',
+    project: 'Bidirectional Feedback in Physical Human–Humanoid Interaction',
     points: [
-      'Explores AR/VR feedback for human–robot interaction.',
+      'Developing an AR/VR-based interface for bidirectional feedback in physical human–humanoid interaction.',
+      'Working on integrating human feedback and robot-generated information to improve communication and coordination during physical collaboration.',
     ],
-    tags: ['AR/VR', 'Human–robot interaction'],
+    tags: ['AR/VR', 'Bidirectional feedback', 'pHRI'],
   },
 ];
 
