@@ -150,8 +150,8 @@ export const projects: Project[] = [
       org: 'HORC Lab, University of Delaware · Ph.D. Researcher · Advisor: Dr. Panagiotis Artemiadis',
     },
     overview: [
-      'Navigating a humanoid through dynamic, non-convex environments requires tightly coupling onboard perception with footstep planning and whole-body control. This project develops a LiDAR-based perception and control framework that lets the Digit humanoid navigate around and within moving obstacles in cluttered spaces.',
-      'The framework reasons about current and predicted free space over the planning horizon instead of simplifying the scene into fixed convex bounds.',
+      'Navigating a humanoid through cluttered, dynamic environments requires tightly coupling onboard perception with footstep planning and whole-body control. This project develops a LiDAR-based perception and control framework that enables the Digit humanoid to navigate around and within moving, non-convex obstacles.',
+      'Rather than approximating complex obstacle geometries with conservative convex boundaries that eliminate potentially navigable space, the framework reasons about the spatiotemporal evolution of free space, preserving viable passageways and maneuvering regions within non-convex obstacles while planning safe motion over the prediction horizon.',
     ],
     contributions: [
       'Built a LiDAR perception pipeline for Digit that constructs spatio-temporal safe corridors (convex polytopes) from particle-based maps of dynamic, cluttered environments.',
