@@ -85,31 +85,3 @@ export const skills: SkillGroup[] = [
     ],
   },
 ];
-
-export interface ResearchArea {
-  title: string;
-  description: string;
-}
-
-export const researchAreas: ResearchArea[] = [
-  {
-    title: 'Physical Human–Humanoid Interaction',
-    description:
-      'Compliant control, intent estimation, and shared autonomy for robots that physically collaborate with people.',
-  },
-  {
-    title: 'Perception & Shared Autonomy',
-    description:
-      'LiDAR, vision-language models, and safe-corridor planning for navigation in cluttered, dynamic environments.',
-  },
-  {
-    title: 'Learning for Loco-Manipulation',
-    description:
-      'Reinforcement learning, sim-to-real locomotion, and vision-free navigation for humanoids that interact with their environment.',
-  },
-  {
-    title: 'Legged Locomotion & Whole-Body Control',
-    description:
-      'Capture-aware planning, MPC, and QP control for dynamic bipedal walking in constrained spaces.',
-  },
-];

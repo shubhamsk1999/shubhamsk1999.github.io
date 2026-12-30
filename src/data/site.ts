@@ -50,10 +50,14 @@ export const site = {
     { label: 'Contact', href: '/contact/' },
   ],
   researchInterests: [
-    'Physical Human–Humanoid Interaction',
-    'Perception & Shared Autonomy',
-    'Learning for Loco-Manipulation',
-    'Legged Locomotion & Whole-Body Control',
+    'Robot Locomotion',
+    'Legged Robots',
+    'Model Predictive Control',
+    'Optimal Control',
+    'Quadratic Programs',
+    'Reinforcement Learning',
+    'Dynamics and Control',
+    'Physical Human–Humanoid Collaboration',
   ],
 };
 

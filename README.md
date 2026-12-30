@@ -36,7 +36,7 @@ npm run preview  # preview the production build
 | What | Where |
 | --- | --- |
 | Name, email, social links, nav, research interests | `src/data/site.ts` |
-| Education, skills, and research focus areas | `src/data/academics.ts` |
+| Education and skills | `src/data/academics.ts` |
 | Project cards and project detail pages | `src/data/projects.ts` |
 | Publications, statuses, links | `src/data/publications.ts` |
 | Home page | `src/pages/index.astro` |
