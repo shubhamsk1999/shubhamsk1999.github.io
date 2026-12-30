@@ -1,5 +1,5 @@
 ---
-import { ArrowUpRight, Copy, FileText, Mail, MapPin, Play } from '@lucide/astro';
+import { ArrowUpRight, Copy, FileText, GraduationCap, Mail, Play } from '@lucide/astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BrandIcon from '../components/BrandIcon.astro';
 import { site } from '../data/site';
@@ -68,11 +68,11 @@ import { url } from '../lib/url';
       <div class="card p-6 sm:p-8">
         <div class="flex items-center gap-3">
           <span class="grid h-11 w-11 place-items-center rounded-full bg-accent/10 text-accent">
-            <MapPin class="h-5 w-5" aria-hidden="true" />
+            <GraduationCap class="h-5 w-5" aria-hidden="true" />
           </span>
           <div>
-            <p class="text-xs font-semibold uppercase tracking-[0.1em] text-muted">Based in</p>
-            <p class="mt-1 text-lg font-bold text-ink">{site.location}</p>
+            <p class="text-xs font-semibold uppercase tracking-[0.1em] text-muted">Affiliation</p>
+            <p class="mt-1 text-lg font-bold text-ink">University of Delaware · HORC Lab</p>
           </div>
         </div>
         <p class="mt-5 text-sm leading-relaxed text-muted">
