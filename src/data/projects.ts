@@ -215,7 +215,7 @@ export const projects: Project[] = [
     status: 'In preparation',
     detailLevel: 'bullets',
     categories: ['Human-Humanoid', 'Perception'],
-    tags: ['Shared autonomy', 'Nonlinear MPC', 'Perception', 'Force estimation', 'LiDAR', 'Safe corridors', 'Digit'],
+    tags: ['Shared autonomy', 'Nonlinear MPC', 'Perception', 'Intent estimation', 'LiDAR', 'Safe corridors', 'Digit'],
     cover: '/images/projects/shared-autonomy-collision.webp',
     coverAlt:
       'LiDAR map and lab view of a human and Digit co-transporting an object with a dynamic obstacle highlighted.',
@@ -227,14 +227,14 @@ export const projects: Project[] = [
       org: 'HORC Lab, University of Delaware · Ph.D. Researcher · Advisor: Dr. Panagiotis Artemiadis',
     },
     overview: [
-      'During physical co-transportation, a human partner may not see obstacles outside their field of view. This project develops a shared-autonomy framework that lets the humanoid take task leadership when needed so the team can avoid dynamic obstacles safely.',
+      'During physical co-transportation, a human partner cannot always see or deliberately avoid every obstacle around the team. This project develops a shared-autonomy framework that lets the humanoid take task leadership when needed so the team can avoid dynamic obstacles safely, especially when an obstacle is outside the human’s field of view and the human is not intentionally trying to avoid it.',
     ],
     contributions: [
-      'Estimated the human’s intended object velocity from physical interaction forces.',
-      'Switched the humanoid between leader and follower roles using a nonlinear MPC.',
-      'Used a unified low-level MPC-QP controller across both human-led and robot-led modes.',
-      'Extended LiDAR-derived safe-corridor constraints into a shared-autonomy MPC planner for co-transportation, enabling Digit to switch from active follower to leader to avoid obstacles outside the human’s field of view; validated on hardware.',
-      'Implemented particle-based environment mapping with LiDAR to extract polytopic obstacle-free regions and enable collision-free planning and dynamic role switching.',
+      'Estimated the human partner’s intended object velocity from interaction forces.',
+      'Switched the humanoid between leader and follower roles with a nonlinear MPC.',
+      'Built spatio-temporal safe corridors from LiDAR particle maps to constrain the MPC around moving, non-convex obstacles.',
+      'Used a single role-agnostic MPC-QP whole-body controller for both human-led and robot-led modes.',
+      'Validated the framework on the Digit humanoid in hardware collision-avoidance experiments.',
     ],
     stack: [
       'Shared autonomy',
