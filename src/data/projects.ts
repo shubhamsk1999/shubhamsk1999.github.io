@@ -269,12 +269,11 @@ export const projects: Project[] = [
       org: 'HORC Lab, University of Delaware · Ph.D. Researcher · Advisor: Dr. Panagiotis Artemiadis',
     },
     overview: [
-      'For intuitive physical collaboration, a humanoid needs to understand what a human partner is asking and track the task-relevant object. This project develops a vision-language-guided shared-autonomy pipeline that interprets semantic intent and links it to 3D perception for robot-led co-transportation.',
+      'For intuitive physical collaboration, a humanoid needs to understand what a human partner is asking and track the task-relevant object. This project develops a vision-language-guided shared-autonomy pipeline that interprets semantic intent and links it to 3D perception for robot-led co-transportation. This work is in collaboration with Arjun Nandakumar (MS in Robotics, University of Delaware).',
     ],
     contributions: [
       'Integrated a Qwen3-VL pipeline with LiDAR object tracking in ROS 2 for semantic leader-intent recognition, enabling Digit to take navigation leadership from the human; validated in experiments.',
-      'Associated 2D semantic detections with LiDAR points for 3D object localization.',
-      'Tracked task-relevant objects with motion prediction and trimmed ICP, periodically re-querying the vision-language model to verify or reacquire the target.',
+      'Fused 2D semantic detections with LiDAR data for 3D object localization and persistent tracking, using motion prediction and periodic vision-language model queries to verify and reacquire task-relevant objects.',
       'Deployed the framework on Digit for robot-led co-transportation tasks involving objects specified by the human through natural-language instructions.',
     ],
     stack: [
