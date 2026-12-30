@@ -30,6 +30,8 @@ export type ProjectExperience = {
   org: string;
 };
 
+export type ProjectContribution = string | { title: string; text: string };
+
 export type Project = {
   slug: string;
   title: string;
@@ -49,7 +51,7 @@ export type Project = {
   platform?: string;
   experience?: ProjectExperience;
   overview?: string[];
-  contributions?: string[];
+  contributions?: ProjectContribution[];
   results?: { value: string; label: string }[];
   stack?: string[];
   youtubeId?: string;
@@ -227,22 +229,20 @@ export const projects: Project[] = [
       org: 'HORC Lab, University of Delaware · Ph.D. Researcher · Advisor: Dr. Panagiotis Artemiadis',
     },
     overview: [
-      'During physical co-transportation, a human partner cannot always see or deliberately avoid every obstacle around the team. This project develops a shared-autonomy framework that lets the humanoid take task leadership when needed so the team can avoid dynamic obstacles safely. This is especially important for obstacles outside the human’s field of view, which the human partner is not intentionally trying to avoid.',
+      'During physical co-transportation, a human partner may be unaware of obstacles outside their field of view or unable to account for the team’s evolving surroundings. This project develops a shared-autonomy framework in which both the human and humanoid have their own motion intents. An intent estimation module determines the human’s intended object velocity from physical interaction forces, while the humanoid generates its own motion intent. When these intents align, the humanoid acts as an active follower, accommodating the human’s intended motion. When environmental constraints require a different motion, the shared-autonomy planner generates a safer velocity command, prompting the humanoid to take task leadership and maneuver the dyad away from potential collisions while maintaining physical collaboration.',
     ],
     contributions: [
-      'Estimates the human’s intended object velocity from interaction forces and compares it with the humanoid’s own velocity intent.',
-      'Acts as an active follower when the two intents match.',
-      'Perceives the environment with LiDAR, extracts a DSP dynamic occupancy map, and predicts future particle occupancy.',
-      'Constructs convex polytopic representations of free space from these predictions and uses them in an MPC to plan the humanoid’s intended velocity.',
-      'Tracks the human’s intended velocity when collision risk is low; when risk is detected, maneuvers the dyad safely to reduce it, then gradually converges back once the risk clears.',
-      'Uses a single role-agnostic MPC-QP whole-body controller across both modes and has been validated on the Digit humanoid in hardware collision-avoidance experiments.',
-    ],
-    youtubeId: 'lVP8iW4ik4E',
-    links: [
       {
-        label: 'Watch on YouTube',
-        href: 'https://www.youtube.com/watch?v=lVP8iW4ik4E',
-        icon: 'video',
+        title: 'Dynamic Environment Representation',
+        text: 'Develops a Light Detection and Ranging (LiDAR)-based Dual-Structure Particle-based (DSP) framework that constructs dynamic occupancy maps, predicts future obstacle particle distributions, and iteratively generates convex polytopic representations of safe, collision-free regions.',
+      },
+      {
+        title: 'Shared-Autonomy Motion Planning',
+        text: 'Develops a shared-autonomy motion-planning framework based on Model Predictive Control (MPC) that incorporates predicted free-space polytopes as constraints to plan safe dyadic navigation and generate velocity commands representing the humanoid’s desired motion intent.',
+      },
+      {
+        title: 'Unified Whole-Body Control',
+        text: 'Develops a role-agnostic Model Predictive Control with Quadratic Programming (MPC-QP) whole-body control framework that implements the desired humanoid motion during both active following and autonomous leadership, enabling seamless transitions between the two behaviors.',
       },
     ],
   },

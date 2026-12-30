@@ -122,7 +122,16 @@ const { project, prev, next } = Astro.props;
             <h2 class="text-2xl font-bold">Contributions</h2>
             <ul class="mt-4 max-w-4xl list-disc space-y-2.5 pl-5 text-sm leading-relaxed text-muted marker:text-accent">
               {project.contributions.map((contribution) => (
-                <li>{contribution}</li>
+                <li>
+                  {typeof contribution === 'string' ? (
+                    contribution
+                  ) : (
+                    <>
+                      <strong class="font-semibold text-ink">{contribution.title}:</strong>{' '}
+                      {contribution.text}
+                    </>
+                  )}
+                </li>
               ))}
             </ul>
           </section>
