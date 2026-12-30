@@ -318,7 +318,7 @@ export const projects: Project[] = [
       org: 'HORC Lab, University of Delaware · Ph.D. Researcher · Advisor: Dr. Panagiotis Artemiadis',
     },
     overview: [
-      'This project develops deep reinforcement learning policies for humanoid locomotion and vision-free static-obstacle navigation on the Digit robot. The goal is a controller that can walk, interact compliantly, and locate obstacles using proprioception alone.',
+      'This project develops deep reinforcement learning-based control policies for humanoid locomotion and vision-free navigation around static obstacles on the Digit robot. The framework combines learned locomotion with compliant physical interaction, enabling the humanoid to explore its surroundings, detect obstacles through contact, and navigate using proprioceptive feedback alone, without relying on external vision or range sensors.',
     ],
     contributions: [
       'Trained a locomotion policy for velocity tracking and gait shaping, with domain randomization (including random control delays) and sagittal-plane mirror symmetry for robustness and sample efficiency.',
