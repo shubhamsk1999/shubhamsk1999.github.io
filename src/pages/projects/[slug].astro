@@ -61,9 +61,16 @@ const { project, prev, next } = Astro.props;
         {project.tags.map((tag) => <Tag label={tag} />)}
       </div>
       {project.experience && (
-        <p class="mt-4 max-w-3xl text-sm leading-relaxed text-muted">
-          <span class="font-semibold text-ink">{project.experience.period}</span> · {project.experience.org}
-        </p>
+        <>
+          <p class="mt-4 max-w-3xl text-sm leading-relaxed text-muted">
+            <span class="font-semibold text-ink">{project.experience.period}</span> · {project.experience.org}
+          </p>
+          {project.experience.collaboration && (
+            <p class="mt-1 max-w-3xl text-sm leading-relaxed text-muted">
+              {project.experience.collaboration}
+            </p>
+          )}
+        </>
       )}
     </div>
   </section>

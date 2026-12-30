@@ -28,6 +28,7 @@ export type ProjectMedia = {
 export type ProjectExperience = {
   period: string;
   org: string;
+  collaboration?: string;
 };
 
 export type ProjectContribution = string | { title: string; text: string };
@@ -267,9 +268,10 @@ export const projects: Project[] = [
     experience: {
       period: 'Nov 2026 – Present',
       org: 'HORC Lab, University of Delaware · Ph.D. Researcher · Advisor: Dr. Panagiotis Artemiadis',
+      collaboration: 'In collaboration with Arjun Nandakumar (MS in Robotics, University of Delaware).',
     },
     overview: [
-      'For intuitive physical collaboration, a humanoid needs to understand what a human partner is asking and track the task-relevant object. This project develops a vision-language-guided shared-autonomy pipeline that interprets semantic intent and links it to 3D perception for robot-led co-transportation. This work is in collaboration with Arjun Nandakumar (MS in Robotics, University of Delaware).',
+      'Intuitive physical collaboration requires a humanoid to understand a human partner’s semantic intent while autonomously managing the physical execution of the task. This project develops a vision-language-guided shared-autonomy framework that decouples semantic and physical task leadership: the human specifies the task and provides high-level intent, while the humanoid takes physical leadership of co-transportation through 3D object perception, tracking, and autonomous navigation.',
     ],
     contributions: [
       'Integrated a Qwen3-VL pipeline with LiDAR object tracking in ROS 2 for semantic leader-intent recognition, enabling Digit to take navigation leadership from the human; validated in experiments.',
