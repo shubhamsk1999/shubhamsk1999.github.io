@@ -105,11 +105,11 @@ export const projects: Project[] = [
     youtubeId: 'VeCh9ycYWWA',
     publications: [
       {
-        label: 'Kumbhar, Kulkarni & Artemiadis — Autonomous Robots, 2026',
+        label: 'Kumbhar, Kulkarni & Artemiadis - Autonomous Robots, 2026',
         href: 'https://doi.org/10.1007/s10514-026-10271-6',
       },
       {
-        label: 'Kumbhar & Artemiadis — ICRA 2025',
+        label: 'Kumbhar & Artemiadis - ICRA 2025',
         href: 'https://doi.org/10.1109/ICRA55743.2025.11128037',
       },
     ],
@@ -187,7 +187,7 @@ export const projects: Project[] = [
     ],
     publications: [
       {
-        label: 'Kumbhar & Artemiadis — arXiv:2610.17232, 2026',
+        label: 'Kumbhar & Artemiadis - arXiv:2610.17232, 2026',
         href: 'https://arxiv.org/abs/2610.17232',
       },
     ],
@@ -198,7 +198,7 @@ export const projects: Project[] = [
   {
     slug: 'shared-autonomy-collision-safety',
     title: 'Shared Autonomy for Collision Safety in Physical Human–Humanoid Collaboration',
-    shortTitle: 'Shared Autonomy — Collision Safety',
+    shortTitle: 'Shared Autonomy - Collision Safety',
     tagline: 'Leader/follower role switching for safe co-transportation around moving obstacles.',
     summary:
       'A shared-autonomy framework that lets a humanoid switch roles and adjust the human’s intended trajectory to avoid obstacles beyond the human’s view.',
@@ -382,15 +382,15 @@ export const projects: Project[] = [
     ],
     publications: [
       {
-        label: 'Kumbhar, Kulkarni & Poulakakis — ICRA 2025',
+        label: 'Kumbhar, Kulkarni & Poulakakis - ICRA 2025',
         href: 'https://doi.org/10.1109/ICRA55743.2025.11128831',
       },
       {
-        label: 'Kyriakopoulos et al. — Humanoids 2026, accepted',
+        label: 'Kyriakopoulos et al. - Humanoids 2026, accepted',
         href: 'https://arxiv.org/abs/2611.10169',
       },
       {
-        label: 'Kumbhar, Narkhede & Poulakakis — ECC 2027',
+        label: 'Kumbhar, Narkhede & Poulakakis - ECC 2027',
         status: 'Under review',
       },
     ],
@@ -465,7 +465,7 @@ export const projects: Project[] = [
     ],
     publications: [
       {
-        label: 'Kumbhar & Sangwan — IMECE 2022',
+        label: 'Kumbhar & Sangwan - IMECE 2022',
         href: 'https://asmedigitalcollection.asme.org/IMECE/proceedings-abstract/IMECE2022/86663/1156966',
       },
     ],

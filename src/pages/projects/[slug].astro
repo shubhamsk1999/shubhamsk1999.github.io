@@ -72,14 +72,14 @@ const { project, prev, next } = Astro.props;
               youtubeId={project.youtubeId}
               title={project.title}
               poster={project.cover}
-              caption={`Research video — ${project.shortTitle}`}
+              caption={`Research video: ${project.shortTitle}`}
             />
           ) : project.video ? (
             <LocalVideo
               src={project.video.src}
               poster={project.video.poster}
               title={project.video.title}
-              caption={`Research video — ${project.shortTitle}`}
+              caption={`Research video: ${project.shortTitle}`}
             />
           ) : (
             <div class="overflow-hidden rounded-[15px] border border-line bg-white shadow-[0_12px_32px_rgb(17_17_17/0.18)]">

@@ -1,4 +1,4 @@
-# Shubham S. Kumbhar — Personal Website
+# Shubham S. Kumbhar - Personal Website
 
 Personal portfolio for **Shubham S. Kumbhar**, a robotics Ph.D. candidate at the University of Delaware. Built with Astro and Tailwind CSS, and deployed to GitHub Pages.
 
@@ -6,8 +6,8 @@ Personal portfolio for **Shubham S. Kumbhar**, a robotics Ph.D. candidate at the
 
 ## Stack
 
-- [Astro](https://astro.build/) — static site generator
-- [Tailwind CSS](https://tailwindcss.com/) — styling
+- [Astro](https://astro.build/) - static site generator
+- [Tailwind CSS](https://tailwindcss.com/) - styling
 - TypeScript
 - GitHub Actions + GitHub Pages
 
@@ -56,8 +56,8 @@ npm run preview  # preview the production build
 
 Each project in `src/data/projects.ts` has a `detailLevel`:
 
-- `full` — overview, highlights, publications
-- `bullets` — video plus a short bullet list only (used for unpublished/in-preparation work)
+- `full` - overview, highlights, publications
+- `bullets` - video plus a short bullet list only (used for unpublished/in-preparation work)
 
 To add a project, add an entry to `projects` and place its cover/gallery images in `public/images/projects/`. If it has a YouTube video, set `youtubeId`. For a self-hosted video, set `video: { src, poster, title }`.
 

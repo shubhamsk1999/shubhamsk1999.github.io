@@ -193,7 +193,7 @@ export const serviceItems = [
   {
     title: 'Social events',
     description:
-      'Hosted coffee hours and cross-disciplinary meetups—often with robots in tow—to make the robotics community more visible and welcoming.',
+      'Hosted coffee hours and cross-disciplinary meetups, often with robots in tow, to make the robotics community more visible and welcoming.',
   },
   {
     title: 'Peer reviewer',

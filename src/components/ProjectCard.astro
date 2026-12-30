@@ -13,7 +13,7 @@ const { project } = Astro.props;
   <a
     href={url(`/projects/${project.slug}/`)}
     class="tile-project clickable group"
-    aria-label={`${project.shortTitle} — ${project.year}`}
+    aria-label={`${project.shortTitle}, ${project.year}`}
   >
     <img
       src={url(project.cover)}
